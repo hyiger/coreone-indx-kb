@@ -45,8 +45,11 @@ It is the same code as the [offset sensor board fault](offset-sensor-board-failu
 The on-screen message tells you to check that the nozzle is clean. If you have done
 that and nothing is loaded, this page is the next thing to rule out.
 
-Firmware built from hyiger/Prusa-Firmware-Buddy reports a rejected touch on the sensor
-as `36193` instead, so there this fault no longer shares a code with the sensor board.
+The builds of hyiger/Prusa-Firmware-Buddy on Prusa's 6.9.2 report a rejected touch on
+the sensor as `36193` instead, so there this fault no longer shares a code with the
+sensor board. Stock firmware from 8.0.0 on reports it as `36144` Sensor Not Found, and
+so do the fork's later builds, 9.1.0-hy.1 among them; see
+[what 8.0.0 to 9.1.0 show](../codes.md#stock-8).
 
 ## Detail
 

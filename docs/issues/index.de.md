@@ -10,7 +10,7 @@ nozzle:       unknown
 firmware:     unknown
 sources:      []
 superseded_by:
-source_sha:   c5b59ef1d51f2d2da0c368e633adc84fd67f02a783c35b7e5b7c93cdc2c92d36
+source_sha:   60c9ffe1ee882dc975769fea5725ab85f94f1b5796c7a868a979c3541dd570f3
 ---
 # Probleme
 
@@ -125,6 +125,7 @@ abgebildet werden:
 | `36128` | Retry tool park | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
 | `36130` | Tool offset failed | [Fehlercodes](../codes.md#stock-firmware), um den fehlgeschlagenen Schritt zu finden, dann [Werkzeug-Offset-Kalibrierung](offset-sensor-board-failure.md), oder [Bettausrichtung](tool-offset-bed-z-alignment.md) bei sauberer Düse und ohne geladenes Filament |
 | `36190` bis `36197` | Der fehlgeschlagene Schritt der Werkzeug-Offset-Kalibrierung | [Fehlercodes](../codes.md) |
+| `36144` `36145` `36146` | Sensor not found / Sensor failure / Tool not picked up | [Fehlercodes](../codes.md#stock-8) |
 | `36135` | Toolchanger error | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
 | `36136` | Calibrate dock from menu | [Dock-Kalibrierung](dock-calibration-rejects-docks.md) |
 | `36202` | Hotend preheat error | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
@@ -133,9 +134,10 @@ abgebildet werden:
 Prusa veröffentlicht zu jedem Code einen Artikel, der von der jeweiligen Seite aus
 verlinkt ist. Es gibt rund 104 verschiedene INDX-Codes; die obigen sind diejenigen, zu
 denen diese Wissensdatenbank etwas beizutragen hat. Für alles andere ist Prusas eigener
-Artikel die bessere Antwort. Die Ausnahme sind 36190 bis 36197: Es gibt sie nur in
-Firmware, die aus hyiger/Prusa-Firmware-Buddy gebaut ist, und der QR-Code auf diesen
-Bildschirmen verweist auf diese Wissensdatenbank.
+Artikel die bessere Antwort. Die Ausnahme sind 36190 bis 36197: Es gibt sie nur in den
+Builds von hyiger/Prusa-Firmware-Buddy auf Prusas 6.9.2, und der QR-Code auf diesen
+Bildschirmen verweist auf diese Wissensdatenbank. Spätere Builds dieses Forks, darunter
+9.1.0-hy.1, zeigen stattdessen Prusas eigene Codes.
 
 ## Drei Fehler, die sich gleich zeigen
 
