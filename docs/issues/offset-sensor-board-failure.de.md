@@ -32,7 +32,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5567
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5518
 superseded_by:
-source_sha:   98e89a5ed3c57d06448ee505da927062cc03f0f3c355b59e6a6785da1be66bc2
+source_sha:   41b598e89ba08a47a747cd65122f653addff3f1595c4fff77ea8bec31708f9e3
 ---
 # Werkzeug-Offset-Kalibrierung schlägt fehl — kontaktloser Offset-Sensor
 
@@ -283,10 +283,14 @@ einzigen berichteten Fall behoben.
 Hilfeartikel verlinkt — jenen Artikel, der dem Besitzer, der die 6.9.0-Regression
 meldet, nach eigener Aussage nicht weitergeholfen hat.
 
-`36194` gibt es nur in Firmware, die aus hyiger/Prusa-Firmware-Buddy gebaut ist; sie
-meldet diesen Fehler mit einem eigenen Code, wenn keine Abtastfahrt brauchbare Daten
-vom Sensor erhalten hat. Mit der Standard-Firmware ist derselbe Fehler `36130`; unter
-[Fehlercodes](../codes.md#stock-firmware) steht, wie man ihn im seriellen Log erkennt.
+`36194` gibt es nur in den Builds von hyiger/Prusa-Firmware-Buddy auf Prusas 6.9.2; sie
+melden diesen Fehler mit einem eigenen Code, wenn keine Abtastfahrt brauchbare Daten
+vom Sensor erhalten hat. Mit der Standard-Firmware bis einschließlich 7.0.1 ist derselbe
+Fehler `36130`; unter [Fehlercodes](../codes.md#stock-firmware) steht, wie man ihn im
+seriellen Log erkennt. Ab 8.0.0 zeigt die Standard-Firmware `36145` Sensor Failure, wenn
+der Sensor während der Abtastfahrten einen Fehler gemeldet hat, und die späteren Builds
+des Forks, darunter 9.1.0-hy.1, tun das ebenso; siehe
+[was 8.0.0 bis 9.1.0 anzeigen](../codes.md#stock-8).
 
 ## Details
 

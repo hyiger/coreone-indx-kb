@@ -254,10 +254,13 @@ tension, which support may suggest, has not fixed a single reported case.
 article for, which the owner reporting the 6.9.0 regression says did not resolve
 their case.
 
-`36194` exists only in firmware built from hyiger/Prusa-Firmware-Buddy, which reports
-this fault as its own code when no sweep got usable data from the sensor. On stock
-firmware the same fault is `36130`; [error codes](../codes.md#stock-firmware) shows how
-to recognize it in the serial log.
+`36194` exists only in the builds of hyiger/Prusa-Firmware-Buddy on Prusa's 6.9.2, which
+report this fault as its own code when no sweep got usable data from the sensor. On
+stock firmware through 7.0.1 the same fault is `36130`;
+[error codes](../codes.md#stock-firmware) shows how to recognize it in the serial log.
+From 8.0.0 on, stock firmware shows `36145` Sensor Failure when the sensor reported a
+fault during the sweeps, and so do the fork's later builds, 9.1.0-hy.1 among them; see
+[what 8.0.0 to 9.1.0 show](../codes.md#stock-8).
 
 ## Detail
 

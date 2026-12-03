@@ -1,18 +1,18 @@
 ---
 title:        Fehlercodes der Werkzeug-Offset-Kalibrierung
 confidence:   provisional
-updated:      2026-10-25
+updated:      2026-12-03
 author:       hyiger
 printer:      Core One, Core One L
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     stock firmware reports all of these as 36130 through 6.9.2 (source-checked); 7.0.0 still shows 36130 for at least the 36193 failure (one report); 7.0.1 and 8.0.0 unknown; the 3619x codes need firmware built from hyiger/Prusa-Firmware-Buddy
+firmware:     stock firmware reports all of these as 36130 through 7.0.1 (source-checked); stock 8.0.0 through 9.1.0 shows 36144, 36145 or 36146 for some of them (source-checked); the 3619x codes need firmware built from hyiger/Prusa-Firmware-Buddy on 6.9.2, up to 6.9.2-hy.5; that fork's later builds, checked at 8.0.1-hy.5, 8.0.3-hy.3 and 9.1.0-hy.1, show what stock shows
 sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/lib/Marlin/Marlin/src/feature/contactless_offset/contactless_offset.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5482
-  - https://github.com/hyiger/Prusa-Firmware-Buddy/blob/master/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
+  - https://github.com/hyiger/Prusa-Firmware-Buddy/blob/v6.9.2-hy.5/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
   - https://help.prusa3d.com/article/tool-offset-failed-36130-core-one-indx_1089016
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.6.3/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
@@ -29,32 +29,47 @@ sources:
   - https://github.com/prusa3d/Prusa-Error-Codes/commit/a88544c7628067f03c768a26624000c463e971b6
   - https://github.com/prusa3d/Prusa-Error-Codes/commit/8a502d03acc0c5bf3ba524d68c6e10bd4c8d1acf
   - https://github.com/prusa3d/Prusa-Error-Codes/commit/bc278daf0a10e6657048416623a9e2e7f7845643
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v7.0.1/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Marlin/Marlin/src/feature/contactless_offset/contactless_offset.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/src/common/marlin_server_types/fsm/tool_offsets_calibration_mapper.hpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
+  - https://github.com/hyiger/Prusa-Firmware-Buddy/releases/tag/v9.1.0-hy.1
 superseded_by:
-source_sha:   8503ae47944db987253e89f0e124f988944515b74cd1749be2c4a232105de351
+source_sha:   a35ece1f7ce752ec7b15f005015f16b8ca5b5dce2009b6fdc8b385594ba1798d
 ---
 # Fehlercodes der Werkzeug-Offset-Kalibrierung
 
 ## Zusammenfassung
 
-Die Standard-Firmware zeigt für elf verschiedene Arten, auf die die
-Werkzeug-Offset-Kalibrierung fehlschlagen kann, ein und denselben Bildschirm, 36130,
-und dieser Bildschirm fordert Sie immer auf, Düse und Sensor zu reinigen. Firmware, die
-aus [hyiger/Prusa-Firmware-Buddy](https://github.com/hyiger/Prusa-Firmware-Buddy)
-gebaut ist, teilt diese elf auf neun Bildschirme auf. 36130 behält den einen Fehler,
-zu dem seine Meldung passt, nämlich dass die Abtastfahrten über den Sensor die Düse
-nicht finden, und 36190 bis 36197 benennen den Rest. Der QR-Code auf jedem dieser
-Bildschirme öffnet den zugehörigen Abschnitt auf dieser Seite.
+Bis einschließlich 7.0.1 zeigt die Standard-Firmware für elf verschiedene Arten, auf
+die die Werkzeug-Offset-Kalibrierung fehlschlagen kann, ein und denselben Bildschirm,
+36130, und dieser Bildschirm fordert Sie immer auf, Düse und Sensor zu reinigen. Die
+Builds von
+[hyiger/Prusa-Firmware-Buddy](https://github.com/hyiger/Prusa-Firmware-Buddy) auf
+Prusas 6.9.2, bis 6.9.2-hy.5, teilen diese elf auf neun Bildschirme auf. 36130 behält
+den einen Fehler, zu dem seine Meldung passt, nämlich dass die Abtastfahrten über den
+Sensor die Düse nicht finden, und 36190 bis 36197 benennen den Rest. Der QR-Code auf
+jedem dieser Bildschirme öffnet den zugehörigen Abschnitt auf dieser Seite. Wo diese
+Seite „diese Firmware“ oder „die aufgeteilten Codes“ sagt, sind diese Builds gemeint.
 
-Bei den Fehlern auf dieser Seite zeigt die Standard-Firmware immer nur 36130, aber das
-[serielle Log](#stock-firmware) sagt trotzdem, welcher dieser Fehler es war. Geprüft ist
-das am Quellcode bis 6.9.2, der letzten Version, deren Quellcode veröffentlicht ist.
-Zwischen dem 21. September und dem 5. Oktober 2026, noch vor dem Erscheinen von 6.9.2,
-hat Prusa für einige dieser Fehler eigene Codes in seine öffentliche Fehlercode-Liste
-aufgenommen, und 6.9.2 zeigt weiterhin nur 36130. Dass ein Code in dieser Liste steht,
-heißt also nicht, dass eine Version ihn anzeigt. Ein Bericht zu 7.0.0 zeigt für den
-Fehler unter 36193 weiterhin 36130. Ob 7.0.0 einen der neuen Codes von Prusa anzeigt
-oder eine spätere Version es tut, ist nicht bekannt; siehe den Abschnitt zur Überprüfung
-am Ende dieser Seite.
+Seit 8.0.0 hat die Standard-Firmware für diese Fehler drei weitere eigene Bildschirme:
+36144, 36145 und 36146. Die späteren Builds des Forks, darunter
+[9.1.0-hy.1](https://github.com/hyiger/Prusa-Firmware-Buddy/releases/tag/v9.1.0-hy.1),
+haben 36190 bis 36197 nicht mehr und zeigen, was die Standard-Version zeigt, auf der
+sie aufbauen. [Was 8.0.0 bis 9.1.0 anzeigen](#stock-8) ordnet die Fehler auf dieser
+Seite diesen Bildschirmen zu.
+
+Bei den Fehlern auf dieser Seite zeigt die Standard-Firmware bis einschließlich 7.0.1
+immer nur 36130, aber das [serielle Log](#stock-firmware) sagt trotzdem, welcher dieser
+Fehler es war. Geprüft ist das am Quellcode bis 7.0.1. Zwischen dem 21. September und
+dem 5. Oktober 2026, noch vor dem Erscheinen von 6.9.2, hat Prusa für einige dieser
+Fehler eigene Codes in seine öffentliche Fehlercode-Liste aufgenommen, und 6.9.2, 7.0.0
+und 7.0.1 zeigen weiterhin nur 36130. Dass ein Code in dieser Liste steht, heißt also
+nicht, dass eine Version ihn anzeigt. Ein Bericht zu 7.0.0 zeigt für den Fehler unter
+36193 den Bildschirm 36130, wie es der Quellcode erwarten lässt; siehe den Abschnitt
+zur Überprüfung am Ende dieser Seite.
 
 Am Core One L beginnen die Codes mit 37 statt mit 36: 37130 und 37190 bis 37197.
 Jeder Abschnitt unten gilt für beide.
@@ -357,8 +372,8 @@ und [Y](https://prusa.io/36305).
 
 ## Unterscheidung mit der Standard-Firmware {#stock-firmware}
 
-Die Standard-Firmware zeigt für all diese Fehler 36130, und diese Firmware tut das
-ebenso auf anderen Druckern als dem INDX. Das serielle Log sagt, welcher es war: die
+Die Standard-Firmware zeigt bis einschließlich 7.0.1 für all diese Fehler 36130, und
+diese Firmware tut das ebenso auf anderen Druckern als dem INDX. Das serielle Log sagt, welcher es war: die
 Zeile, die kurz vor dem Erscheinen des Dialogs protokolliert wird. Wie Sie das Log
 aufzeichnen, steht unter
 [berührungsloser Offsetsensor](issues/offset-sensor-board-failure.md).
@@ -382,6 +397,56 @@ Sensor nichts Brauchbares geliefert hat, sind `Failed to get first sensor sample
 `Insufficient samples for analysis`. Mit dieser Firmware lautet die letzte Zeile, wenn
 jede Abtastfahrt so fehlschlug, stattdessen
 `Measurement failed: Tool offset FSM got no analyzable sensor data`.
+
+Im Quellcode von 7.0.0 und 7.0.1 sind die Zeilen dieselben. Ab 8.0.0 entfällt das
+vorangestellte `Measurement failed:`, und die Tabelle im nächsten Abschnitt führt die
+Zeilen so auf, wie 9.1.0 sie protokolliert.
+
+## Was 8.0.0 bis 9.1.0 anzeigen {#stock-8}
+
+Die Standard-Firmware 8.0.0 hat dreien dieser Fehler eigene Bildschirme gegeben, und
+9.1.0 ordnet sie genauso zu. Firmware, die aus hyiger/Prusa-Firmware-Buddy auf 8.0.1
+oder später gebaut ist, 9.1.0-hy.1 eingeschlossen, ändert diesen Teil der Firmware
+nicht und zeigt daher dieselben Bildschirme wie die Standard-Version, auf der sie
+aufbaut. Am Core One L lauten die Codes 37130, 37144, 37145 und 37146.
+
+| Was fehlgeschlagen ist | Abschnitt oben | Bildschirm unter 8.0.0 bis 9.1.0 | Das Log von 9.1.0 sagt |
+|---|---|---|---|
+| Das Werkzeug ist nicht das, das der Drucker ausgewählt hat | [36190](#36190) | 36146 Tool Not Picked Up | `is not the selected tool, cannot clean`, `failed: no tool selected` oder `Selected tool must be picked` |
+| Die Düse hat keine gültige Temperatur | [36190](#36190) | 36130 | `Nozzle has no valid temperature` |
+| Ein Reinigungsablauf wurde nicht abgeschlossen | [36191](#36191) | 36130 | `could not be prepared (step`, ohne eine Zeile zum ausgewählten Werkzeug davor |
+| Eine Berührung auf der Druckplatte wurde verworfen | [36192](#36192) | 36130 | `Z probe failed for tool` oder `Z probe failed at reference-line end` |
+| Die Berührung auf der Sensorplatine wurde verworfen | [36193](#36193) | 36144 Sensor Not Found | `Initial probing failed, sensor Z is NaN` |
+| Die Platine des INDX-Kopfs startete während der Abtastfahrten neu | [36195](#36195) | 36145 Sensor Failure | `INDX puppy reset during XY scan; aborting FSM` |
+| Die Düse blieb zu heiß | [36196](#36196) | 36130 | `Nozzle too hot for probing` |
+| Das Referenzieren schlug fehl | [36197](#36197) | 36130, sofern nicht zuerst der eigene Referenzierfehler des Druckers erscheint | `Homing failed` |
+| Die Abtastfahrten fanden die Düse nicht | [36130](#36130) und [36194](#36194) | 36145 Sensor Failure, wenn der Sensor während irgendeiner Abtastfahrt einen Fehler gemeldet hat, sonst 36130 | `Tool offset FSM finished without high confidence in both axes` oder `Tool offset FSM exceeded iteration limit` |
+
+36145 ist anders abgegrenzt als [36194](#36194). Die Suche nach der Düse endet darauf,
+sobald eine Abtastfahrt fehlgeschlagen ist und der Sensor dabei selbst einen Fehler
+gemeldet hat; im Log steht dann `scan 'nozzle-offset-x' failed:` oder
+`scan 'nozzle-offset-y' failed:`, gefolgt von `Sensor reported hardware failure` oder
+`Sensor samples overflow`. Die anderen Abtastfahrten können Daten geliefert haben. Auch
+ein Neustart der Kopfplatine endet auf 36145, obwohl dort nicht der Sensor das Teil
+ist, das ausgefallen ist.
+
+Der Text auf Prusas Bildschirmen ist enger gefasst als die Prüfungen dahinter. 36144
+sagt, der Sensor sei nicht in der erwarteten Höhe erkannt worden, und erscheint immer
+dann, wenn die Berührung auf der Sensorplatine verworfen wird, was auch Material an der
+Düse oder eine verrauschte Wägezelle verursacht. 36146 sagt, das Werkzeug sei nicht
+aufgenommen worden, und erscheint, wenn das gemessene Werkzeug nicht das ist, das der
+Drucker ausgewählt hat. Was zu tun ist, steht daher in den Abschnitten, die die Tabelle
+verlinkt: bei 36144 die Schritte unter [36193](#36193), bei 36146 die unter
+[36190](#36190) und bei 36145 die unter [36194](#36194), oder unter [36195](#36195),
+wenn das Log die Zeile zum Neustart enthält. Bei 36130 unter diesen Versionen bestimmt
+die Log-Zeile den Abschnitt.
+
+Auch Retry wirkt anders. Im Quellcode von 9.1.0 nimmt Retry auf jedem dieser Bildschirme
+dasselbe Werkzeug erneut auf und wiederholt die Schritte dieses Werkzeugs, beim
+Druckstart einschließlich der Reinigung, während die Firmware, an der diese Seite
+geschrieben wurde, auf den meisten Bildschirmen wieder beim ersten Werkzeug begann. Die
+Kalibrierung aus dem Menü hat in 9.1.0 einen weiteren Bildschirm: 36138 Tool pickup
+failed, mit Retry und Abort, wenn sich gar kein Werkzeug aufnehmen ließ.
 
 ## Überprüfung
 
@@ -424,7 +489,17 @@ Wenn Sie einer dieser Bildschirme zu einer Lösung geführt hat oder ein Schritt
 nichts bewirkt hat, ist genau diese Meldung das, was diese Seite eine Stufe höher
 bringt. Siehe [Mitwirken](contributing.md).
 
-Die aufgeteilten Codes gibt es nur in Firmware, die aus dem Fork gebaut ist. Den
+Die aufgeteilten Codes gibt es nur in den Builds des Forks auf 6.9.2. Seine Builds auf
+8.0.1 und später wurden bei den Tags 8.0.1-hy.5, 8.0.3-hy.3 und 9.1.0-hy.1 geprüft und
+enthalten keinen davon: In den Quelldateien, die entscheiden, welcher Bildschirm
+erscheint, unterscheidet sich 9.1.0-hy.1 von der Standard-Firmware 9.1.0 nur in den
+Düsentemperaturen der Reinigungsschritte und in einer optionalen Messung, die es
+zwischen ihnen einfügt. Die Zuordnung der Fehler zu den Bildschirmen von 8.0.0 bis
+9.1.0 ist aus dem Standard-Quellcode bei diesen beiden Tags gelesen. Bisher hat niemand
+dieser Seite einen dieser Bildschirme gemeldet, und nichts davon wurde an einem Drucker
+ausprobiert.
+
+Den
 fehlgeschlagenen Schritt zu melden statt eines einzigen allgemeinen Dialogs wurde
 upstream in [Firmware-Issue 5482](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5482)
 vorgeschlagen. Ein Prusa-Entwickler antwortete am 23. September 2026, dass der Hersteller
@@ -437,17 +512,18 @@ Seite weiterhin 36130 und schreibt dieselben Log-Zeilen wie 6.9.1.
 [7.0.0](https://help.prusa3d.com/downloads/core-one-indx), am 15. Oktober 2026 auf
 Prusas Download-Seite veröffentlicht, führt die Meldung des fehlgeschlagenen Schritts
 ebenfalls nicht auf: Ihre Versionshinweise sagen nichts zu Fehlern der
-Werkzeug-Offset-Kalibrierung. Ihr Quellcode ist noch nicht veröffentlicht, daher lassen sich ihre Log-Zeilen nicht mit
-dieser Seite abgleichen. Ein Besitzer meldet unter 7.0.0 den Bildschirm 36130 zusammen
-mit der Log-Zeile, die diese Seite 36193 zuordnet
+Werkzeug-Offset-Kalibrierung. Ihr inzwischen veröffentlichter Quellcode hat denselben
+einzelnen Bildschirm und dieselben Log-Zeilen wie 6.9.1. Ein Besitzer meldet unter 7.0.0
+den Bildschirm 36130 zusammen mit der Log-Zeile, die diese Seite 36193 zuordnet
 ([Firmware-Issue 5548](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5548)),
-für diesen Fehler sind also zumindest beide unverändert. Weder 7.0.1, veröffentlicht am
-19. Oktober 2026 mit einer einzigen Behebung für ein Hängenbleiben beim Start, noch
-8.0.0, veröffentlicht am 22. Oktober 2026, führt sie auf. Die Versionshinweise zu 8.0.0
-ändern zwar die Fehlerbildschirme allgemein, indem sie den Hash des Druckers und die
-Signaturmarkierungen entfernen und den QR-Code vereinfachen, sagen aber nichts zu
-Fehlern der Werkzeug-Offset-Kalibrierung. Was die Standard-Firmware am Ende anzeigt,
-muss nicht den Codes auf dieser Seite entsprechen.
+was dazu passt. 7.0.1, veröffentlicht am 19. Oktober 2026 mit einer einzigen Behebung
+für ein Hängenbleiben beim Start, ist im Quellcode ebenso. 8.0.0, veröffentlicht am
+22. Oktober 2026, ist die erste Version, deren Quellcode einige dieser Fehler auf
+eigenen Bildschirmen meldet, siehe [was 8.0.0 bis 9.1.0 anzeigen](#stock-8). Ihre
+Versionshinweise führen das nicht auf: Sie ändern die Fehlerbildschirme allgemein,
+indem sie den Hash des Druckers und die Signaturmarkierungen entfernen und den QR-Code
+vereinfachen, sagen aber nichts zu Fehlern der Werkzeug-Offset-Kalibrierung. Was die
+Standard-Firmware anzeigt, entspricht nicht den aufgeteilten Codes auf dieser Seite.
 
 Prusas eigene Codes für einige dieser Fehler stehen bereits in seiner öffentlichen
 [Fehlercode-Liste](https://github.com/prusa3d/Prusa-Error-Codes/blob/9e609385d1c18cc080bcfaaf2bd1d6a7cd7cf5ad/yaml/buddy-error-codes.yaml).
@@ -459,7 +535,8 @@ und am 2. Oktober als freigegeben markiert
 der Drucker ihn erwartet, und 36145 Sensor Failure, wenn der Sensor während der Messung
 verstummt. Ein dritter, 36146 Tool Not Picked, folgte am 5. Oktober
 ([Commit](https://github.com/prusa3d/Prusa-Error-Codes/commit/bc278daf0a10e6657048416623a9e2e7f7845643))
-und ist noch nicht als freigegeben markiert. Sein Commit beschreibt ihn als Meldung
+und war damals nicht als freigegeben markiert; in der Liste im Quellcode von 9.1.0
+ist er freigegeben, als Tool Not Picked Up. Sein Commit beschreibt ihn als Meldung
 einer fehlgeschlagenen Werkzeugaufnahme, bei der die Motoren eingeschaltet bleiben; er
 ist also möglicherweise eine allgemeine Prüfung der Werkzeugaufnahme und nicht
 spezifisch für diese Kalibrierung. Alle drei wurden hinzugefügt, bevor 6.9.2 am 7.
@@ -467,11 +544,13 @@ Oktober erschien, und 6.9.2 zeigt sie nicht an. Am Core One L lauten sie 37144, 
 und 37146. Die Änderung vom September formuliert außerdem 36134 Unsafe Sensor Position
 um: Statt zum Reinigen von Düse und Sensor aufzufordern, sagt der Text nun, der Sensor
 sei möglicherweise aus seiner Lage gestoßen worden. Allein nach ihren Beschreibungen
-liegt 36144 am nächsten bei 36193 auf dieser Seite, 36145 bei 36194 und 36146 bei 36190,
-aber welche Prüfungen sie auslösen, lässt sich erst lesen, wenn der Quellcode
-veröffentlicht ist. Die Versionshinweise zu 7.0.0, 7.0.1 und 8.0.0 erwähnen sie nicht,
-und kein Besitzer hat gemeldet, einen davon gesehen zu haben; welche Version sie
-anzeigt, falls überhaupt schon eine, ist also nicht bekannt.
+liegt 36144 am nächsten bei 36193 auf dieser Seite, 36145 bei 36194 und 36146 bei 36190.
+Der Quellcode bestätigt das nur zum Teil: 36144 wird von der Prüfung hinter 36193
+ausgelöst und 36146 von einer der beiden hinter 36190, aber 36145 ist anders abgegrenzt
+als 36194, wie [oben](#stock-8) beschrieben. Die Versionshinweise zu 7.0.0, 7.0.1 und
+8.0.0 erwähnen sie nicht. Nach dem Quellcode ist 8.0.0 die erste Version, die sie
+anzeigt, und 7.0.0 und 7.0.1 tun es nicht. Kein Besitzer hat dieser Seite gemeldet,
+einen davon gesehen zu haben.
 
 ## Verwandt
 

@@ -19,7 +19,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5526
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5518
 superseded_by:
-source_sha:   25d74179e3ea5623d62e061c57eb3314116caeaf4545db166e92a8d2d79b3e2b
+source_sha:   f5d9c7af08c8af0415d7eb0cac875464f49e40b8529e6aeb160066c39d23cdf6
 ---
 # Werkzeug-Offset-Kalibrierung schlägt fehl: Bett in Z nicht ausgerichtet
 
@@ -47,9 +47,11 @@ Die Meldung am Bildschirm fordert Sie auf zu prüfen, ob die Düse sauber ist. W
 das getan haben und nichts geladen ist, ist diese Seite das Nächste, was auszuschließen
 ist.
 
-Firmware, die aus hyiger/Prusa-Firmware-Buddy gebaut ist, meldet eine verworfene
+Die Builds von hyiger/Prusa-Firmware-Buddy auf Prusas 6.9.2 melden eine verworfene
 Berührung auf dem Sensor stattdessen als `36193`, dort teilt sich dieser Fehler also
-keinen Code mehr mit der Sensorplatine.
+keinen Code mehr mit der Sensorplatine. Die Standard-Firmware meldet sie ab 8.0.0 als
+`36144` Sensor Not Found, und die späteren Builds des Forks, darunter 9.1.0-hy.1, tun
+das ebenso; siehe [was 8.0.0 bis 9.1.0 anzeigen](../codes.md#stock-8).
 
 ## Details
 
