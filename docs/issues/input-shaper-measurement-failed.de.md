@@ -1,13 +1,13 @@
 ---
 title:        Input-Shaper-Kalibrierung bricht mit „Measurement failed“ ab
 confidence:   provisional
-updated:      2026-11-08
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One / Core One+ with INDX, mostly Founders Edition; one Founders Edition with the Gen 2 upgrade
 toolhead:     INDX (one report is an 8-tool head; the rest do not say)
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.9.0 and 6.9.1-beta; one report also on 6.6.3, and an update from another reporter on 6.9.2, 6.9.1 and 6.6.3; no reports on 7.0.0 or later, whose calibration and accelerometer code is unchanged from 6.9.2 (source-checked)
+firmware:     6.9.0 and 6.9.1-beta; one report also on 6.6.3, and an update from another reporter on 6.9.2, 6.9.1 and 6.6.3; two reports on 9.1.0, one saying 7.0.1 and 8.0.x worked; calibration and accelerometer code unchanged from 6.9.2 through 8.0.0 (source-checked); 9.1.0 accelerometer-axis fix from Prusa's notes, source not read
 sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5436
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.6.0
@@ -31,6 +31,7 @@ sources:
   - https://help.prusa3d.com/downloads/core-one-indx
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v7.0.0...v8.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/ProjectOptions.cmake
@@ -38,7 +39,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/accelerometer_remote.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/a738685d8ddafbe135315874988ef5dcbf047e81
 superseded_by:
-source_sha:   fcd97c1a81ca4c67eef9ed47b0a82b5e965f4029439a8db4b2b6568ca1dde12f
+source_sha:   4ba4fc02edacdbe3bbaf31fbdbfe5539a64d345d217bc92fa9ab03ea2b2d3691
 ---
 # Input-Shaper-Kalibrierung bricht mit „Measurement failed“ ab
 
@@ -46,6 +47,31 @@ source_sha:   fcd97c1a81ca4c67eef9ed47b0a82b5e965f4029439a8db4b2b6568ca1dde12f
     Jeder Bericht über diesen Fehler stammt aus einem einzigen GitHub-Issue. Mehrere
     INDX-Besitzer haben dort eigene Berichte ergänzt, doch ein Issue ist eine Quelle, und
     Prusa hat noch nicht gesagt, woran es liegt. `provisional`.
+
+!!! note "Firmware 9.1.0 korrigiert die Achsen des Beschleunigungssensors, und der Fehler wird darauf weiterhin gemeldet"
+    Prusas [Notes zu 9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
+    veröffentlicht am 3. Dezember 2026, führen eine Korrektur dafür auf, dass die
+    Input-Shaper- und die Phase-Stepping-Kalibrierung die falschen Achsen des Kopfes
+    ausgelesen haben. Der Beschleunigungssensor im INDX-Kopf ist laut den Notes anders
+    montiert als der des Nextruders, und die Firmware hatte ihn gelesen, als wäre er
+    der eines Nextruders, sodass beide Kalibrierungen in den falschen Richtungen
+    gemessen haben. Prusa bittet Besitzer, beide Kalibrierungen nach dem Update erneut
+    auszuführen, weil die früheren Ergebnisse von den falschen Achsen stammen. Die
+    Notes erwähnen weder "Measurement failed" noch #5436 und sagen damit nicht, dass
+    dies die Ursache des hier beschriebenen Fehlers war.
+
+    Zwei Besitzer haben den Fehler seither in #5436 unter 9.1.0 gemeldet. Einer hat
+    einen Gen-2-INDX, die Einstellung **1.5GT Belts** eingeschaltet und eine
+    Rechtwinkligkeitsprüfung des Gantrys, die besteht; seine Kalibrierung bricht mal
+    nach der Messung von X und mal gegen Ende von Y ab, sie lief einmal durch, nachdem
+    er die Riemen nachgestellt hatte, und er hat ein Log angehängt. Der andere hat
+    kein Gen-2-Upgrade und die Einstellung ausgeschaltet und sagt, die Kalibrierung
+    habe unter 7.0.1 und 8.0.x wieder funktioniert und unter 9.1.0 aufgehört. Dieser
+    zweite Bericht ist der erste überhaupt zu 7.0.1 oder 8.0.x, und er widerspricht
+    der Lesart weiter unten, dass sich in diesen Releases für den INDX nichts geändert
+    hat; die Seite hält beides fest und entscheidet sich nicht. Beide Besitzer stehen
+    im selben Issue wie alle früheren Berichte, die Stufe bleibt also `provisional`.
+    Der Quellcode von 9.1.0 wurde für diese Seite nicht gelesen.
 
 ## Zusammenfassung
 
@@ -69,7 +95,9 @@ Beschleunigungssensor-Code des INDX so, wie er in 6.9.2 war. Der
 einzige Bericht seit dem Erscheinen von 6.9.2 ist ein Nachtrag eines Besitzers, der
 zur Beta berichtet hatte: Seit er 6.9.2 geflasht hat, scheitert die Kalibrierung einen
 Schritt früher, beim Beschleunigungssensor, und das blieb auch nach der Rückkehr zu
-6.9.1 so. Zu 7.0.0 oder neuer hat noch niemand berichtet. Die erste Prüfung, die ein
+6.9.1 so. Zwei Besitzer melden den Fehler inzwischen unter 9.1.0, dem Release, dessen
+Notes eine Korrektur am Beschleunigungssensor des INDX aufführen; siehe den Hinweis
+oben. Die erste Prüfung, die ein
 Prusa-Entwickler nannte, galt der Einstellung **1.5GT Belts**, die zu den tatsächlich im
 Drucker eingebauten Riemen passen muss. Die Rückkehr zur Firmware 6.6.3 brachte die
 Kalibrierung bei zwei Besitzern wieder zum Laufen, wobei einer von ihnen sie dort
@@ -279,9 +307,11 @@ machen nur wenige Angaben; der Gen-2-Besitzer sagt nicht, wie bei ihm die Einste
 und einer der beiden Besitzer, bei denen es half, hat es dort inzwischen scheitern
 sehen. Sein Nachtrag ist der einzige Bericht zu 6.9.2 oder zu einer Rückkehr zu 6.9.1,
 und er beschreibt, dass der Fehler zur Kalibrierung des Beschleunigungssensors
-gewandert ist. Zu 7.0.0, 7.0.1 oder 8.0.0 hat noch niemand berichtet. Bei einer
-erneuten Prüfung am 8. November 2026 hatte das Issue keine Kommentare, die neuer waren
-als dieser Nachtrag.
+gewandert ist. Zu 7.0.0, 7.0.1 oder 8.0.0 hat niemand einen Fehlschlag gemeldet. Bei
+einer erneuten Prüfung am 9. Dezember 2026 hat das Issue zwei neuere Kommentare, beide
+von Besitzern mit 9.1.0 und beide im Hinweis am Seitenanfang beschrieben; einer von
+ihnen sagt, die Kalibrierung habe unter 7.0.1 und 8.0.x funktioniert. Prusa hat auf
+keinen der beiden geantwortet.
 
 Die beiden Berichte über die Riemeneinstellung in den Montagehinweisen betreffen die
 Einstellung und die Dock-Kalibrierung; keiner von beiden berichtete diesen Fehler. Die
@@ -309,7 +339,9 @@ Versionshinweisen zu 6.6.0. Die Behebung am Beschleunigungssensor in 8.0.0 und i
 Kennzeichnung stammen aus den ausführlichen Hinweisen zu 8.0.0; dass sie den INDX nicht
 erreicht und dass der Kalibrier- und Beschleunigungssensor-Code des INDX von 6.9.2 bis
 8.0.0 unverändert ist, ergibt sich aus den Build-Optionen und dem Vergleich der Tags.
-Das ist, was der Code sagt, kein Test an einem Drucker.
+Das ist, was der Code sagt, kein Test an einem Drucker. Die Achsenkorrektur in 9.1.0
+stammt allein aus Prusas Notes zu 9.1.0; ihr Quellcode wurde für diese Seite nicht
+gelesen.
 
 Was weiterhelfen würde: dass Prusa eine Ursache nennt oder eine Behebung ausliefert,
 oder ein Bericht in einem separaten Thread oder Issue.

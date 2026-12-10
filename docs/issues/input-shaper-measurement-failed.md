@@ -1,13 +1,13 @@
 ---
 title:        Input shaper calibration stops with "Measurement failed"
 confidence:   provisional
-updated:      2026-11-08
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One / Core One+ with INDX, mostly Founders Edition; one Founders Edition with the Gen 2 upgrade
 toolhead:     INDX (one report is an 8-tool head; the rest do not say)
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.9.0 and 6.9.1-beta; one report also on 6.6.3, and an update from another reporter on 6.9.2, 6.9.1 and 6.6.3; no reports on 7.0.0 or later, whose calibration and accelerometer code is unchanged from 6.9.2 (source-checked)
+firmware:     6.9.0 and 6.9.1-beta; one report also on 6.6.3, and an update from another reporter on 6.9.2, 6.9.1 and 6.6.3; two reports on 9.1.0, one saying 7.0.1 and 8.0.x worked; calibration and accelerometer code unchanged from 6.9.2 through 8.0.0 (source-checked); 9.1.0 accelerometer-axis fix from Prusa's notes, source not read
 sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5436
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.6.0
@@ -31,6 +31,7 @@ sources:
   - https://help.prusa3d.com/downloads/core-one-indx
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v7.0.0...v8.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/ProjectOptions.cmake
@@ -46,6 +47,28 @@ superseded_by:
     Every report of the failure comes from a single GitHub issue. Several INDX owners
     have added their own reports to it, but one issue is one source, and Prusa has not
     yet said what is wrong. `provisional`.
+
+!!! note "Firmware 9.1.0 corrects the accelerometer's axes, and the failure is still reported on it"
+    Prusa's [9.1.0 notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
+    released on 3 December 2026, list a fix for the Input Shaper and Phase Stepping
+    calibrations measuring along the wrong axes. The accelerometer in the INDX head
+    is mounted differently from the Nextruder's, the notes say, and the firmware had
+    read it as if it were a Nextruder's, so both calibrations measured along the wrong
+    directions. Prusa asks owners to run both calibrations again after updating,
+    because the earlier results came from the wrong axes. The notes do not mention
+    "Measurement failed" or #5436, so they do not say that this was the cause of the
+    failure described here.
+
+    Two owners have since reported the failure on 9.1.0 in #5436. One has a Gen 2 INDX
+    with the **1.5GT Belts** setting on and a gantry squareness check that passes; their
+    calibration sometimes stops after measuring X and sometimes near the end of Y, it
+    worked once after they adjusted the belts, and they attached a log. The other has
+    no Gen 2 upgrade and the setting off, and says the calibration had worked again on
+    7.0.1 and 8.0.x and stopped working on 9.1.0. That second account is the first
+    report of any kind from 7.0.1 or 8.0.x, and it disagrees with the reading below
+    that nothing changed for the INDX in those releases; the page records both and
+    does not pick one. Both owners are in the same issue as every earlier report, so
+    the tier stays `provisional`. This page has not read the 9.1.0 source.
 
 ## Summary
 
@@ -65,8 +88,9 @@ code the INDX firmware does not build, see below. The source of 7.0.0 and 8.0.0,
 public, leaves the INDX's calibration and accelerometer code as it was in 6.9.2. The
 only report since 6.9.2 came out is an update from an owner who had reported on the
 beta: since they flashed 6.9.2 the calibration fails one step earlier, at the
-accelerometer, and it still did after going back to 6.9.1. Nobody has reported on
-7.0.0 or later. A Prusa developer's
+accelerometer, and it still did after going back to 6.9.1. Two owners now report the
+failure on 9.1.0, the release whose notes list an accelerometer fix for the INDX; see
+the note above. A Prusa developer's
 first check was the **1.5GT Belts** setting, which must match the belts actually on the
 printer. Going back to firmware 6.6.3 got the calibration working for two owners, though
 one of them now finds it failing there too. A
@@ -247,8 +271,10 @@ the Gen 2 owner does not say how their 1.5GT Belts setting is set. The disagreem
 whether 6.6.3 alone fixes it is unresolved, and one of the two owners it fixed has since
 reported it failing there. That owner's update is the only report on 6.9.2 or on a
 return to 6.9.1, and it describes the failure moving to the accelerometer calibration.
-Nobody has reported on 7.0.0, 7.0.1 or 8.0.0. Rechecked on 8 November 2026, the issue
-had no comments newer than that update.
+Nobody has reported a failure on 7.0.0, 7.0.1 or 8.0.0. Rechecked on 9 December 2026,
+the issue has two newer comments, both from owners on 9.1.0 and both described in the
+note at the top; one of them says the calibration worked on 7.0.1 and 8.0.x. Prusa has
+not replied to either.
 
 The two reports about the belt setting in the assembly notes concern the setting and
 dock calibration; neither reported this failure. The two forum threads in the sources
@@ -271,7 +297,8 @@ with input shaper calibration errors is from Prusa's 6.6.0 release notes. The 8.
 accelerometer fix and its tags are from the detailed 8.0.0 notes; that it does not
 reach the INDX, and that the INDX's calibration and accelerometer code is unchanged
 from 6.9.2 through 8.0.0, come from the build options and from comparing the tags. That
-is what the code says, not a test on a printer.
+is what the code says, not a test on a printer. The 9.1.0 axis fix is from Prusa's
+9.1.0 notes alone; its source was not read for this page.
 
 What would move this forward: Prusa naming a cause or shipping a fix, or a report in a
 separate thread or issue.

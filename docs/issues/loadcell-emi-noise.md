@@ -1,13 +1,13 @@
 ---
 title:        Probing fails or nozzle never touches the bed — loadcell noise
 confidence:   reported
-updated:      2026-11-10
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.6.0 to 8.0.0 in owners' reports; source read from 6.9.0 to 8.0.0; 8.0.2-alpha homing change as the vendor describes it
+firmware:     6.6.0 to 8.0.0 in owners' reports; source read from 6.9.0 to 8.0.0; homing calibration change of 8.0.2-alpha, 8.0.3 and 9.1.0 as the vendor describes it
 sources:
   - https://help.prusa3d.com/article/loadcell-measure-failed-31526-core-one-35526-core-one-l-36526-core-one-indx-26526-mk4s-13526-mk4-27526-mk3-9s-21526-mk3-9-36526-core-one-indx_405741
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-not-touching-bed-during-probing/
@@ -38,6 +38,11 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.1
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.2
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3-beta
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v8.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/probe.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/selftest/selftest_loadcell_indx.cpp
@@ -351,7 +356,11 @@ thread, one alongside other changes and two more who changed nothing else, `repo
   mixes several changes. A further owner switched the LEDs off and put ferrites on every
   cable they could reach at the same time, and their failures stopped too. Another owner
   in #5526, for whom ferrite beads (placement not stated) did not help, finds that
-  switching the strip off seems to work every time; and the owner in #5518 described
+  switching the strip off seems to work every time; a later commenter there, on
+  8.0.0, finds Z homing and bed probing very unreliable with the strip on and had not
+  yet tried ferrites; a third still has the failures with the strip off, ferrite
+  beads fitted and the cabling redone, and says the vendor suspects the head and has
+  promised a replacement cable, with no result posted yet; and the owner in #5518 described
   above had their print-start homing failures stop with it off. Two later owners in the
   forum thread switched only the strip off. For one, whose mesh probing had needed many
   taps at most points and often given up, every point then needed a single tap; they had
@@ -501,6 +510,46 @@ one machine over three or four prints, `provisional`.
     working. It is not a release; as of that date the newest INDX firmware is still
     8.0.0. The fix rests on the vendor's word and one owner's log, `provisional`.
 
+    That change has since shipped. The stable
+    [8.0.2](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.2),
+    released on 16 November 2026, does not have it: its notes list a fix for a crash
+    when crash detection triggers during homing and nothing about the homing
+    calibration. Prusa published the change the same day as
+    [8.0.3-beta](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3-beta)
+    and on 2 December in the stable
+    [8.0.3](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3),
+    whose notes describe it as the developer had: the calibration first looks for a
+    working sensitivity at the default motor current and repeats the search at a
+    second current if that fails, which takes longer.
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
+    released on 3 December for the INDX printers, follows 8.0.3, and its notes list no
+    further change to homing. According to the
+    [9.0.0 notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0),
+    whose changes 9.1.0 brings to the Core One INDX where they apply, the
+    `HOMING CALIBRATION NEEDED` prompt now offers to start the calibration itself when
+    it appears outside a print.
+
+    In #5520 several owners report the homing calibration passing on the alpha or the
+    beta where it had failed before. A number of them still see the early-trigger
+    message, during the calibration and in ordinary homing afterwards, and one says it
+    came back after a quiet start on the beta. One owner had two prints shift badly
+    after calibrating on the alpha and went back to 6.8.1; the developer answered that
+    a shift like that after the calibration settled on the higher current looks like
+    the belt slip the lower current was introduced to prevent. On 23 November the
+    developer wrote that the remaining early triggers are expected with the beta, and
+    that Prusa had gone through a community contributor's analysis and found it sound:
+    during the calibration the stall detection is armed while the motor is still
+    accelerating. Prusa said it would test that change on its own printers and, if it
+    holds up, take it and keep the two-current search as a fallback, with no version
+    named. Owners running unofficial builds with that change report calibrations
+    without the message, though one printer with an early main board needed a further
+    change from another contributor's test build. An owner who compared stock 9.1.0 with
+    two such builds had the calibration pass on all three, with many early triggers on
+    stock 9.1.0 and few or none on the others. None of that further work is in a
+    release as of 9 December 2026.
+    That the two-current calibration shipped is first-party; how well it works rests
+    on owners in one issue, `provisional`.
+
 If none of that helps, particularly if the failure happens only with the heater on
 and you are on an early board revision, the path is hardware replacement through the
 vendor. One owner reported success wrapping the wiring at the controller connector in
@@ -605,7 +654,10 @@ firmware repository and a developer's explanation, not on owner reports. What 7.
 7.0.1 and 8.0.0 change, here and in homing, comes from their source and GitHub notes,
 published on 2026-11-03; that is a reading of the code, not an observed result. The
 8.0.2-alpha homing change is described only in the developer's comment on #5520, with
-one owner's log behind it; its source was not published when this was checked.
+one owner's log behind it; its source was not published when this was checked. The
+same change is now in Prusa's notes for 8.0.3-beta and 8.0.3, which 9.1.0 follows; this
+page has not read the 8.0.3 or 9.1.0 source. Every owner result with it comes from
+#5520, one issue, so how well it works stays `provisional`.
 
 ## Related
 

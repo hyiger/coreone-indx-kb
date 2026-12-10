@@ -1,13 +1,13 @@
 ---
 title:        Werkzeug-Offset-Kalibrierung schlägt fehl — kontaktloser Offset-Sensor
 confidence:   reported
-updated:      2026-11-08
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.9.0 for the calibration regression, addressed in 6.9.1-beta and carried into 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (source-checked); first owner reports on 7.0.0; the 7.0.0 startup hang fixed in 7.0.1 and 8.0.0; no reports yet on 8.0.0; the board fault is not version-specific
+firmware:     6.9.0 for the calibration regression, addressed in 6.9.1-beta and carried into 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (source-checked); first owner reports on 7.0.0; the 7.0.0 startup hang fixed in 7.0.1 and 8.0.0; no reports yet on 8.0.0; 9.1.0 startup error for an undetected sensor from Prusa's notes; the board fault is not version-specific
 sources:
   - https://help.prusa3d.com/article/tool-offset-failed-36130-core-one-indx_1089016
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5442
@@ -41,9 +41,11 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/852dedffe929cf95ea5031c9e8a8e234f1536d9d
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/ebe27870c752655f48de9af57bc28e6f337c0e3d
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5585
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
 superseded_by:
-source_sha:   e644d4389673bd5f9fe1bbf077dddea82028bc3fc561d004c080b53610a3a389
+source_sha:   7a29d142fec07c550fc738cd7c243243f3eb4ef37b3ab1f302d2c91305bcf2bb
 ---
 # Werkzeug-Offset-Kalibrierung schlägt fehl — kontaktloser Offset-Sensor
 
@@ -300,7 +302,9 @@ einzigen berichteten Fall behoben.
     Angabe mit einem KI-Assistenten verfasst wurde. Siehe
     [Firmware-Issue 5473](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5473).
     Das Ergebnis dieser Wiederholung hat der Melder nicht nachgereicht; die einzige
-    Antwort im Issue ist ein automatischer Hinweis, der es als veraltet markiert.
+    Antwort im Issue ist ein automatischer Hinweis, der es als veraltet markiert. Es
+    wurde am 16. November 2026 wegen Inaktivität automatisch geschlossen, was nichts
+    über eine Korrektur sagt.
 
     **Der Hersteller hat dieselbe Taktänderung vorgenommen.** Der Quellcode von
     6.9.1-beta, und damit die stabile 6.9.1, halbiert den Referenztakt des Sensors. Der
@@ -490,7 +494,22 @@ Was diesen Fehler verwirrend macht:
   aufwärmen kann. Die Firmware hat einen
   [Rotbildschirm-Fehler, 36274](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml),
   für eine Kopfplatine unterhalb ihres zulässigen Bereichs; der Bericht sagt nicht, ob
-  der Besitzer diesen Fehler gesehen hat und welche Firmware er verwendet.
+  der Besitzer diesen Fehler gesehen hat und welche Firmware er verwendet. Drei weitere
+  Besitzer schlossen sich der Anfrage im November und Dezember an, alle mit Druckern
+  in kalten Räumen, die nicht starten, zwei davon nennen einen Gen-2-INDX mit acht
+  Werkzeugen. Einer nennt den Fehler 36276, der in der
+  [Liste von 9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml)
+  für einen zu niedrigen Umgebungstemperaturwert des Kopfes steht, eine von der
+  Platinentemperatur getrennte Prüfung, und sagt, das Update auf Firmware 9 habe
+  daran nichts geändert. Prusa hat nicht geantwortet. Das sind mehrere Besitzer in
+  einem einzigen Issue, `provisional`. Die Raumtemperaturen, die sie nennen, werden
+  hier zurückgehalten. Ein Sensor, der gar nicht erkannt wird, ist wieder ein anderer
+  Fall: Ab
+  [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0)
+  versucht der Drucker nicht mehr endlos, seine Platinen zu starten. Nach kurzer
+  Wartezeit hält er laut Prusas Notes mit einem `PUPPY ERROR`-Bildschirm an, auf dem
+  `Puppy TOOL_OFFSET_SENSOR not responding` steht; gesehen hat ihn bislang kein
+  Besitzer, der davon berichtet hätte.
 
 ### Vorgehen, der Reihe nach
 

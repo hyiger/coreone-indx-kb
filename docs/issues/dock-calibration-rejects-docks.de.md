@@ -51,7 +51,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_utils.h
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_utils_indx.cpp
 superseded_by:
-source_sha:   6d25c7b0c27db21b4d0f876b5ea64fa95feece9a6262e1332e0d2e4e9875f224
+source_sha:   75e5d29a9d3c92f4cc19a4519f2ae35daefcb63a85ef9fe5a540ffe1b0134c84
 ---
 # Dock-Kalibrierung lehnt einige oder alle Docks ab
 
@@ -418,8 +418,9 @@ zu 7.0.1 und 8.0.0, die ausführlichen auf GitHub eingeschlossen, sagen nichts z
 Homing. Am 10. November stellte ein Prusa-Entwickler dort einen Build von 8.0.2-alpha
 ein, dessen Homing-Kalibrierung den Motorstrom selbst wählt, und das Log eines
 Besitzers damit sah behoben aus; die Einzelheiten stehen auf der
-[Seite zur Wägezelle](loadcell-emi-noise.md). Ob er an der Dock-Kalibrierung etwas
-ändert, hat bisher niemand gesagt. Ein
+[Seite zur Wägezelle](loadcell-emi-noise.md). Diese Änderung wurde am
+2. Dezember 2026 mit 8.0.3 ausgeliefert und steckt in 9.1.0. Bis zum 9. Dezember hat
+in #5520 niemand gesagt, ob sie an der Dock-Kalibrierung etwas ändert. Ein
 weiterer Besitzer berichtet dort, dass an seinem Drucker, der ebenfalls den Homing-Fehler
 zeigt, auch die Dock-Kalibrierung stockte: Unter 6.9.2 war er kaum über das vierte Dock
 hinausgekommen, und nach der Rückkehr zu 6.9.0, wo der Homing-Fehler schwächer ausfiel,

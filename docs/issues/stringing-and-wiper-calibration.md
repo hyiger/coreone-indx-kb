@@ -1,13 +1,13 @@
 ---
 title:        Blobs dragged into the print — nozzle wiper and purge
 confidence:   reported
-updated:      2026-11-10
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       0.4mm reported
-firmware:     6.9.0, re-checked against 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (notes and source); earlier behavior noted throughout
+firmware:     6.9.0, re-checked against 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (notes and source); 8.0.2, 8.0.3, 9.0.0 and 9.1.0 from their notes only; earlier behavior noted throughout
 sources:
   - https://help.prusa3d.com/downloads/core-one-indx
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-cleaning-calibration-issues/
@@ -36,6 +36,10 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5567
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5568
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5563
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5674
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5617
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/maybe-im-becoming-a-convert/
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.1
@@ -311,6 +315,27 @@ just touching"), which needs no number.
     changing. Which step of the wizard they mean is not stated. `provisional` — a single
     report.
 
+!!! note "From 9.1.0 the nozzle cleaner calibration needs a tool with a 0.4 mm nozzle"
+    Prusa's [9.0.0 notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0),
+    whose changes reach the Core One INDX with
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
+    say the nozzle cleaner calibration now always uses a tool whose nozzle is set to
+    0.4 mm: the current tool if it qualifies, otherwise the first enabled tool that
+    does. If no tool has a 0.4 mm nozzle set, the calibration does not start and says
+    so. An owner whose eight tools all carry 0.25 mm nozzles filed this as a bug
+    ([#5674](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5674)):
+    before 9.1.0 they could calibrate with whichever tool was in the first slot, and
+    they recalibrate often, each time they empty the bin. The notes present it as an
+    intended change, and Prusa has not replied on the issue. The requirement is
+    first-party; the complaint is one owner, `provisional`.
+
+    The same two sets of notes change how full the printer thinks the cleaner is. It
+    now counts purges wherever they happen, weighs a purge more heavily than a tool
+    change, scales the waste of a tool change with the nozzle diameter, and shows the
+    fill in percent. Prusa warns that the reminder to empty the cleaner can therefore
+    come sooner than before. That is bookkeeping, not a change to the cleaning moves:
+    neither set of notes lists a change to the wipe itself or to its temperature.
+
 ### Workarounds that do not involve calibration
 
 - **Print a skirt or brim.** Several owners report this catching the initial debris
@@ -375,7 +400,10 @@ the same order as #5505: the nozzle should not sit in its purge while it cools, 
 cleaned as it cools, because by the time the wipe comes the material has set on the tip.
 So the complaint about the order rests on two reports in two issues. It has not been
 checked whether the #5505 reporter is independent of the PETG account above, and
-whether wiping first would help is untested.
+whether wiping first would help is untested. #5505 was closed automatically for
+inactivity on 8 December 2026 with no reply from Prusa, which says nothing about a
+fix. The reporter of #5500 wrote in late November that their fault still happens on
+8.0.3, but a great deal less; the 8.0.3 notes list no change to cleaning.
 
 Others come at it from the temperature side. In October a forum owner observed that the
 automatic clean runs far below printing temperature, too cool in their view to soften
@@ -510,7 +538,14 @@ is too large is their view. For probing failures in general, see
   and two more owners have added that they get blobs after a pause as well. In early
   October #5412 was flagged as stale, the same automatic step that preceded the closure
   of #5391; one of those two owners replied that it still affects them, and the flag was
-  lifted. Both requests remain open with no reply from Prusa, and neither the 7.0.0 nor
+  lifted. In early December both requests were flagged as stale and owners replied on
+  each to keep them open. A third owner has filed the same complaint as a bug, on 8.0.0
+  ([#5617](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5617)):
+  on resume the tool is picked and primed while the bed is still on its way up, the
+  nozzle oozes during the wait, and the print shows a gap where it restarts. The notes
+  for 8.0.2, 8.0.3, 9.0.0 and 9.1.0 list no change to that order either; 9.1.0 only
+  starts counting the purge made on resume toward the cleaner's fill.
+  Both requests remain open with no reply from Prusa, and neither the 7.0.0 nor
   the 8.0.0 notes list a change to that sequence: the nearest 7.0.0 items fix an extra
   blob when resuming after a power failure, tagged as already in 6.9.0, resuming with a
   cold tool after a filament change on another tool, and a Z shift after a Spool Join on
@@ -714,6 +749,18 @@ its wiring. A second owner says the same change cured it for them. That would fi
 false loadcell trigger while the heater warms up, the pattern described under
 [loadcell noise](loadcell-emi-noise.md), more than a misplaced wiper, but nobody in the
 issue has tested that, and it still comes from Gen 2 machines without an INDX.
+
+By 9 December 2026 the issue had grown to more than twenty comments, still without an
+INDX owner or a reply from Prusa on it. Owners report the same wipe in the air on 8.0.2
+and on 8.0.3-beta; one says it went away when they returned from 8.0.2 to 8.0.0, where
+others see it, and one sees it on some prints and not on others. A further owner
+confirms that keeping the hotend from heating during homing and the wipe cures it. The
+owner who first passed on that tip later wrote that Prusa's support put their fault
+down to interference in the head's main cable and sent a new one, and that with it
+both their slow Z homing and the wipe in the air were gone, on 8.0.2. That is one
+machine, without an INDX, but it is the first tested result pointing at the
+[loadcell signal](loadcell-emi-noise.md) rather than at the wiper code. It remains not
+carried over to the INDX.
 
 ## Related
 

@@ -1,13 +1,13 @@
 ---
 title:        In den Druck geschleppte Blobs — Düsenwischer und Spülvorgang
 confidence:   reported
-updated:      2026-11-10
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       0.4mm reported
-firmware:     6.9.0, re-checked against 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (notes and source); earlier behavior noted throughout
+firmware:     6.9.0, re-checked against 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (notes and source); 8.0.2, 8.0.3, 9.0.0 and 9.1.0 from their notes only; earlier behavior noted throughout
 sources:
   - https://help.prusa3d.com/downloads/core-one-indx
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-cleaning-calibration-issues/
@@ -36,6 +36,10 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5567
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5568
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5563
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5674
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5617
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/maybe-im-becoming-a-convert/
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.1
@@ -57,7 +61,7 @@ sources:
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/core-one-indx-blobs-at-color-change-layers-nozzle-wiper-dropping-filament-onto-print/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/
 superseded_by:
-source_sha:   70bfa500f926f90e3e5d8859f061c24da5c8e46a0532e499179d2a1dfe107da8
+source_sha:   d19c29b1f5be845f172efa3466511bada6f7d0825c801eaa95008e42f5ac6bd9
 ---
 # In den Druck geschleppte Blobs — Düsenwischer und Spülvorgang
 
@@ -342,6 +346,31 @@ eine Richtungsangabe („tiefer als nur berührend“), die keine Zahl benötigt
     Fotos zeigen, wie sich das Spülmaterial verändert. Welchen Schritt des Assistenten er
     meint, sagt er nicht. `provisional` — ein Einzelbericht.
 
+!!! note "Ab 9.1.0 braucht die Kalibrierung des Düsenreinigers ein Werkzeug mit 0.4-mm-Düse"
+    Prusas [Notes zu 9.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0),
+    deren Änderungen die Core One INDX mit
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0)
+    erreichen, sagen, dass die Kalibrierung des Düsenreinigers jetzt immer ein Werkzeug
+    verwendet, dessen Düse auf 0.4 mm eingestellt ist: das aktuelle Werkzeug, wenn es
+    passt, sonst das erste aktivierte, das passt. Ist bei keinem Werkzeug eine
+    0.4-mm-Düse eingestellt, startet die Kalibrierung nicht und meldet das. Ein
+    Besitzer, dessen acht Werkzeuge alle 0.25-mm-Düsen tragen, hat das als Fehler
+    gemeldet ([#5674](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5674)):
+    Vor 9.1.0 konnte er mit dem Werkzeug kalibrieren, das gerade im ersten Platz saß,
+    und er kalibriert oft neu, jedes Mal, wenn er den Behälter leert. Die Notes
+    stellen es als beabsichtigte Änderung dar, und Prusa hat im Issue nicht
+    geantwortet. Die Anforderung ist Herstellerangabe; die Beschwerde ist ein
+    einzelner Besitzer, `provisional`.
+
+    Dieselben beiden Notes ändern, für wie voll der Drucker den Reiniger hält. Er
+    zählt Spülvorgänge jetzt überall mit, wo sie stattfinden, gewichtet einen
+    Spülvorgang stärker als einen Werkzeugwechsel, skaliert den Abfall eines
+    Werkzeugwechsels mit dem Düsendurchmesser und zeigt den Füllstand in Prozent.
+    Prusa weist darauf hin, dass die Erinnerung zum Leeren des Reinigers deshalb
+    früher kommen kann als bisher. Das ist Buchführung, keine Änderung an den
+    Reinigungsbewegungen: Keine der beiden Notes nennt eine Änderung am Wischen selbst
+    oder an seiner Temperatur.
+
 ### Behelfslösungen ohne Kalibrierung
 
 - **Drucken Sie einen Skirt oder Brim.** Mehrere Anwender berichten, dass das die
@@ -414,7 +443,10 @@ abkühlt, sondern schon beim Abkühlen gereinigt werden, weil das Material bis z
 an der Spitze fest geworden ist. Die Beschwerde über die Reihenfolge stützt sich damit
 auf zwei Berichte in zwei Issues. Ob der Melder von #5505 unabhängig vom PETG-Bericht
 oben ist, wurde nicht geprüft, und ob ein Wischen vor dem Abkühlen hilft, ist nicht
-getestet.
+getestet. #5505 wurde am 8. Dezember 2026 wegen Inaktivität automatisch geschlossen,
+ohne Antwort von Prusa, was nichts über eine Korrektur sagt. Der Melder von #5500
+schrieb Ende November, sein Fehler trete unter 8.0.3 weiterhin auf, aber sehr viel
+seltener; die Notes zu 8.0.3 nennen keine Änderung an der Reinigung.
 
 Andere gehen die Sache von der Temperaturseite an. Im Oktober stellte ein Anwender im
 Forum fest, dass die automatische Reinigung weit unterhalb der Drucktemperatur läuft,
@@ -569,7 +601,16 @@ Spülen zu groß ist, ist ihre Einschätzung. Zu Fehlern beim Antasten allgemein
   Blobs entstehen. Anfang Oktober wurde #5412 als veraltet markiert — derselbe
   automatische Schritt, der der Schließung von #5391 vorausgegangen war; einer dieser
   beiden Anwender meldete, dass das Problem weiterhin auftritt, und die Markierung wurde
-  wieder entfernt. Beide Anfragen sind weiterhin offen und ohne Antwort von Prusa, und
+  wieder entfernt. Anfang Dezember wurden beide Anfragen als veraltet markiert, und
+  bei jeder meldeten sich Anwender, um sie offen zu halten. Ein dritter Anwender hat
+  dieselbe Beschwerde als Fehler gemeldet, unter 8.0.0
+  ([#5617](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5617)):
+  Beim Fortsetzen wird das Werkzeug aufgenommen und vorgefördert, während das Bett
+  noch auf dem Weg nach oben ist, die Düse tropft in der Wartezeit nach, und der Druck
+  zeigt an der Stelle des Wiedereinstiegs eine Lücke. Auch die Notes zu 8.0.2, 8.0.3,
+  9.0.0 und 9.1.0 nennen keine Änderung an dieser Reihenfolge; 9.1.0 beginnt lediglich,
+  den Spülvorgang beim Fortsetzen auf den Füllstand des Reinigers anzurechnen.
+  Beide Anfragen sind weiterhin offen und ohne Antwort von Prusa, und
   weder die Notes zu 7.0.0 noch die zu 8.0.0 nennen eine Änderung an diesem Ablauf: Die
   nächstliegenden Einträge in 7.0.0 beheben einen zusätzlichen Blob beim Fortsetzen
   nach einem Stromausfall, als bereits in 6.9.0 enthalten gekennzeichnet, das Fortsetzen
@@ -796,6 +837,19 @@ das Problem behoben hat. Das passt eher zu einem falschen Auslösen der Wägezel
 Heizung aufwärmt, dem Muster unter [Rauschen der Wägezelle](loadcell-emi-noise.md), als
 zu einem falsch platzierten Wischer, aber niemand im Issue hat das geprüft, und es
 stammt weiterhin von Gen-2-Maschinen ohne INDX.
+
+Bis zum 9. Dezember 2026 war das Issue auf über zwanzig Kommentare gewachsen, weiterhin
+ohne einen INDX-Besitzer und ohne Antwort von Prusa darin. Anwender berichten dasselbe
+Wischen in der Luft unter 8.0.2 und unter 8.0.3-beta; einer sagt, es sei verschwunden,
+als er von 8.0.2 zu 8.0.0 zurückging, wo andere es sehen, und einer sieht es bei manchen
+Drucken und bei anderen nicht. Ein weiterer Anwender bestätigt, dass es aufhört, wenn
+das Hotend während des Homings und des Wischens nicht heizt. Der Anwender, der diesen
+Tipp zuerst weitergegeben hatte, schrieb später, Prusas Support habe seinen Fehler auf
+Störungen im Hauptkabel des Kopfes zurückgeführt und ein neues geschickt, und damit
+seien sowohl sein langsames Z-Homing als auch das Wischen in der Luft verschwunden,
+unter 8.0.2. Das ist eine Maschine, ohne INDX, aber es ist das erste geprüfte Ergebnis,
+das auf das [Signal der Wägezelle](loadcell-emi-noise.md) statt auf den Wischer-Code
+deutet. Auf den INDX wird es weiterhin nicht übertragen.
 
 ## Verwandte Seiten
 

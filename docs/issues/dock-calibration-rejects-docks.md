@@ -371,7 +371,8 @@ connection with dock calibration. The 7.0.1 and 8.0.0 release notes, the detaile
 GitHub ones included, say nothing about homing. On 10 November a Prusa developer posted
 an 8.0.2-alpha build there whose homing calibration chooses the motor current itself,
 and one owner's log from it read as fixed; the
-[loadcell page](loadcell-emi-noise.md) has the details. Nobody has yet said whether it
+[loadcell page](loadcell-emi-noise.md) has the details. That change shipped in 8.0.3 on
+2 December 2026 and is in 9.1.0. As of 9 December nobody in #5520 has said whether it
 changes anything for dock calibration. Another owner there reports dock
 calibration stalling on their printer, which has the homing fault too: on 6.9.2 they had
 hardly been able to get beyond the fourth dock, and after going back to 6.9.0, where the

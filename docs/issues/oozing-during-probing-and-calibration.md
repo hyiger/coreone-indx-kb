@@ -1,13 +1,13 @@
 ---
 title:        Oozing spoils bed probing and tool calibration
 confidence:   reported
-updated:      2026-11-08
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       0.25mm, 0.4mm, 0.8mm reported
-firmware:     unknown for most reports; source read at the v6.9.1, v6.9.2, v7.0.0 and v8.0.0 tags
+firmware:     unknown for most reports; source read at the v6.9.1, v6.9.2, v7.0.0 and v8.0.0 tags; 8.0.2, 8.0.3, 9.0.0 and 9.1.0 from their notes only; one report each on 8.0.2 and 9.1.0
 sources:
   - https://forum.prusa3d.com/forum/prusa-indx-how-do-i-print-this-printing-help/petg-oozing-and-impeding-bed-probing/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/printing-pc-on-indx-oozing-at-bed-probing-leveling/
@@ -40,6 +40,11 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/gui/screen/filament/screen_filament_detail.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/210606e66889cb636f93de34fcd6bf052367222f
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5568
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5682
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.2
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5577
 superseded_by:
 ---
@@ -231,6 +236,32 @@ on 3 November say nothing on it either. On
 PC Blend, without naming a machine or a firmware version. No owner has yet reported how
 PC Blend probes on stable 6.9.1, 6.9.2, 7.0.0, 7.0.1 or 8.0.0.
 
+The notes for
+[8.0.2](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.2),
+[8.0.3](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3),
+[9.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0) and
+[9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
+released between 16 November and 3 December 2026, list nothing on probing temperature
+either. Two more owners added to the bug report in November. One sees the same failure
+with a carbon-fiber polycarbonate and gets through probing by turning the nozzle
+temperature down by hand while it probes. The other reports it unchanged on 8.0.2;
+lowering the probing temperature in their start G-code got the probing through, but
+the print then stopped on a thermal runaway error, with more than one tool, and they
+meant to contact support. That is one account of an edit backfiring, with the edit
+not shown, `provisional`. The report is still open with no reply from Prusa. In
+December an owner on 9.1.0 filed a separate bug
+([#5682](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5682))
+for PETG on a 0.8 mm nozzle: the nozzle leaves the cleaner clean, oozes a little more
+at each probed point, and after a handful of points the printer keeps probing the same
+spot; the one run in five that completed left too much on the tip for a first layer.
+A custom profile did not help them. They propose a lower default probing temperature
+for nozzles wider than 0.4 mm. One report, not yet answered, `provisional`.
+
+TODO(verify): the probing temperatures named in #5483 and #5682: the profile value
+the reports object to, the range one owner turns down to by hand, and the lower range
+proposed for nozzles wider than 0.4 mm. Withheld; all three are owners' figures from
+the two issues.
+
 **Adjusting it.** One owner widened the PC offset in the printer's start G-code and the
 failures stopped. The catch, which they pointed out themselves, is that a printer
 configuration update replaces the start G-code, so the edit has to be redone after each
@@ -256,7 +287,9 @@ leveling has failed on a fouled nozzle, do not count on the retry starting from 
 one. A
 [feature request](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5494)
 describes the head moving over to the wiper and then going back to the bed for another
-attempt without scrubbing the nozzle. An owner on the 6.9.1 beta, in the
+attempt without scrubbing the nozzle. That request was closed automatically for
+inactivity on 30 November 2026 with no reply from Prusa, so its closure says nothing
+about a fix. An owner on the 6.9.1 beta, in the
 [nozzle cleaning thread](https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-cleaning-calibration-issues/),
 found the tool left parked in the silicone wiper block, out of reach for cleaning by
 hand; the print went ahead only after several retries. Two other owners there describe
@@ -289,7 +322,8 @@ In practice: a failed bed leveling will not clean the nozzle for you, and after 
 tool offset calibration, cleaning by hand is followed by a fresh purge. An
 [upstream report](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5505) against
 the beta asks for the calibration retry to skip the purge and only reheat and wipe,
-since purging again feeds the problem back in. A second INDX owner filed much the same
+since purging again feeds the problem back in. It was closed the same way on
+8 December 2026, also without a reply. A second INDX owner filed much the same
 request separately in late October
 ([#5577](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5577)): when calibration
 fails on a dirty nozzle, the printer should clean it without extruding anything and try

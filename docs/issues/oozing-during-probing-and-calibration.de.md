@@ -1,13 +1,13 @@
 ---
 title:        Oozing verdirbt Bettabtastung und Werkzeugkalibrierung
 confidence:   reported
-updated:      2026-11-08
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       0.25mm, 0.4mm, 0.8mm reported
-firmware:     unknown for most reports; source read at the v6.9.1, v6.9.2, v7.0.0 and v8.0.0 tags
+firmware:     unknown for most reports; source read at the v6.9.1, v6.9.2, v7.0.0 and v8.0.0 tags; 8.0.2, 8.0.3, 9.0.0 and 9.1.0 from their notes only; one report each on 8.0.2 and 9.1.0
 sources:
   - https://forum.prusa3d.com/forum/prusa-indx-how-do-i-print-this-printing-help/petg-oozing-and-impeding-bed-probing/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/printing-pc-on-indx-oozing-at-bed-probing-leveling/
@@ -40,9 +40,14 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/gui/screen/filament/screen_filament_detail.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/210606e66889cb636f93de34fcd6bf052367222f
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5568
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5682
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.2
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5577
 superseded_by:
-source_sha:   490cbfa2b11ecdff12277e794409eac32aa961a5af332d5e3d9afebfe1a0781a
+source_sha:   6d8aac27448096252da0409b5a1001a253582e56875c91dc8a340c4dd3013dee
 ---
 # Oozing verdirbt Bettabtastung und Werkzeugkalibrierung
 
@@ -251,6 +256,35 @@ Fehlerberichts gleich beim ersten Versuch mit PC Blend auf den Fehler, ohne Masc
 oder Firmware-Version zu nennen. Wie PC Blend unter den stabilen Versionen 6.9.1, 6.9.2,
 7.0.0, 7.0.1 oder 8.0.0 abtastet, hat bislang kein Besitzer berichtet.
 
+Auch die Notes zu
+[8.0.2](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.2),
+[8.0.3](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3),
+[9.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0) und
+[9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
+veröffentlicht zwischen dem 16. November und dem 3. Dezember 2026, nennen nichts zur
+Abtasttemperatur. Im November kamen im Fehlerbericht zwei weitere Besitzer dazu. Einer
+sieht denselben Fehlschlag mit einem kohlefaserverstärkten Polycarbonat und kommt durch
+die Abtastung, indem er die Düsentemperatur währenddessen von Hand herunterdreht. Der
+andere meldet es unverändert unter 8.0.2; ein Absenken der Abtasttemperatur in seinem
+Start-G-Code brachte die Abtastung durch, aber der Druck brach danach mit einem
+Thermal-Runaway-Fehler ab, bei mehr als einem Werkzeug, und er wollte den Support
+kontaktieren. Das ist ein einzelner Bericht über eine Änderung, die nach hinten
+losging, ohne dass die Änderung gezeigt wird, `provisional`. Der Bericht ist weiterhin
+offen und ohne Antwort von Prusa. Im Dezember meldete ein Besitzer mit 9.1.0 einen
+eigenen Fehler
+([#5682](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5682))
+für PETG an einer 0.8-mm-Düse: Die Düse verlässt den Reiniger sauber, tropft an jedem
+abgetasteten Punkt etwas mehr nach, und nach einer Handvoll Punkten tastet der Drucker
+immer wieder dieselbe Stelle ab; der eine von fünf Durchläufen, der durchlief, ließ zu
+viel an der Spitze zurück für eine erste Schicht. Ein eigenes Profil half ihm nicht. Er
+schlägt eine niedrigere voreingestellte Abtasttemperatur für Düsen vor, die weiter als
+0.4 mm sind. Ein Bericht, noch unbeantwortet, `provisional`.
+
+TODO(verify): die in #5483 und #5682 genannten Abtasttemperaturen: der Profilwert,
+den die Berichte beanstanden, der Bereich, auf den ein Besitzer von Hand herunterdreht,
+und der niedrigere Bereich, der für Düsen weiter als 0.4 mm vorgeschlagen wird.
+Zurückgehalten; alle drei sind Angaben von Besitzern aus den beiden Issues.
+
 **Anpassen.** Ein Besitzer vergrößerte den PC-Abstand im Start-G-Code des Druckers, und
 die Fehlschläge hörten auf. Der Haken, auf den er selbst hinwies: Ein
 Konfigurationsupdate des Druckers ersetzt den Start-G-Code, sodass die Änderung nach
@@ -280,7 +314,9 @@ gescheitert, sollten Sie nicht darauf zählen, dass der nächste
 Versuch mit einer sauberen beginnt. Eine
 [Funktionsanfrage](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5494)
 beschreibt, wie der Kopf zum Abstreifer fährt und dann für einen weiteren Versuch zum
-Bett zurückkehrt, ohne die Düse zu säubern. Ein Besitzer mit der 6.9.1-Beta fand im
+Bett zurückkehrt, ohne die Düse zu säubern. Diese Anfrage wurde am 30. November 2026
+wegen Inaktivität automatisch geschlossen, ohne Antwort von Prusa, sodass ihre
+Schließung nichts über eine Korrektur sagt. Ein Besitzer mit der 6.9.1-Beta fand im
 [Thread zur Düsenreinigung](https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-cleaning-calibration-issues/)
 das Werkzeug im Silikon-Abstreifblock geparkt vor, wo die Düse für eine Reinigung von
 Hand nicht erreichbar war; der Druck lief erst nach mehreren Wiederholungen an. Zwei
@@ -320,7 +356,8 @@ einer gescheiterten Werkzeug-Offset-Kalibrierung folgt auf die Reinigung von Han
 erneutes Spülen. Ein
 [Bericht an den Hersteller](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5505)
 zur Beta bittet darum, dass die Wiederholung der Kalibrierung das Spülen auslässt und
-nur wieder aufheizt und abstreift, da erneutes Spülen das Problem wieder einspeist. Ein
+nur wieder aufheizt und abstreift, da erneutes Spülen das Problem wieder einspeist. Er
+wurde am 8. Dezember 2026 auf dieselbe Weise geschlossen, ebenfalls ohne Antwort. Ein
 zweiter INDX-Besitzer reichte Ende Oktober unabhängig davon eine weitgehend gleiche
 Anfrage ein ([#5577](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5577)):
 Scheitert die Kalibrierung an einer verschmutzten Düse, soll der Drucker sie reinigen,

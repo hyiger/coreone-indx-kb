@@ -1,13 +1,13 @@
 ---
 title:        Probing schlägt fehl oder die Düse berührt das Bett nie — Rauschen im Wägezellensignal
 confidence:   reported
-updated:      2026-11-10
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.6.0 to 8.0.0 in owners' reports; source read from 6.9.0 to 8.0.0; 8.0.2-alpha homing change as the vendor describes it
+firmware:     6.6.0 to 8.0.0 in owners' reports; source read from 6.9.0 to 8.0.0; homing calibration change of 8.0.2-alpha, 8.0.3 and 9.1.0 as the vendor describes it
 sources:
   - https://help.prusa3d.com/article/loadcell-measure-failed-31526-core-one-35526-core-one-l-36526-core-one-indx-26526-mk4s-13526-mk4-27526-mk3-9s-21526-mk3-9-36526-core-one-indx_405741
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-not-touching-bed-during-probing/
@@ -38,6 +38,11 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.1
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.2
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3-beta
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v8.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/probe.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/selftest/selftest_loadcell_indx.cpp
@@ -46,7 +51,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/bedlevel/ubl/G29.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/include/marlin/Configuration_COREONE_adv.h
 superseded_by:
-source_sha:   c4e8d1369cb49c1074d8be0f122146cc51cfc48d7ae556b133c41fd7fa1c0523
+source_sha:   d534793e1242a3072ac482f693970f970d4ad76df7224aafc7d551e945792554
 ---
 # Probing schlägt fehl oder die Düse berührt das Bett nie — Rauschen im Wägezellensignal
 
@@ -400,7 +405,12 @@ Forumsthread einen, der zugleich anderes änderte, sowie zwei weitere, die sonst
   gleichzeitig Ferrite auf jedes Kabel, das er erreichen konnte, und auch seine
   Fehlschläge hörten auf. Ein anderer Besitzer in #5526, bei dem Ferritperlen
   (Anbringungsort nicht angegeben) nicht halfen, stellt fest, dass das Ausschalten des
-  Streifens offenbar jedes Mal wirkt; und beim oben beschriebenen Besitzer in #5518
+  Streifens offenbar jedes Mal wirkt; ein späterer Kommentator dort, mit 8.0.0,
+  findet Z-Homing und Bettabtastung bei eingeschaltetem Streifen sehr unzuverlässig
+  und hatte Ferrite noch nicht probiert; ein dritter hat die Fehlschläge weiterhin,
+  bei ausgeschaltetem Streifen, montierten Ferritperlen und neu verlegter
+  Verkabelung, und sagt, der Hersteller vermute den Kopf und habe ein Ersatzkabel
+  zugesagt, ein Ergebnis steht noch aus; und beim oben beschriebenen Besitzer in #5518
   hörten die Fehlschläge der Referenzfahrt beim Druckstart damit auf. Zwei spätere
   Besitzer im Forumsthread schalteten nur den Streifen aus. Bei einem, dessen
   Mesh-Abtasten an den meisten Punkten viele Antastungen gebraucht und oft aufgegeben
@@ -571,6 +581,53 @@ Maschine über drei oder vier Drucke, `provisional`.
     Firmware für den INDX. Die Korrektur stützt sich auf das Wort des Herstellers und
     das Log eines Besitzers, `provisional`.
 
+    Diese Änderung ist inzwischen ausgeliefert. Die stabile
+    [8.0.2](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.2),
+    veröffentlicht am 16. November 2026, enthält sie nicht: Ihre Notes nennen eine
+    Korrektur für einen Absturz, wenn die Crash-Erkennung während des Homings auslöst,
+    und nichts zur Homing-Kalibrierung. Prusa veröffentlichte die Änderung am selben
+    Tag als
+    [8.0.3-beta](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3-beta)
+    und am 2. Dezember in der stabilen
+    [8.0.3](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3),
+    deren Notes sie so beschreiben wie zuvor der Entwickler: Die Kalibrierung sucht
+    zuerst beim Standard-Motorstrom nach einer funktionierenden Empfindlichkeit und
+    wiederholt die Suche bei einem zweiten Strom, wenn das scheitert, was länger
+    dauert.
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
+    veröffentlicht am 3. Dezember für die INDX-Drucker, folgt auf 8.0.3, und ihre
+    Notes nennen keine weitere Änderung am Homing. Laut den
+    [Notes zu 9.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0),
+    deren Änderungen 9.1.0 auf die Core One INDX bringt, soweit sie dort gelten,
+    bietet die Meldung `HOMING CALIBRATION NEEDED` jetzt an, die Kalibrierung selbst
+    zu starten, wenn sie außerhalb eines Drucks erscheint.
+
+    In #5520 berichten mehrere Besitzer, dass die Homing-Kalibrierung mit der Alpha
+    oder der Beta besteht, wo sie zuvor gescheitert war. Etliche von ihnen sehen die
+    Meldung zum frühen Auslösen weiterhin, während der Kalibrierung und danach beim
+    gewöhnlichen Homing, und einer sagt, sie sei nach einem ruhigen Anfang mit der
+    Beta zurückgekehrt. Bei einem Besitzer verschoben sich nach der Kalibrierung mit
+    der Alpha zwei Drucke stark, und er ging zurück auf 6.8.1; der Entwickler
+    antwortete, ein solcher Versatz, nachdem die Kalibrierung beim höheren Strom
+    gelandet ist, sehe nach dem Durchrutschen der Riemen aus, das der niedrigere Strom
+    verhindern sollte. Am 23. November schrieb der Entwickler, das verbleibende frühe
+    Auslösen sei mit der Beta zu erwarten, und Prusa habe die Analyse eines
+    Mitwirkenden aus der Community durchgesehen und für stichhaltig befunden: Während
+    der Kalibrierung wird die Blockiererkennung scharf geschaltet, solange der Motor
+    noch beschleunigt. Prusa wolle diese Änderung an eigenen Druckern testen und sie,
+    wenn sie sich bewährt, übernehmen und die Suche mit zwei Strömen als Rückfallebene
+    behalten; eine Version wurde nicht genannt. Besitzer mit inoffiziellen Builds, die
+    diese Änderung enthalten, berichten von Kalibrierungen ohne die Meldung, wobei ein
+    Drucker mit einer frühen Hauptplatine eine weitere Änderung aus dem Test-Build
+    eines anderen Mitwirkenden brauchte. Ein Besitzer, der die unveränderte 9.1.0 mit
+    zwei solchen Builds verglich, bestand die Kalibrierung mit allen dreien, mit
+    vielen frühen Auslösungen unter der unveränderten 9.1.0 und wenigen oder keinen
+    unter den anderen. Nichts von dieser weiteren Arbeit steckt am 9. Dezember 2026 in
+    einem Release.
+    Dass die Kalibrierung mit zwei Strömen ausgeliefert wurde, ist Herstellerangabe;
+    wie gut sie wirkt, stützt sich auf Besitzer in einem einzigen Issue,
+    `provisional`.
+
 Wenn nichts davon hilft, insbesondere wenn der Fehler nur bei eingeschalteter Heizung
 auftritt und Sie eine frühe Platinenrevision haben, führt der Weg über einen
 Hardwaretausch beim Hersteller. Ein Besitzer berichtete stattdessen von Erfolg damit,
@@ -689,7 +746,10 @@ nicht auf Berichte von Besitzern. Was 7.0.0, 7.0.1 und 8.0.0 hier und beim Homin
 2026-11-03; das ist eine Lesart des Codes, kein beobachtetes Ergebnis. Die
 Homing-Änderung in 8.0.2-alpha ist nur im Kommentar des Entwicklers zu #5520
 beschrieben, gestützt auf das Log eines Besitzers; ihr Quellcode war bei dieser Prüfung
-nicht veröffentlicht.
+nicht veröffentlicht. Dieselbe Änderung steht jetzt in Prusas Notes zu 8.0.3-beta und
+8.0.3, auf die 9.1.0 folgt; der Quellcode von 8.0.3 und 9.1.0 wurde für diese Seite
+nicht gelesen. Jedes Ergebnis von Besitzern damit stammt aus #5520, einem einzigen
+Issue, sodass ihre Wirksamkeit `provisional` bleibt.
 
 ## Verwandte Seiten
 

@@ -1,13 +1,13 @@
 ---
 title:        Tool offset calibration fails — contactless offset sensor
 confidence:   reported
-updated:      2026-11-08
+updated:      2026-12-09
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.9.0 for the calibration regression, addressed in 6.9.1-beta and carried into 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (source-checked); first owner reports on 7.0.0; the 7.0.0 startup hang fixed in 7.0.1 and 8.0.0; no reports yet on 8.0.0; the board fault is not version-specific
+firmware:     6.9.0 for the calibration regression, addressed in 6.9.1-beta and carried into 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (source-checked); first owner reports on 7.0.0; the 7.0.0 startup hang fixed in 7.0.1 and 8.0.0; no reports yet on 8.0.0; 9.1.0 startup error for an undetected sensor from Prusa's notes; the board fault is not version-specific
 sources:
   - https://help.prusa3d.com/article/tool-offset-failed-36130-core-one-indx_1089016
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5442
@@ -41,6 +41,8 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/852dedffe929cf95ea5031c9e8a8e234f1536d9d
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/ebe27870c752655f48de9af57bc28e6f337c0e3d
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5585
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
 superseded_by:
 ---
@@ -274,7 +276,8 @@ tension, which support may suggest, has not fixed a single reported case.
     assistant. See
     [firmware issue 5473](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5473).
     The reporter has not posted the result of that repeat; the only reply on the issue is
-    an automated notice marking it stale.
+    an automated notice marking it stale. It was closed automatically for inactivity on
+    16 November 2026, which says nothing about a fix.
 
     **The vendor made the same clock change.** The 6.9.1-beta source, and so the
     stable 6.9.1, halves the sensor's reference clock. The
@@ -437,7 +440,21 @@ What makes this fault confusing:
   has a
   [red-screen error, 36274](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml),
   for a head board below its allowed range; the report
-  does not say whether that is what they saw, or which firmware they run.
+  does not say whether that is what they saw, or which firmware they run. Three more
+  owners joined the request in November and December, all with printers in cold rooms
+  that will not start, two of them naming a Gen 2 INDX with eight tools. One names the
+  error as 36276, which in the
+  [9.1.0 list](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml)
+  is the head's ambient temperature reading being too low, a separate check from the
+  board's own, and says that updating to firmware 9 did not change it. Prusa has not
+  replied. That is several owners in one issue, `provisional`. The room temperatures
+  they quote are withheld here. A sensor that is not detected at all is different
+  again: from
+  [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0)
+  the printer no longer keeps trying to start its boards without end. After a short
+  wait it stops on a `PUPPY ERROR` screen reading
+  `Puppy TOOL_OFFSET_SENSOR not responding`, according to Prusa's notes; no owner has
+  reported seeing it yet.
 
 ### What to do, in order
 
