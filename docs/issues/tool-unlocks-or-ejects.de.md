@@ -1,7 +1,7 @@
 ---
 title:        Werkzeug entriegelt sich oder fällt aus dem Kopf
 confidence:   provisional
-updated:      2026-11-10
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -32,9 +32,9 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/gui/MItem_tools.hpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/parking.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/feedrates/standard_feedrates_indx.cpp
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
 superseded_by:
-source_sha:   0bf92b69b88a14c203aad7c7646d034508ca251a9aec6e1b1f1341b2e890e649
+source_sha:   27d17fb39509c010759fe28a5b3fe70c492fb02d3c84c375cff15bcad6cd4663
 ---
 # Werkzeug entriegelt sich oder fällt aus dem Kopf
 
@@ -99,7 +99,7 @@ falls der Extruder noch nicht weit genug gefördert hat
 Prusas mitgelieferter Werkzeugwechsel-G-Code ergänzt bei einem bereits vorgefüllten
 Werkzeug, wenn kein Reinigungsturm verwendet wird, einen eigenen kurzen Schub, der als
 abschließende Verriegelung kommentiert ist
-([Profilpaket 2.5.13](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini)).
+([Profilpaket 2.5.19](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)).
 Ein Rückwärtslauf abseits eines Docks zieht also konstruktionsbedingt nicht immer nur
 zurück: Bei einem gerade aufgenommenen Werkzeug könnte er es freigeben, und genau das
 verhindert diese Absicherung. Das Modul steht schon im veröffentlichten Quellcode von
@@ -284,7 +284,7 @@ angehobene Temperatur und die Pause für flexibles Filament, aus dem Thread zum
 verknäuelten TPU; hier zurückgehalten.
 
 Die Reihenfolge der Schritte, die er beschreibt, stimmt mit dem mitgelieferten
-Werkzeugwechsel-G-Code in Prusas Profilpaket 2.5.13 bei ausgeschaltetem Reinigungsturm
+Werkzeugwechsel-G-Code in Prusas Profilpaket 2.5.19 bei ausgeschaltetem Reinigungsturm
 überein, wie bei ihm, hier geprüft; dass ein kalter Schub das TPU verknäuelt, ist seine
 Deutung, von einem Drucker. Ein festsitzendes Werkzeug meldet er nicht. Ein am Antrieb
 ausknickender Strang ist aber genau die Art Knäuel, von dem die Besitzer mit flexiblem

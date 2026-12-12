@@ -7,7 +7,7 @@ printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.9.0+16311
+firmware:     7.0.1+16905
 sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy
   - https://help.prusa3d.com/article/buddy-firmware-specific-g-code-commands_633112
@@ -15,62 +15,40 @@ sources:
   - https://docs.duet3d.com/User_manual/Reference/Gcodes
   - https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/
   - https://github.com/SimplyPrint/slicer-profiles-db
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.9.1
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.0...v6.9.1
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.10.ini
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.11.ini
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5508
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.9.2
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.1...v6.9.2
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/issues/49
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.12.ini
   - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx
   - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/GCode/GCodeProcessor.cpp
   - https://help.prusa3d.com/downloads/core-one-indx
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.10.1
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.10.1/ProjectOptions.cmake
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.10.1/src/gui/MItem_hardware.hpp
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini
   - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/PlaceholderParser.cpp
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.6.ini
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.7.ini
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v8.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/config/M200-M205.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/planner.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/parking.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/feedrates/standard_feedrates_indx.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/marlin_stubs/G750.cpp
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/nozzle_cleaner/nozzle_cleaner.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/bedlevel/ubl/G29.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/control/T.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_indx.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5592
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.14.ini
   - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/libslic3r/PrintConfig.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/include/marlin/Configuration_COREONE.h
-  - https://github.com/prusa3d/PrusaSlicer/releases/tag/version_3.0.0-alpha13
   - https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-printed-tpu-on-my-indx/
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.15.ini
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.17.ini
   - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp
   - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp
-  - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/resources/data/printer_gantries/geometries.json
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
 superseded_by:
-source_sha:   c38d348f3b24a4e105d180a64e44a576e020aa048f329542fbf1e93625867423
+source_sha:   c98c6581246fc9f7b7c34512ef2a91ccddf9b88c0132b42c8d7bbe07a7f9d5f8
 ---
 # Kommentierter G-Code für Start, Schichtwechsel und Werkzeugwechsel
 
 !!! info "Dies ist das Serienprofil, wortgetreu wiedergegeben"
-    Alles Folgende ist Prusas eigenes PrusaSlicer-Profil für den Core One INDX auf
-    Firmware 6.9.0 — keine Anpassung. Wenn Sie 6.9.0 einsetzen, ist das genau das, was
-    Sie bereits haben, bevor Sie irgendetwas ändern.
+    Alles Folgende ist Prusas eigenes PrusaSlicer-Profil für den Core One INDX, wie es
+    das Profilpaket 2.5.19 ausliefert — keine Anpassung. Wenn Ihr Slicer dieses Paket
+    hat, ist das genau das, was Sie bereits haben, bevor Sie irgendetwas ändern.
 
     Genau deshalb lohnt die Lektüre. Die Werte sind die ausgelieferten Voreinstellungen
     und nicht die Abstimmung eines einzelnen Anwenders; wer versteht, was jeder Block
@@ -78,299 +56,27 @@ source_sha:   c38d348f3b24a4e105d180a64e44a576e020aa048f329542fbf1e93625867423
     Ausgangsbasis, gegen die sich eigene Änderungen vergleichen lassen.
 
     Das Verhalten der Befehle ist gegen den Quellcode der Prusa-Firmware verifiziert. Das
-    Profil selbst ändert sich zwischen Firmware-Versionen, prüfen Sie also die oben
-    genannte Version gegen Ihre — das Profil von 6.6.3 wich an mehreren Stellen von
-    diesem ab.
+    Profil selbst ändert sich zwischen Paketen, prüfen Sie also das Paket in Ihrem Slicer
+    gegen das hier genannte.
 
-!!! warning "Für 6.9.0 geschrieben; die Firmware ist inzwischen bei 8.0.0"
-    Firmware 6.9.1 erschien am 25. September 2026 als stabile Version, 6.9.2 folgte am
-    7. Oktober, 7.0.0 am 15. Oktober, 7.0.1 am 19. Oktober und 8.0.0 am 22. Oktober. Die
-    Blöcke auf dieser Seite sind weiterhin das Profil von 6.9.0 und wurden bewusst nicht
-    an spätere Versionen angepasst. Prusas Profilpaket 2.5.10 vom 17. September liefert
-    diese Blöcke unverändert aus. Ebenso 2.5.11, das am 2. Oktober, eine Woche nach
-    6.9.1, in Prusas Profil-Repository erschien: Alle fünf INDX-Blöcke sind mit denen
-    aus 2.5.10 identisch, und die `M115`-Zeile nennt weiterhin 6.9.0. **Paket 2.5.12 vom
-    15. Oktober ist das erste, das sie ändert**, und 2.5.13 vom 22. Oktober ändert sie
-    erneut, während 2.5.14 vom 2. November sie so lässt, wie 2.5.13 sie hatte. Von den
-    fünf Paketen seither ändern 2.5.15, 2.5.17 und 2.5.19, das letzte vom 10. Dezember,
-    sie jeweils erneut; siehe den Hinweis unten. Weicht das Profil in Ihrem Slicer von
-    dem hier gezeigten ab, ist Ihres das aktuelle.
+!!! warning "Paket 2.5.19, das Firmware 7.0.1 nennt"
+    Die Blöcke auf dieser Seite sind die aus Prusas Profilpaket 2.5.19, eingecheckt am
+    10. Dezember 2026
+    ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini),
+    [Änderungsprotokoll](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)).
+    Seine `M115`-Zeile nennt Firmware 7.0.1. Weicht das Profil in Ihrem Slicer von dem
+    hier gezeigten ab, ist Ihres das aktuelle.
 
-    Die Firmware-Seite wurde gegen den öffentlichen Quellcode geprüft, durch einen
-    Vergleich [der Release-Tags 6.9.0 und 6.9.1](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.0...v6.9.1).
-    Kein hier kommentierter Befehl hat seine Bedeutung geändert, und `M574` hat weiterhin
-    keinen Handler. Zwei verhalten sich intern anders:
+    Die Erläuterungen zu den Befehlen wurden gegen den öffentlichen Firmware-Quellcode bis
+    8.0.0 geprüft. Prusa hat spätere Firmware veröffentlicht, darunter
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0), und
+    die Erläuterungen wurden gegen nichts nach 8.0.0 erneut geprüft.
 
-    - `G427` tastet kühler an, die Temperatur ist jetzt in der Firmware nach oben
-      begrenzt, und beim Antasten des Offset-Sensors sind mehr Versuche für einen
-      gültigen Messwert erlaubt. Diese Versuchszahl ist fest einkompiliert. Sie ist nicht
-      das Argument `P`, das weiterhin festlegt, wie viele Antastungen gemittelt werden,
-      und der Handler, der `R` und `P` ausliest, ist unverändert.
-    - Die Park-Routine hinter `G27` hebt Z schneller an, wenn sie sich vom Bett
-      wegbewegt, und es gibt eine Korrektur daran, wie `W3` auswählt, welche
-      Werkzeug-Parkposition verwendet wird — die Release Notes erwähnen sie nicht.
-
-    6.9.2 ändert daran nichts. Laut einem Vergleich
-    [der Release-Tags 6.9.1 und 6.9.2](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.1...v6.9.2)
-    fügt es die PVA- und BVOH-Filament-Presets des Druckers hinzu, die die Release Notes
-    von 6.9.1 angekündigt hatten, die im Build dieser Version aber fehlten, und
-    berührt keinen G-Code-Handler.
-
-    Prusa hat am 3. November Release-Tags und Quellcode für 7.0.0, 7.0.1 und 8.0.0
-    veröffentlicht, und ein
-    [Vergleich der Tags 6.9.2 und 8.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v8.0.0)
-    erweitert die Prüfung bis einschließlich 8.0.0. (Bis November konnte diese Seite die
-    Befehlserläuterungen nur bis 6.9.2 verifizieren.) Für die hier kommentierten Befehle
-    ergibt er:
-
-    - `M574` und `M573` haben weiterhin keinen Handler, und keiner der drei Quellbäume
-      erwähnt einen der beiden; siehe den Hinweis zu `M574` unten.
-    - `G27` hat denselben Handler, und `W3` wählt dieselbe Werkzeug-Parkposition. Die
-      einzige INDX-Änderung am Park-Code verschiebt die Lade- und Entladepositionen für
-      Filament um den kalibrierten Versatz des Düsenreinigers, und die nutzt `G27 W3`
-      nicht.
-    - `G427` hat denselben Handler, liest `R` und `P` wie bisher und wählt seine
-      Antasttemperatur mit demselben Code. 8.0.0 ändert, was geschieht, wenn die Schritte
-      eines Werkzeugs fehlschlagen. Eine fehlgeschlagene Reinigung oder Antastung des
-      Druckblechs, die bisher den ganzen Durchgang neu startete, wiederholt nun nur dieses
-      Werkzeug, wie es eine fehlgeschlagene Messung am Sensor schon vorher tat. Drei
-      solcher Fehler erhalten einen eigenen Bildschirm, ein nicht aufgenommenes Werkzeug
-      (36146), ein nicht gefundener Sensor (36144) und ein Sensorfehler (36145); die
-      übrigen, darunter Fehler beim Reinigen und beim Antasten des Druckblechs, teilen sich
-      den allgemeinen Bildschirm 36130
-      ([Hinweise](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0),
-      [Quellcode](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp),
-      [Bildschirme von Stock-8.0.0](../codes.md#stock-800)).
-    - `G12` führt für `S90`, `S30` und `S91` dieselben INDX-Sequenzen aus; die Änderungen
-      am Handler betreffen den Nozzle Cleaner Lite, der im INDX-Build nicht enthalten ist.
-    - `G29` erhält in 7.0.0 einen zusätzlichen Schritt. Stellt das Antasten ein zu unebenes Bett
-      fest, führt die Firmware nun einmal von sich aus ihre Z-Achsen-Ausrichtung durch,
-      tastet erneut an und fragt Sie nur, wenn das fehlschlägt
-      ([Hinweise zu 7.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v7.0.0),
-      [Quellcode von `G29`](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/bedlevel/ubl/G29.cpp)).
-      `G29 P1` unten kann also nun eine Z-Ausrichtung einschließen.
-    - `M204` erhält einen Parameter `F`; siehe unten.
-
-    Die übrigen hier kommentierten Handler sind entweder unverändert oder so geändert,
-    dass die Zeilen des Profils weiterhin tun, was sie taten. Zwei
-    Einträge in den
-    [Versionshinweisen](https://help.prusa3d.com/downloads/core-one-indx) zu 7.0.0
-    liegen nahe an dieser Seite, und beide sind als Übernahmen aus früheren Versionen
-    gekennzeichnet. Das schnellere Anheben von Z beim Parken, gekennzeichnet mit 6.9.1
-    und 6.10.2, ist die `G27`-Änderung, die schon 6.9.1 brachte. Die verbesserte
-    Reinigung mit dem Nozzle Wiper, gekennzeichnet mit 6.10.1, stammt aus der
-    Firmware-Linie des XL, in der
-    [6.10.1](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.10.1)
-    den Nozzle Wiper als Hardware des XL+ einführte. Laut einem Kommentar im
-    [Quellcode des Hardware-Menüs](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.10.1/src/gui/MItem_hardware.hpp)
-    dieser Version heißt der Abstreifer intern Nozzle Cleaner Lite, und in ihren
-    [Build-Optionen](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.10.1/ProjectOptions.cmake)
-    ist das eine von der Reinigungsstation des INDX getrennte Funktion, die für den INDX
-    nicht gebaut wird. Keiner der beiden Einträge ist neu in 7.0.0. Nur ein neuer Eintrag
-    nennt den Düsenreiniger: Lade- und Entladepositionen nutzen nun dessen kalibrierten
-    Versatz. Er betrifft die eigenen Lade- und Entladebewegungen der Firmware, und der
-    Quellcode bestätigt das: Die Änderung beschränkt sich auf diese beiden Parkpositionen
-    ([Quellcode zum Parken](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/parking.cpp)).
-    Die `G12`-Sequenzen, die das Profil aufruft, rechneten über `G750` bereits vom
-    kalibrierten Ursprung des Reinigers aus und sind unverändert
-    ([Quellcode des Reinigers](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/nozzle_cleaner/nozzle_cleaner.cpp)).
-
-    Auch zwei Einträge in den
-    [Hinweisen](https://help.prusa3d.com/downloads/core-one-indx) zu 8.0.0, beide neu,
-    berühren diese Seite. Der erste gibt `M204` einen Parameter `F`. Nach den
-    ausführlicheren [GitHub-Versionshinweisen](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0)
-    und dem [Handler](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/config/M200-M205.cpp)
-    begrenzt er, wie stark der Filamentvorschub bei Druckbewegungen beschleunigen darf,
-    also bei Bewegungen, in denen sich der Extruder zusammen mit X und Y bewegt, damit
-    Pressure Advance keine abrupten Änderungen der Extrudergeschwindigkeit verlangt.
-    Würde eine Bewegung die Grenze überschreiten, senkt der
-    [Planer](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/planner.cpp)
-    die Beschleunigung der ganzen Bewegung, ebenso die Kurvengeschwindigkeit an
-    Übergängen neben einer Extrusion, nicht nur die des Extruders; Fahrbewegungen ohne
-    Extrusion bleiben unberührt. Es ist ein einziger Wert für die ganze Maschine, nicht
-    einer je Werkzeug, mit einem in die Firmware einkompilierten Standardwert. `F0`
-    schaltet die Grenze ab, ein bloßes `M204` meldet sie nun mit, und laut den Hinweisen
-    fällt sie nach einem Neustart auf den Standardwert zurück. Die `M204`-Zeilen des
-    Profils setzen nur `S`, was `F` nicht berührt, und nichts in den Paketen 2.5.13 oder
-    2.5.14 gibt `M204 F` aus; mit dem Serienprofil gilt also während des ganzen Drucks der
-    Standardwert der Firmware. Ein Besitzer hat bereits um einen Schalter dafür in den
-    Druckereinstellungen gebeten
-    ([#5592](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5592)): Mit einem
-    selbst gebauten Profil für eine große Düse mache sie seine Drucke deutlich länger, und
-    er wolle nicht alle seine Dateien neu slicen, nur um eine `M204 F`-Zeile zu ergänzen.
-
-    Der zweite Eintrag bremst flexibles Filament weniger stark ab als zuvor. Der
-    [Quellcode der Vorschübe](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/feedrates/standard_feedrates_indx.cpp)
-    zeigt, dass es ein Faktor ist, der auf filamentabhängige Extruderbewegungen
-    angewendet wird, die die Firmware von sich aus ausführt, nicht aber auf
-    G-Code-Bewegungen. Die GitHub-Versionshinweise, die für alle Drucker gelten, nennen
-    Laden, Entladen, Spülen, Parken bei Pause und Fortsetzen, Werkzeugwechsel und
-    Reinigen. Im INDX-Build wendet der Quellcode ihn auf mehrere Bewegungen an, darunter
-    Laden und Entladen, auf die
-    Extruderbewegungen rund um Pause und Fortsetzen, auf den automatischen Rückzug, auf
-    den Rückzug rund um das Leeren des Abfallbehälters und auf das Spülen in den eigenen
-    Sequenzen des Reinigers. Nur der Werkzeugwechsler-Code des XL nutzt ihn bei einem
-    Werkzeugwechsel; der Werkzeugwechsel des INDX führt seine eigenen Extruderbewegungen,
-    die die Werkzeugverriegelung öffnen und schließen, mit festen Geschwindigkeiten aus
-    ([Quellcode des INDX-Werkzeugwechsels](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_indx.cpp)).
-    Keine Zeile des Profils ist betroffen: Die drei `G12`-Sequenzen, die es aufruft,
-    bewegen nur X und Y, sein `G27` übergibt eine eigene Rückzugsgeschwindigkeit, seine
-    `G750`-Bewegungen fordern die Anpassung nicht an, und seine Spülbewegungen sind
-    eigener G-Code. (Bis November beschrieb diese Seite die Änderung nach den kürzeren
-    Hinweisen auf der Download-Seite so, als betreffe sie nur die Düsenreinigung.)
-
-    TODO(verify): der Standardwert von `M204 F` am INDX; die GitHub-Versionshinweise zu
-    8.0.0 und der Quellcode nennen ihn beide, und er wird hier zurückgehalten, bis er an
-    Hardware geprüft ist.
-
-!!! note "Die Pakete 2.5.12 bis 2.5.19 haben drei dieser Blöcke geändert, nachdem diese Seite entstand"
-    Prusas Profilpaket 2.5.12, eingecheckt am 15. Oktober 2026, dem Tag, an dem Firmware
-    7.0.0 erschien, nennt in seinem
-    [Änderungsprotokoll](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)
-    ein überarbeitetes INDX-Werkzeugwechsel-Skript und einen neuen
-    Firmware-Versionshinweis. Ein Vergleich
-    [der Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.12.ini)
-    mit 2.5.11 ergibt:
-
-    - **Start:** Nur die `M115`-Zeile hat sich geändert. Sie nennt jetzt 6.9.2, als
-      `M115 U6.9.2+16336`, statt des unten gezeigten 6.9.0, und nicht 7.0.0.
-    - **Werkzeugwechsel:** an drei Stellen geändert, keine davon im Spülmuster.
-        - Die Park-Zeile mit `G27` und vier Filamentbewegungen rund um den Wechsel sind
-          jetzt von Kommentarzeilen `;EXCLUDE_E_START` und `;EXCLUDE_E_END` eingefasst:
-          der Schub, der ein bereits vorgefülltes Werkzeug verriegelt, der Schub vor den
-          Wischturm-Bewegungen und, auf beiden Pfaden, eine neue Bewegung, die
-          zurückgibt, was `G27 R` beim Parken zurückgezogen hat. Der G-Code-Prozessor von
-          PrusaSlicer liest diese Markierungen nur aus Kommentarzeilen und lässt die
-          Extruderbewegungen dazwischen aus seiner Zählung des Filamentverbrauchs heraus
-          ([Quellcode von PrusaSlicer 2.9.6](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/GCode/GCodeProcessor.cpp)).
-          In 2.5.11 fehlte dem einzigen vorhandenen Paar, um den Verriegelungsschub, das
-          Semikolon; es war also kein Kommentar, und der Prozessor reagierte nicht darauf.
-        - Das Vorschieben vor dem Spülen ist bei einem bereits vorgefüllten Werkzeug in
-          zwei Schritte geteilt: zuerst die Länge, die `G27 R` beim Parken zurückgenommen
-          hat, dann der Rest. Die Summe ist unverändert; nur der erste Teil liegt
-          innerhalb der Markierungen. Ein noch nicht vorgefülltes Werkzeug behält das
-          einzelne Vorschieben. Der Wischturm-Pfad teilt sein Vorschieben auf dieselbe
-          Weise.
-        - Der Rückzug nach dem Spülen auf dem Pfad über die Reinigungsstation fügt das
-          zusätzliche `+ 0.04` nicht mehr hinzu; siehe die Anmerkung dazu im Start-Block
-          weiter unten. Der Rückzug im Start-Block selbst fügt es weiterhin hinzu.
-    - **Vor dem Schichtwechsel, nach dem Schichtwechsel und Ende:** unverändert.
-
-    Paket 2.5.13 folgte am 22. Oktober, dem Tag, an dem Firmware 8.0.0 erschien. Sein
-    Änderungsprotokoll nennt ein aktualisiertes INDX-Skript für den Schichtwechsel und
-    einen weiteren Firmware-Versionshinweis, und ein Vergleich
-    [der Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini)
-    mit 2.5.12 bestätigt das:
-
-    - **Start:** wieder nur die `M115`-Zeile. Sie nennt jetzt 7.0.1, die Zwischenversion
-      vom 19. Oktober, als `M115 U7.0.1+16905`, und nicht 8.0.0.
-    - **Nach dem Schichtwechsel:** Jede der acht Prüfungen auf die PET-Familie im Abschnitt
-      zum Dock-Lüfter erhält ein angehängtes `.*`, sodass das Muster
-      `(PET|CPE|PCTG).*` lautet. Dadurch passt PETG wieder: Die Pakete 2.5.0 bis 2.5.6
-      prüften auf `(PETG|PET)`, was PETG erfasste, und die Neufassung in 2.5.7 ließ es
-      fallen; warum, erklärt der Abschnitt zum Schichtwechsel weiter unten.
-    - **Vor dem Schichtwechsel, Werkzeugwechsel und Ende:** gegenüber 2.5.12 unverändert.
-
-    Paket 2.5.14 folgte am 2. November. Ein Vergleich
-    [der Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.14.ini)
-    mit 2.5.13 zeigt alle fünf Blöcke unverändert, und die `M115`-Zeile nennt weiterhin
-    7.0.1, nicht 8.0.0. Die einzige Änderung an den INDX-Druckerprofilen daneben ist eine
-    in PrusaSlicer 2.9.7 neue Druckeroption, `used_filament_compensation`, nun für beide
-    INDX-Modelle gesetzt: ein Faktor auf den Filamentverbrauch, den der Slicer als Länge,
-    Volumen, Gewicht und Kosten meldet, der die Extrusionsbewegungen selbst unberührt lässt
-    ([Quellcode von PrusaSlicer 2.9.7](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/libslic3r/PrintConfig.cpp)).
-    Wie die Markierungen aus 2.5.12 betrifft er die Verbrauchszählung des Slicers, keine
-    Bewegung des Druckers. Der INDX erhält einen eigenen Wert, den diese Seite nicht
-    wiedergibt. Der Quellcode der Firmware 8.0.0 erklärt ihn. Dort liegen die
-    voreingestellten Schritte pro Millimeter des INDX-Extruders absichtlich unter dem Wert,
-    bei dem er genau die verlangte Länge fördert, ein normalisierter Fluss („normalised
-    flow“, wie der Quellcode es nennt), den die Firmware bei ihren eigenen
-    Servicebewegungen ausgleicht
-    ([Quellcode der Konfiguration](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/include/marlin/Configuration_COREONE.h)).
-    Der INDX-Faktor ist das gerundete Verhältnis dieser beiden Werte, so wie der Faktor des
-    Core One mit einem Werkzeug das Verhältnis seines eigenen Paares ist. Er bringt die
-    Verbrauchszählung des Slicers also in Einklang mit dem, was der Extruder tatsächlich
-    fördert. Das ist aus dem Paket und dem Quellcode gelesen, nicht an einer Spule
-    nachgewogen.
-
-    Fünf weitere Pakete folgten zwischen dem 10. November und dem 10. Dezember, und drei
-    davon ändern die Blöcke. Jedes wird hier mit seinem Vorgänger verglichen. Die
-    `M115`-Zeile nennt in allen fünf 7.0.1.
-
-    - **Paket 2.5.15 vom 10. November,** dessen
-      [Änderungsprotokoll](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)
-      INDX-Unterstützung für die Düsen 0.25, 0.6 und 0.8 nennt, ändert zwei Blöcke
-      ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.15.ini)).
-        - **Start:** Der Rückzug nach dem Spülen fügt das zusätzliche `+ 0.04` nicht mehr
-          hinzu; ab diesem Paket hat es also keiner der beiden Blöcke mehr. Siehe die
-          Anmerkung dazu im Start-Block weiter unten.
-        - **Werkzeugwechsel:** Das Spülen auf dem Pfad über die Reinigungsstation hängt
-          jetzt vom Düsendurchmesser des kommenden Werkzeugs ab. Eine 0.8-Düse erhält
-          ein eigenes, kürzeres Muster. Die anderen Größen behalten das bisherige, und
-          0.25 und 0.6 erhalten davor je eine kurze Positionierbewegung. Das Spülen im
-          Start-Block hat keine solche Verzweigung.
-    - **Paket 2.5.16 vom 12. November** lässt alle fünf Blöcke, wie sie waren.
-    - **Paket 2.5.17 vom 30. November** bringt den Core One L INDX, dessen Druckerprofile
-      eine Kopie der Blöcke führen, die mit der des Core One nicht identisch ist; diese
-      Seite behandelt die des Core One
-      ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.17.ini)).
-        - **Start:** Das Warten auf die Antasttemperatur lautet jetzt
-          `M109 R{probe_temp}`, nicht mehr `M109 S{probe_temp}`. Mit `S` wartet die
-          Firmware nur, solange die Düse aufheizt; mit `R` wartet sie auch darauf, dass
-          eine Düse, die heißer als das Ziel ist, auf dieses abkühlt
-          ([Quellcode von `M109`](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp)).
-        - **Werkzeugwechsel:** Zwei Zahlen stehen ohne ihr abschließendes `.0` da, sonst
-          ändert sich nichts.
-    - **Paket 2.5.18 vom 2. Dezember** lässt alle fünf Blöcke, wie sie waren.
-    - **Paket 2.5.19 vom 10. Dezember** nennt in seinem Änderungsprotokoll optimierte
-      INDX-Skripte für Start und Werkzeugwechsel
-      ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)).
-        - **Start und Werkzeugwechsel:** Die Zeile nach dem Rückzug, der auf das Spülen
-          folgt, hielt bisher einen einzigen Wert in `e_retracted` fest: die
-          Rückzugslänge plus die zusätzliche Länge des Filaments beim Wiederanfahren
-          nach einem Werkzeugwechsel. Jetzt hält sie dort nur die Rückzugslänge fest und
-          legt den Zusatz in einer zweiten Variable ab, `e_restart_extra`. Im
-          Werkzeugwechsel-Block betrifft das den Pfad über die Reinigungsstation; der
-          Wischturm-Pfad hält wie zuvor nur die Rückzugslänge fest. PrusaSlicer liest
-          beide Variablen nach dem Skript zurück, und sein nächstes Vorschieben schiebt
-          ihre Summe heraus
-          ([Quellcode von PrusaSlicer 2.9.8](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp)).
-          Die beiden Werte, die das Skript jetzt meldet, ergeben zusammen den einen, den
-          es zuvor meldete; der Slicer führt den Zusatz nun als Zusatz, nicht als
-          zurückgezogene Länge. Zuvor ließ das Skript `e_restart_extra` auf dem Wert,
-          den der Slicer für dieses Werkzeug ohnehin führte.
-        - **Vor dem Schichtwechsel, nach dem Schichtwechsel und Ende:** unverändert.
-
-    Neben den Blöcken ändert 2.5.19 Einstellungen, die die Blöcke lesen. Die zusätzliche
-    Länge beim Wiederanfahren nach einem Werkzeugwechsel, der Wert, den die neue Zeile
-    meldet, ist für die Düsen 0.6 und 0.8 erhöht. Achtzehn INDX-Filament-Voreinstellungen
-    erhalten eine eigene Rückzugslänge für den Werkzeugwechsel, oder eine leere wird
-    ausgefüllt; hat ein Filament eine, macht der Werkzeugwechsel-Block das Vorschieben
-    vor dem Spülen bei einem bereits vorgefüllten Werkzeug zur Summe aus Park-Rückzug und
-    dieser Länge, anstelle des Standardwerts, den er an seinem Anfang berechnet. Das sind
-    Einstellungen, und diese Seite gibt sie nicht wieder. Beim Core One L INDX ändert das
-    Paket außerdem das Schlüsselwort in den Druckernotizen, das das Portalmodell für den
-    sequenziellen Druck auswählt, auf ein eigenes dieses Druckers, für das PrusaSlicer
-    2.9.8 die Geometrie ergänzt
-    ([Geometriedatei](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/resources/data/printer_gantries/geometries.json)).
-
-    Die 3.0-Alphas führen eine eigene Kopie des INDX-Profils. Seit Alpha 13 vom
-    2. November enthält deren
-    [Druckerdatei](https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml)
-    ebenfalls die Überarbeitung des Werkzeugwechsels aus 2.5.12 und die Korrektur am
-    Dock-Lüfter aus 2.5.13 sowie denselben Faktor, und
-    [die Versionshinweise zu Alpha 13](https://github.com/prusa3d/PrusaSlicer/releases/tag/version_3.0.0-alpha13)
-    nennen eine Korrektur an einer Verbrauchsschätzung für den INDX, die den Rückzug von
-    `G27 R` beim Parken nicht berücksichtigt hatte.
-
-    Die Blöcke unten sind weiterhin der Text aus 2.5.11. Die Auszüge zum Werkzeugwechsel
-    stimmen mit 2.5.12 und später nicht mehr überein, und die Prüfung auf die PET-Familie
-    im Auszug nach dem Schichtwechsel stimmt mit 2.5.13 und später nicht mehr überein.
-    In den Start-Auszügen stimmt der Rückzug nach dem Spülen mit 2.5.15 und später nicht
-    mehr überein, das Warten auf die Antasttemperatur mit 2.5.17 und später und die
-    `e_retracted`-Zeile mit 2.5.19. Sie wurden hier nicht neu geschrieben: Diese Seite gibt ein Profil wortgetreu wieder
-    und kommentiert es, und eine neue Wiedergabe wäre eine neue Fassung der Seite, keine
-    Änderung daran.
+    Dasselbe Paket führt eine zweite Kopie dieser Blöcke für den Core One L INDX, die mit
+    dieser nicht identisch ist; diese Seite behandelt die des Core One. Die
+    3.0-Alphas von PrusaSlicer führen eine eigene Kopie des INDX-Profils
+    ([Druckerdatei](https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml)),
+    der diese Seite nicht folgt.
 
 ## Worum es sich handelt
 
@@ -388,6 +94,26 @@ Sie sind nicht unabhängig voneinander. Der Start-Block setzt globale Variablen,
 anderen vier lesen, und eine Zeile ganz am Ende des Start-Blocks verändert stillschweigend,
 was der *erste* Werkzeugwechsel tut. Diese Kopplung wird an der Stelle benannt, an der sie
 auftritt.
+
+Die Blöcke lesen außerdem Einstellungen, die an anderer Stelle im Paket stehen. Eine
+INDX-Filament-Voreinstellung kann eine eigene Rückzugslänge und eine eigene zusätzliche
+Länge beim Wiederanfahren für den Werkzeugwechsel führen, und der Start- und der
+Werkzeugwechsel-Block verwenden beide. Das sind Einstellungen, und diese Seite gibt sie
+nicht wieder.
+
+Das INDX-Druckerprofil setzt außerdem `used_filament_compensation`, einen Faktor auf den
+Filamentverbrauch, den der Slicer als Länge, Volumen, Gewicht und Kosten meldet, der die
+Extrusionsbewegungen selbst unberührt lässt
+([Quellcode von PrusaSlicer 2.9.7](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/libslic3r/PrintConfig.cpp)).
+Der Quellcode der Firmware erklärt ihn. Dort liegen die voreingestellten Schritte pro
+Millimeter des INDX-Extruders absichtlich unter dem Wert, bei dem er genau die verlangte
+Länge fördert, ein normalisierter Fluss („normalised flow“, wie der Quellcode es nennt),
+den die Firmware bei ihren eigenen Servicebewegungen ausgleicht
+([Quellcode der Konfiguration](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/include/marlin/Configuration_COREONE.h)).
+Der Faktor ist das gerundete Verhältnis dieser beiden Werte; er bringt die
+Verbrauchszählung des Slicers also in Einklang mit dem, was der Extruder tatsächlich
+fördert. Das ist aus dem Paket und dem Quellcode gelesen, nicht an einer Spule
+nachgewogen, und der Wert wird hier nicht wiedergegeben.
 
 ## Start-G-Code
 
@@ -462,7 +188,7 @@ M862.3 P "COREONEINDX" ; printer model check
 M862.5 P2 ; g-code level check
 M862.6 P"Input shaper" ; FW feature check
 M862.6 P"INDX lock" ; FW feature check
-M115 U6.9.0+16311
+M115 U7.0.1+16905
 
 M591 S0 ; disable stuck detection
 
@@ -499,7 +225,7 @@ später teuer scheitern zu lassen:
   [Düsenhärte](../issues/nozzle-hardness.md), warum dieses Flag an dieser Maschine wichtig
   ist.
 
-`M115 U…` deklariert die Firmware-Version, für die die Datei erzeugt wurde.
+`M115 U…` deklariert die Firmware-Version, für die die Datei erzeugt wurde, hier 7.0.1.
 
 `M591 S0` deaktiviert die Erkennung von festsitzendem Filament für den Druck. Diese
 Erkennung arbeitet, indem sie den Gegendruck der Extrusion über die Wägezelle ausliest —
@@ -600,15 +326,14 @@ weiteres Indiz dafür, dass `M574` ein herstellereigener Befehl mit eigener Konv
     Firmware-Quellcode abgeleitet — öffentlich scheint es keine Aufzeichnung von einer
     echten Maschine zu geben, und Prusa entwickelt nicht öffentlich. Belegt ist also,
     dass die Firmware, **die Sie einsetzen**, den Befehl ignoriert, sofern es 8.0.0 oder
-    älter ist, nicht, dass nirgends ein Handler existiert. Der Quellcode von 7.0.0, 7.0.1
-    und 8.0.0 erschien am 3. November, und keiner der drei Quellbäume erwähnt `M574` oder
-    `M573` irgendwo, nach einer Klartextsuche in jedem Tag, bei der `M572` in vielen
-    Dateien auftaucht. (Bis November konnte diese Seite das nur bis 6.9.2 sagen.)
+    älter ist, nicht, dass nirgends ein Handler existiert. Keiner der Quellbäume von 7.0.0,
+    7.0.1 und 8.0.0 erwähnt `M574` oder `M573` irgendwo, nach einer Klartextsuche in jedem
+    Tag, bei der `M572` in vielen Dateien auftaucht.
 
     Auch einen Commit gibt es nicht zu finden. Die Zeile wird außerhalb des Repositorys
     im Profilbündel des Herstellers ausgeliefert, erstmals in
     [PrusaResearch 2.5.0](https://files.prusa3d.com/?latest=slicer-profiles&lng=en) am
-    26. Juni 2026 und neu gefasst in 2.5.7 am 20. August. Sie ist INDX-exklusiv. Ein
+    26. Juni 2026. Sie ist INDX-exklusiv. Ein
     verwandtes `M573 R` — ein buchstäbliches Flag ohne Wert, kein nicht aufgelöster
     Platzhalter — steht direkt unter `M572` im Filament-Start-G-Code und fehlt in der
     Firmware ebenso.
@@ -624,17 +349,16 @@ weiteres Indiz dafür, dass `M574` ein herstellereigener Befehl mit eigener Konv
     Quelle verbindet beides**, und die Nutzlast passt zur Hälfte mit den
     Beschleunigungsgrenzen mindestens ebenso gut wie zur Kalibrierungshälfte.
 
-    Firmware 8.0.0 hat inzwischen eine Beschleunigungsgrenze für das Filament eingeführt,
-    standardmäßig aktiv, doch ihre
-    [Versionshinweise](https://help.prusa3d.com/downloads/core-one-indx) führen sie als
-    `M204 F`, nicht als `M574`, und verbinden sie weder mit der Ankündigung noch mit
-    `M574`. Ihr inzwischen veröffentlichter Quellcode geht weiter: Die Grenze ist ein
-    einziger Wert für die ganze Maschine, der nur über `M204 F` gesetzt wird und sonst auf
-    einem einkompilierten Standardwert steht; sie übernimmt also keinen der Werte je
-    Werkzeug, die die `M574`-Zeilen tragen (siehe die Warnung oben). Sie ist von derselben
+    Firmware 8.0.0 hat eine Beschleunigungsgrenze für das Filament, standardmäßig aktiv,
+    doch ihre [Versionshinweise](https://help.prusa3d.com/downloads/core-one-indx) führen
+    sie als `M204 F`, nicht als `M574`, und verbinden sie weder mit der Ankündigung noch
+    mit `M574`. Ihr Quellcode geht weiter: Die Grenze ist ein einziger Wert für die ganze
+    Maschine, der nur über `M204 F` gesetzt wird und sonst auf einem einkompilierten
+    Standardwert steht; sie übernimmt also keinen der Werte je Werkzeug, die die
+    `M574`-Zeilen tragen (siehe den Vorfüll-Abschnitt weiter unten). Sie ist von derselben
     Art wie die extrusionsbewussten Beschleunigungsgrenzen der Ankündigung, doch weder
-    ihre Hinweise noch ihr Quellcode sagen, dass sie diese Arbeit ist. Die Pakete 2.5.13
-    und 2.5.14 enthalten weiterhin die acht `M574`-Zeilen.
+    ihre Hinweise noch ihr Quellcode sagen, dass sie diese Arbeit ist. Paket 2.5.19
+    enthält die acht `M574`-Zeilen.
 
     Eine praktische Warnung: `M574` bedeutet in RepRap und RepRapFirmware
     Endschalter-Konfiguration, daher beschreibt fast alles, was eine Suche liefert, ein
@@ -656,10 +380,8 @@ durch: Es ermittelt, welche physischen Werkzeuge der Druck benötigt, kalibriert
 XYZ und schreibt die Ergebnisse in Laufzeitvariablen und in das EEPROM. Weiß die
 Firmware nicht, welche Werkzeuge der Druck verwendet, kalibriert `G427` ersatzweise jedes
 aktivierte Werkzeug
-([Firmware-Quellcode](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/src/feature/tool_offset_calibration/tool_offset_calibration.cpp),
-gegenüber 6.9.0 unverändert und in
-[8.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp)
-weiterhin so). Laut einer offenen Funktionsanfrage ist das bei Drucken der
+([Firmware-Quellcode](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp)).
+Laut einer offenen Funktionsanfrage ist das bei Drucken der
 Fall, die ein Host wie OctoPrint über USB bzw. seriell sendet, sodass selbst ein Druck
 mit nur einem Werkzeug alle kalibriert
 ([#5508](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5508)).
@@ -669,6 +391,15 @@ beim Z-Antasten jedes Werkzeugs auf X und Y angewendet wird, damit nicht jeder
 Antastvorgang exakt an derselben Stelle landet. `P` gibt an, wie viele Z-Antastungen je
 Punkt genommen und gemittelt werden. `R2 P3` bedeutet also: um zwei versetzen, über drei
 mitteln.
+
+Schlagen die Schritte eines Werkzeugs fehl, wiederholt die Firmware nur dieses Werkzeug
+und startet nicht den ganzen Durchgang neu. Drei solcher Fehler erhalten einen eigenen
+Bildschirm, ein nicht aufgenommenes Werkzeug (36146), ein nicht gefundener Sensor (36144)
+und ein Sensorfehler (36145); die übrigen, darunter Fehler beim Reinigen und beim Antasten
+des Druckblechs, teilen sich den allgemeinen Bildschirm 36130
+([Hinweise](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0),
+[Quellcode](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp),
+[Bildschirme von Stock-8.0.0](../codes.md#stock-800)).
 
 Das ist der Schritt, der an Maschinen mit defektem Offset-Sensor fehlschlägt — siehe
 [Werkzeug-Offset-Kalibrierung schlägt fehl](../issues/offset-sensor-board-failure.md).
@@ -698,7 +429,7 @@ M107
 
 G29 G ; absorb heat
 
-M109 S{probe_temp} ; wait for temp
+M109 R{probe_temp} ; wait for temp
 ```
 
 Der Kammer-Abschnitt ist das Gegenstück zur Bedingung weiter oben: Er läuft nur für
@@ -715,8 +446,11 @@ den Lüfter vor dem Antasten ab.
 Gleichgewicht kommt, was wichtig ist, weil das Antasten an einem kalten Rahmen und das
 Drucken an einem heißen unterschiedliche Ergebnisse liefern.
 
-`M109 S{probe_temp}` bringt die Düse dann auf die ganz am Anfang der Datei ermittelte
-Antasttemperatur und wartet darauf.
+`M109 R{probe_temp}` bringt die Düse dann auf die ganz am Anfang der Datei ermittelte
+Antasttemperatur und wartet darauf, in beide Richtungen. Mit `S` wartet die Firmware
+nur, solange die Düse aufheizt; mit `R` wartet sie auch darauf, dass eine Düse, die
+heißer als das Ziel ist, auf dieses abkühlt
+([Quellcode von `M109`](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp)).
 
 ```gcode
 ;
@@ -740,7 +474,11 @@ nicht kriechen und eine Messung stören kann. `G29 P1` verwirft ein vorhandenes 
 tastet den Druckbereich ab — den Bereich, den `M555` weiter oben deklariert hat. `P3.2`
 interpoliert zwischen den angetasteten Punkten, `P3.13` extrapoliert das Netz über den
 angetasteten Bereich hinaus nach außen, damit Fahrbewegungen außerhalb des Druckbereichs
-weiterhin ein definiertes Z haben, und `G29 A` aktiviert das Ergebnis.
+weiterhin ein definiertes Z haben, und `G29 A` aktiviert das Ergebnis. Stellt das
+Antasten ein zu unebenes Bett fest, führt die Firmware einmal von sich aus ihre
+Z-Achsen-Ausrichtung durch, tastet erneut an und fragt Sie nur, wenn das fehlschlägt
+([Quellcode von `G29`](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/bedlevel/ubl/G29.cpp));
+`G29 P1` kann also eine Z-Ausrichtung einschließen.
 
 Die auskommentierte Zeile ist eine Alternative, die stattdessen in der Nähe des
 Spülbereichs antastet.
@@ -764,6 +502,15 @@ local purge_speed_fast = 60.0 * min(6,max(1.5,0.6*filament_max_volumetric_speed[
 local purge_speed_slow = 60.0 * min(3,max(1.5,0.3*filament_max_volumetric_speed[initial_tool]/filament_area));
 local tc_deretract_speed = 60.0 * min(20,max(5,deretract_speed[initial_tool]));
 }
+
+{if filament_flush_speed[initial_tool] > 0}
+  {purge_speed_fast = 60.0 * min(10,max(1,filament_flush_speed[initial_tool]))}
+  {purge_speed_slow = 60.0 * min(10,max(1,filament_flush_speed[initial_tool] / 2))}
+{endif}
+
+{if filament_type[initial_tool]=="FLEX"}
+  {tc_deretract_speed = 60*10}
+{endif}
 
 M83
 G1 F{speed_tc}
@@ -796,8 +543,9 @@ G1 Y0.20 E{0.02 * purge_mm} F{0.20 / (0.02 * purge_mm) * purge_speed_slow}
 
 M400
 M906 P0 ; Revert extruder current
-G1 Y0 E-{retract_length[initial_tool] + 0.04} F{retract_speed[initial_tool] * 60}
-{e_retracted[initial_tool] = retract_length[initial_tool] + retract_restart_extra_toolchange[initial_tool]}
+G1 Y0 E-{retract_length[initial_tool]} F{retract_speed[initial_tool] * 60}
+{e_retracted[initial_tool] = retract_length[initial_tool]}
+{e_restart_extra[initial_tool] = retract_restart_extra_toolchange[initial_tool]}
 G1 Y5 F{speed_tc}
 
 {tool_init[initial_tool] = 1}
@@ -811,6 +559,10 @@ M221 S100 ; set flow to 100%
 
 Dieser Abschnitt spiegelt bewusst den Werkzeugwechsel-Block, damit das erste Werkzeug den
 Druck in demselben Zustand beginnt wie ein eingewechseltes.
+
+Auf die lokalen Variablen folgen zwei Übersteuerungen: Ein Filament mit eigener
+Spülgeschwindigkeit ersetzt beide berechneten Spülgeschwindigkeiten, und FLEX bekommt
+eine eigene Deretract-Geschwindigkeit.
 
 **Die Reinigungsstation** wird über `G12` mit einem Untercode angesteuert. `S90` fährt
 hinein, `S30` wirft das angesammelte Spülmaterial aus, `S91` fährt hinaus. Alles zwischen
@@ -845,22 +597,42 @@ wird.
 `M400` wartet, bis die Bewegungswarteschlange leergelaufen ist, bevor der Strom
 zurückgesetzt wird, damit die Änderung nicht mitten in einer Bewegung greift.
 
-Der Rückzug nach dem Spülen zieht etwas mehr Filament zurück, als die Zeile danach in
-`e_retracted` als zurückgezogen vermerkt, und nichts im ausgelieferten Profil schiebt
-die Differenz wieder vor. Bis Paket 2.5.11 machte es der Pfad über die
-Reinigungsstation im Werkzeugwechsel-Block genauso. Das ist Absicht. Auf die Frage im
-Profil-Repository von Prusa, wozu der zusätzliche Rückzug dient, antwortete ein
-Profil-Betreuer von Prusa am 7. Oktober 2026, er baue nach dem Spülen etwas mehr Druck ab
-und sei zusammen mit dem Abschalten von Pressure Advance für das Spülen eingeführt
-worden. In derselben Antwort hieß es, Prusa erwäge, ihn nach weiteren Tests zu entfernen
-([Issue 49](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/issues/49)).
-Paket 2.5.12 vom 15. Oktober hat ihn aus dem Werkzeugwechsel-Block gestrichen, in diesem
-Start-Block aber beibehalten, und 2.5.13 und 2.5.14 beließen ihn dort, wo 2.5.12 ihn
-gelassen hatte. Paket 2.5.15 vom 10. November hat ihn auch aus diesem Start-Block
-gestrichen, sodass ihn kein ausgelieferter Block mehr enthält. Das Issue wurde am
-13. November ohne weitere Antwort geschlossen. Seit Paket 2.5.19 vom 10. Dezember hält
-die Zeile nach dem Rückzug außerdem ihre beiden Teile getrennt fest; das beschreibt der
-Hinweis oben auf dieser Seite.
+Nach dem Spülen zieht der Block um die Rückzugslänge des Werkzeugs zurück, und die
+beiden Zeilen danach teilen dem Slicer mit, wo das Filament damit steht. `e_retracted`
+und `e_restart_extra` sind Variablen, die PrusaSlicer nach einem eigenen G-Code-Block
+zurückliest: die erste ist die jetzt zurückgezogene Länge, die zweite eine zusätzliche
+Länge, die mit dem nächsten Deretract herausgeschoben wird, hier die zusätzliche Länge
+des Filaments beim Wiederanfahren nach einem Werkzeugwechsel. Der nächste Deretract des
+Slicers schiebt ihre Summe heraus
+([Quellcode von PrusaSlicer 2.9.8](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp));
+der erste Deretract des Drucks macht also diesen Rückzug rückgängig und fügt diesen
+Zusatz hinzu.
+
+`M204 S7000` setzt die Beschleunigung für den Abschnitt. Die Firmware hat eine zweite
+Grenze, die das Profil nie setzt. `M204 F` begrenzt, wie stark der Filamentvorschub bei
+Druckbewegungen beschleunigen darf, also bei Bewegungen, in denen sich der Extruder
+zusammen mit X und Y bewegt, damit Pressure Advance keine abrupten Änderungen der
+Extrudergeschwindigkeit verlangt
+([Hinweise zu 8.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0),
+[Handler](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/config/M200-M205.cpp)).
+Würde eine Bewegung die Grenze überschreiten, senkt der
+[Planer](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/planner.cpp)
+die Beschleunigung der ganzen Bewegung, ebenso die Kurvengeschwindigkeit an Übergängen
+neben einer Extrusion, nicht nur die des Extruders; Fahrbewegungen ohne Extrusion bleiben
+unberührt. Es ist ein einziger Wert für die ganze Maschine, nicht einer je Werkzeug, mit
+einem in die Firmware einkompilierten Standardwert. `F0` schaltet die Grenze ab, ein
+bloßes `M204` meldet sie mit, und laut den Hinweisen fällt sie nach einem Neustart auf
+den Standardwert zurück. Die `M204`-Zeilen des Profils setzen nur `S`, was `F` nicht
+berührt, und nichts in den INDX-Profilen des Pakets gibt `M204 F` aus; mit dem
+Serienprofil gilt also während des ganzen Drucks der Standardwert der Firmware. Ein
+Besitzer hat um einen Schalter dafür in den Druckereinstellungen gebeten
+([#5592](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5592)): Mit einem selbst
+gebauten Profil für eine große Düse mache sie seine Drucke deutlich länger, und er wolle
+nicht alle seine Dateien neu slicen, nur um eine `M204 F`-Zeile zu ergänzen.
+
+TODO(verify): der Standardwert von `M204 F` am INDX; die GitHub-Versionshinweise zu
+8.0.0 und der Quellcode nennen ihn beide, und er wird hier zurückgehalten, bis er an
+Hardware geprüft ist.
 
 !!! important "Die letzte interessante Zeile ist `{tool_init[initial_tool] = 1}`"
     Damit wird das Startwerkzeug als bereits gereinigt und vorgefüllt markiert. Nichts in
@@ -911,9 +683,6 @@ Bewegungsartefakte auseinandergehalten werden müssen.
 
 ## Nach dem Schichtwechsel
 
-*Der Auszug in diesem Abschnitt ist der Text aus 2.5.11, den 2.5.12 unverändert ließ.
-Paket 2.5.13 ändert die Prüfung auf die PET-Familie; siehe unten.*
-
 ```gcode
 ;AFTER_LAYER_CHANGE
 ;[layer_z]
@@ -923,7 +692,7 @@ Paket 2.5.13 ändert die Prüfung auf die PET-Familie; siehe unten.*
   M106 P6 S0 ; dock fan off (baseline)
   {if used_tools > 1}
     ;PET-family (PET/PETG/*-CF...)/CPE/PCTG - dock fan 100 from 3rd layer
-    {if layer_num == 3 and ((is_extruder_used[0] and filament_type[0]=~/(PET|CPE|PCTG)/) or ...)}
+    {if layer_num == 3 and ((is_extruder_used[0] and filament_type[0]=~/(PET|CPE|PCTG).*/) or ...)}
       M106 P6 S100
     {endif}
 
@@ -959,24 +728,14 @@ Diese Reihenfolge ist beabsichtigt, und der Kommentar im Profil hält sie fest: 
 order*. Wo eine Platte beides mischt, ist die Niedrigtemperatur-Einstellung diejenige, die
 übrig bleibt.
 
-**Von Paket 2.5.7 bis 2.5.12 passte der PET-Zweig nie auf PETG.** Der Operator `=~` von
+**Das `.*` am Ende der PET-Prüfung sorgt dafür, dass PETG passt.** Der Operator `=~` von
 PrusaSlicer greift nur, wenn das Muster auf die gesamte Zeichenkette passt, nicht auf
 einen Teil davon
 ([Quellcode von PrusaSlicer 2.9.6](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/PlaceholderParser.cpp)),
-`(PET|CPE|PCTG)` wie oben gezeigt passt also nur auf einen Filamenttyp, der genau PET,
-CPE oder PCTG lautet. Jedes aktive INDX-Filament-Preset der PET-Familie in 2.5.12,
-Generic PETG sowie Prusament PETG, PETG V0 und PETG Carbon Fiber, hat den Typ PETG. Bei
-einem Druck mit mehreren Werkzeugen, dessen einziges Material der PET-Familie PETG war,
-schaltete das Profil den Dock-Lüfter also nie ein, sofern nicht zugleich ein
-Niedrigtemperatur-Material auf der Platte war, was immer sein Kommentar sagt. Das war
-eine Regression: Das Skript in den Paketen 2.5.0 bis
-[2.5.6](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.6.ini)
-prüfte auf `(PETG|PET)`, was PETG durchaus erfasst, und die Neufassung in
-[2.5.7](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.7.ini)
-vom 20. August ersetzte diese Prüfung. Paket 2.5.13 hängt `.*` an das Muster an, und von
-da an passt PETG wieder. Das ist aus dem Profil und dem Quellcode des Slicers gelesen,
-nicht an einer Maschine beobachtet. Die Zeile für die Antasttemperatur im Start-Block war
-nie betroffen: Ihre PET-Prüfung hat bereits auf beiden Seiten einen Platzhalter.
+`(PET|CPE|PCTG)` allein würde also nur auf einen Filamenttyp passen, der genau PET, CPE
+oder PCTG lautet, und PETG verfehlen. Mit dem Platzhalter passt jeder Typ, der mit einem
+der drei beginnt. Das ist aus dem Profil und dem Slicer-Quellcode gelesen, nicht an einer
+Maschine beobachtet.
 
 !!! note "`S100` sind nicht 100 Prozent"
     `M106` nimmt einen PWM-Wert von 0 bis 255 entgegen, `S255` ist also volle Leistung und
@@ -991,15 +750,19 @@ weich wird.
 
 ## Werkzeugwechsel
 
-*Die Auszüge in diesem Abschnitt sind der Text aus 2.5.11. Die Pakete 2.5.12, 2.5.15,
-2.5.17 und 2.5.19 ändern diesen Block; der Hinweis oben auf dieser Seite führt die
-Änderungen auf.*
-
 ```gcode
+  ; Change Tool[previous_extruder] -> Tool[next_extruder] (layer [layer_num])
+  M83
+
+  {if retract_length_toolchange[current_extruder] == 0}
+    G1 E-{retract_length[current_extruder]} F{retract_speed[current_extruder] * 60}
+  {endif}
+
   G1 F{speed_tc}
   M204 S7000
-
+  ;EXCLUDE_E_START
   G27 W3 Z{travel_max_lift[current_extruder]} P2 R{retract_toolchange} V{tc_retract_speed/60} A{travel_slope[current_extruder]}
+  ;EXCLUDE_E_END
   P0 S1 L0 D0
 
   T{next_extruder} S1 L0 D0
@@ -1015,13 +778,27 @@ Der darüberliegende Vorbereitungsblock (aus Platzgründen gekürzt) berechnet d
 lokalen Variablen wie der Vorfüll-Abschnitt, dazu einige Verzweigungen: Ein konfiguriertes
 Spülvolumen von null fällt auf ein festes Volumen zurück, ein explizit angegebenes
 Spülvolumen oder eine explizit angegebene Geschwindigkeit übersteuert den berechneten Wert,
-FLEX bekommt eigene Rückzugs- und Deretract-Geschwindigkeiten, und — wie oben beschrieben —
-ein nicht initialisiertes Werkzeug erhält eine feste Deretract-Länge und wird zwingend über
-den Pfad der Reinigungsstation geführt.
+FLEX bekommt eigene Rückzugs- und Deretract-Geschwindigkeiten, ein Filament mit eigener
+Rückzugslänge für den Werkzeugwechsel erhält eine daraus gebildete Deretract-Länge, und —
+wie oben beschrieben — ein nicht initialisiertes Werkzeug erhält eine feste
+Deretract-Länge und wird zwingend über den Pfad der Reinigungsstation geführt.
 
 Es gibt außerdem eine Übersteuerung für die erste Schicht: Liegt die Schicht auf oder unter
 der Höhe der ersten Schicht, wird die Zieltemperatur die Temperatur der ersten Schicht
 statt der normalen.
+
+Ist der konfigurierte Rückzug beim Werkzeugwechsel für das abgehende Werkzeug null, zieht
+der Block es zuerst um seine gewöhnliche Rückzugslänge zurück.
+
+Die Kommentarzeilen `;EXCLUDE_E_START` und `;EXCLUDE_E_END` um das Parken halten dessen
+Rückzug aus der Verbrauchszählung des Slicers heraus: Der G-Code-Prozessor von
+PrusaSlicer liest diese Markierungen aus Kommentarzeilen und lässt die
+Extruderbewegungen dazwischen aus seiner Zählung des Filamentverbrauchs heraus
+([Quellcode von PrusaSlicer 2.9.6](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/GCode/GCodeProcessor.cpp)).
+Der Block fasst vier weitere Bewegungen auf dieselbe Weise ein: den Schub, der ein
+bereits vorgefülltes Werkzeug verriegelt, den Schub vor den Reinigerbewegungen auf dem
+Wipe-Tower-Pfad und, auf beiden Pfaden, die Bewegung, die zurückgibt, was `G27 R` beim
+Parken zurückgezogen hat.
 
 **`G27` ist der Parkbefehl**, und seine Parameter lohnen genaues Lesen:
 
@@ -1041,29 +818,68 @@ der Kopf während der Fahrt auf einer Schräge, was schneller ist.
 `T{next_extruder} S1 L0 D0` nimmt das neue auf.
 
 ```gcode
+  {if ((wipe_tower == false) or (tool_init[next_extruder] == 0))}
+  ;-------Purge Station specific Gcode Start-----
+
+    {if tool_init[next_extruder] == 1}
+      ;EXCLUDE_E_START
+      G1 E1.6 F{20 * 60} ; Final lock tool
+      ;EXCLUDE_E_END
+    {endif}
+
     G12 S30 ; eject poop
     M106 S{255 / 100 * max_fan_speed[next_extruder]}
     M906 P1 ; Set extruder current
     M109 C{target_temp}
     M104 S{target_temp}
-    G1 E{deretract_length} F{tc_deretract_speed}
+
+    {if tool_init[next_extruder] == 1}
+      ;EXCLUDE_E_START
+      G1 E{retract_toolchange} F{tc_deretract_speed} ; Restore filament retracted by G27 R on park
+      ;EXCLUDE_E_END
+      G1 E{deretract_length - retract_toolchange} F{tc_deretract_speed}
+    {else}
+      G1 E{deretract_length} F{tc_deretract_speed}
+    {endif}
 
     G91 ; use relative coordinates
     M83 ; extruder relative mode
     M572 S0.0 ; Disable PressureAdvance
 
     ;FLUSH_START
-    G1 X-0.2  E{0}                F{1200}
+  {if nozzle_diameter[next_extruder] != 0.8}
+    {if nozzle_diameter[next_extruder] == 0.25}
+    G1 Y0.2 F1200
+    {elsif nozzle_diameter[next_extruder] == 0.6}
+    G1 Y-0.1 F1200
+    {else}
+    {endif}
+    G1 X-0.2  E0                  F1200
     G1 X0.40  E{0.15 * purge_mm}  F{0.40 / (0.15 * purge_mm) * purge_speed_slow}
     G1 Y-1.20 E{0.35 * purge_mm}  F{1.20 / (0.35 * purge_mm) * purge_speed_fast}
     G1 X-0.4  E{0.20 * purge_mm}  F{0.40 / (0.20 * purge_mm) * purge_speed_fast}
     G1 Y1.20  E{0.25 * purge_mm}  F{1.20 / (0.25 * purge_mm) * purge_speed_fast}
     G1 X0.20  E{0.05 * purge_mm}  F{0.20 / (0.05 * purge_mm) * purge_speed_fast}
+  {else}
+    G1 Y-0.3 F1200
+    G1 X0  E0                  F1200
+    G1 X0  E{0.25 * purge_mm}  F{0.40 / (0.15 * purge_mm) * purge_speed_slow}
+    G1 Y-1.20 E{0.40 * purge_mm}  F{1.20 / (0.40 * purge_mm) * purge_speed_fast}
+    G1 Y1.20  E{0.35 * purge_mm}  F{1.20 / (0.35 * purge_mm) * purge_speed_fast}
+  {endif}
     ;FLUSH_END
 
     M400
     M906 P0 ; Revert extruder current
-    G1 Y0 E-{retract_length[next_extruder] + 0.04} F{retract_speed[next_extruder] * 60}
+
+    ; RETRACT AFTER TOOLCHANGE START
+    G1 Y0 E-{retract_length[next_extruder]} F{retract_speed[next_extruder] * 60}
+
+    {e_retracted[next_extruder] = retract_length[next_extruder]}
+    {e_restart_extra[next_extruder] = retract_restart_extra_toolchange[next_extruder]}
+
+    ; RETRACT AFTER TOOLCHANGE END
+
     G1 Y5 F{speed_tc}
 ```
 
@@ -1072,9 +888,17 @@ oder das ankommende Werkzeug nie vorgefüllt wurde. Er hat dieselbe Gestalt wie 
 Vorfüll-Sequenz im Start-Block: kalt auswerfen, Lüfter an, Strom hoch, auf Temperatur
 kommen, Deretract, in einem berechneten Muster spülen, zurückziehen, Strom zurück.
 
+Drei Dinge unterscheiden sich vom Start-Block. Ein bereits vorgefülltes Werkzeug erhält
+zuerst seinen Verriegelungsschub, und sein Deretract kommt in zwei Teilen: zuerst die
+Länge, die `G27 R` beim Parken zurückgenommen hat, von den Markierungen eingefasst, dann
+der Rest. Ein noch nicht vorgefülltes Werkzeug erhält einen einzelnen Deretract. Das
+Spülen hängt vom Düsendurchmesser des kommenden Werkzeugs ab: Eine 0.8-Düse erhält ein
+eigenes, kürzeres Muster, und die anderen Größen teilen sich eines, mit einer kurzen
+Positionierbewegung davor für 0.25 und für 0.6. Und der Rückzug danach meldet sich beim
+Slicer so wie der des Start-Blocks, über `e_retracted` und `e_restart_extra`.
+
 Ein Schritt darin ist für flexibles Filament wichtig. Bei einem bereits vorgefüllten
-Werkzeug läuft der Schub, der es verriegelt, in den gekürzten Zeilen direkt vor
-`G12 S30`, unmittelbar nachdem die Düse auf `eject_temp` abgekühlt ist und bevor sie
+Werkzeug läuft der Schub, der es verriegelt, direkt vor `G12 S30`, unmittelbar nachdem die Düse auf `eject_temp` abgekühlt ist und bevor sie
 wieder `target_temp` erreicht. Im November führte ein Besitzer mit Firmware 8.0.0
 Verhedderungen von TPU am Extruder, die immer dann auftraten, wenn ein Druck zu seinem
 TPU-Werkzeug zurückkehrte, auf genau diesen Schritt zurück: Der Schub trifft in der Düse
@@ -1089,18 +913,33 @@ Dass der Schub bei der abgesenkten Temperatur kommt, ist aus dem Profil gelesen;
 und Abhilfe stammen von einem einzelnen Besitzer in einem Thread, sind also vorläufig,
 und seine Werte werden hier nicht wiedergegeben.
 
+Die Firmware hat einen eigenen Geschwindigkeitsfaktor für flexibles Filament, der auf
+filamentabhängige Extruderbewegungen angewendet wird, die sie von sich aus ausführt:
+Laden und Entladen, die Extruderbewegungen rund um Pause und Fortsetzen, den
+automatischen Rückzug, den Rückzug rund um das Leeren des Abfallbehälters und das Spülen
+in den eigenen Sequenzen des Reinigers
+([Quellcode der Vorschübe](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/feedrates/standard_feedrates_indx.cpp)).
+Diesen Block erreicht er nicht. Der Werkzeugwechsel des INDX führt seine eigenen
+Extruderbewegungen, die die Werkzeugverriegelung öffnen und schließen, mit festen
+Geschwindigkeiten aus
+([Quellcode des INDX-Werkzeugwechsels](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_indx.cpp)),
+und keine Zeile des Profils ist betroffen: Die drei `G12`-Sequenzen, die es aufruft,
+bewegen nur X und Y, sein `G27` übergibt eine eigene Rückzugsgeschwindigkeit, seine
+`G750`-Bewegungen fordern die Anpassung nicht an, und seine Spülbewegungen sind eigener
+G-Code.
+
 Der Wipe-Tower-Pfad lässt Auswurf und Spülen aus, weil der Wipe Tower das Spülen
 übernimmt, nicht aber die Station: Er läuft zwischen denselben `G12 S90` und `G12 S91`
-wie der Pfad über die Reinigungsstation. Statt Auswurf und Spülen gibt er sechs
-`G750`-Bewegungen aus, die der
+wie der Pfad über die Reinigungsstation. Statt Auswurf und Spülen schiebt er etwas
+Filament vor, von den Markierungen eingefasst, und gibt sechs `G750`-Bewegungen aus, die
+der
 [Firmware-Quellcode](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/marlin_stubs/G750.cpp)
 als Bewegungen am Düsenreiniger definiert, gemessen vom kalibrierten Ursprung des
 Reinigers und in Maschinenkoordinaten ausgeführt, außerhalb des Mesh Bed Leveling. Da nur
 `Y` angegeben ist, ziehen sie die Düse über dem Reiniger hin und her, ganz ähnlich wie die
-eigenen Reinigungssequenzen der Firmware. (Bis November stand hier, diese Bewegungen
-führten die eigene Sequenz des Wipe Towers aus und ließen die Station aus; für die
-Station zeigt das Profil selbst etwas anderes, für die Bewegungen der `G750`-Handler, in
-dieser Hinsicht seit 6.9.2 unverändert.)
+eigenen Reinigungssequenzen der Firmware. Der Pfad kommt dann auf Temperatur, führt den
+Deretract wie der andere Pfad in zwei Teilen aus und hält die Rückzugslänge des Werkzeugs
+in `e_retracted` fest, ohne Zusatz.
 
 ```gcode
   G90 ; use absolute coordinates
@@ -1135,12 +974,11 @@ dieser Hinsicht seit 6.9.2 unverändert.)
     extrudiert hat, seit der Druck begann oder Z zuletzt referenziert wurde. Ein fertiges
     Objekt, das höher ist als die aktuelle Schicht, zählt also mit
     ([Quellcode zum Parken](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/parking.cpp),
-    [Quellcode des Planers](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/planner.cpp),
-    beide in 6.9.2 gleich). Der eigene Hub der Firmware beim Werkzeugwechsel steigt über
+    [Quellcode des Planers](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/planner.cpp)).
+    Der eigene Hub der Firmware beim Werkzeugwechsel steigt über
     dieselbe Marke, doch `L0` in den Zeilen des Profils zum Ablegen (`P0 S1 L0 D0`) und
     Aufnehmen (`T`) schaltet diesen Hub ab
     ([Quellcode von `T`](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/control/T.cpp)).
-    (Bis November stand hier, es sei nicht geklärt, was "above print" bedeutet.)
 
     **Das ist weiterhin kein Lösungsvorschlag.** Gelesen ist der Code, nicht ein damit
     ausgeführter sequenzieller Druck, und die beiden Hübe `G0 Z{layer_z + …}` würden
@@ -1229,6 +1067,7 @@ sofern nicht anders vermerkt.
 | `G750 Y F A` | Bewegung am Düsenreiniger, gemessen vom kalibrierten Ursprung des Reinigers; `A` wartet nicht auf ihr Ende |
 | `M104 S` / `M104 T<n> S` | Düsenziel setzen, aktuelles oder benanntes Werkzeug, ohne Warten |
 | `M109 S` | Düsenziel setzen und warten, einschließlich Haltezeit |
+| `M109 R` | Düsenziel setzen und warten, beim Abkühlen wie beim Aufheizen |
 | `M109 C` | Düsenziel setzen und warten, **ohne Haltezeit** |
 | `M140 S` / `M190 R` | Bett-Ziel / auf das Bett warten |
 | `M141 S` / `M191 S` | Kammer-Ziel / auf die Kammer warten |
@@ -1236,7 +1075,7 @@ sofern nicht anders vermerkt.
 | `M106 P6 S` | **Dock-Lüfter**, PWM 0–255 |
 | `M107` | Bauteillüfter aus |
 | `M204 S` | Beschleunigung setzen |
-| `M204 F` | Beschleunigungsgrenze für das Filament bei Druckbewegungen, neu in 8.0.0 und standardmäßig aktiv; ein Wert für die Maschine, `F0` aus; vom Profil nicht ausgegeben |
+| `M204 F` | Beschleunigungsgrenze für das Filament bei Druckbewegungen, standardmäßig aktiv; ein Wert für die Maschine, `F0` aus; vom Profil nicht ausgegeben |
 | `M201 X Y` | Maximale Beschleunigung je Achse setzen |
 | `M221 S` | Flussprozentsatz |
 | `M572 S` | Pressure Advance; `S0` deaktiviert |
@@ -1251,14 +1090,14 @@ sofern nicht anders vermerkt.
 
 ## Verifikation
 
-`measured` (gemessen) — dies ist Prusas ausgeliefertes Profil für Firmware 6.9.0,
+`measured` (gemessen) — dies ist Prusas ausgeliefertes Profil, wie Paket 2.5.19 es führt,
 wortgetreu wiedergegeben statt rekonstruiert, und das Verhalten jedes Befehls wurde gegen
 den Firmware-Handler geprüft, der ihn implementiert, statt aus Standard-Marlin
 angenommen zu werden.
 
 Diese Herkunft rechtfertigt die Stufe. Es sind nicht die Einstellungen eines einzelnen
 Besitzers, die zufällig funktioniert haben; es sind die Voreinstellungen des Herstellers,
-mit denen jeder INDX auf dieser Firmware startet. Die Werte sind daher in einem Sinn
+mit denen jeder INDX mit diesem Paket startet. Die Werte sind daher in einem Sinn
 allgemeingültig, in dem es die übrigen Zahlen dieser Website nicht sind — und nur deshalb
 stehen sie hier überhaupt, wo die Website Druckeinstellungen sonst zurückhält, bis sie
 jemand auf Hardware verifiziert hat.
@@ -1267,22 +1106,15 @@ Wo sich die Bedeutung eines Befehls nicht klären ließ, ist das als solches gek
 und nicht geraten. `M574` ist der einzige in diesem Zustand, und die Unterscheidung ist
 wichtig: Sein *Fehlen* in der Firmware ist inzwischen nach demselben Maßstab belegt wie das
 Vorhandensein der übrigen Befehle — geprüft gegen das Release-Tag v6.9.0 und gegen jedes
-Objekt in der Historie des öffentlichen Repositorys, mit Positivkontrollen, und seit
-November auch gegen die Tags 7.0.0, 7.0.1 und 8.0.0. Wozu er gedacht
+Objekt in der Historie des öffentlichen Repositorys, mit Positivkontrollen, und auch
+gegen die Tags 7.0.0, 7.0.1 und 8.0.0. Wozu er gedacht
 war, ist weiterhin unbekannt und wird an Ort und Stelle markiert statt rekonstruiert.
 Prusas Ankündigung einer Pressure-Advance-Kalibrierung über die Wägezelle vom August 2026
 stammt aus erster Hand und ist belegt, aber nichts Veröffentlichtes verbindet sie mit
 diesem Befehl; die Seite hält beides bewusst auseinander.
 
-Eine Erläuterung hat die erneute Prüfung gegen den Quellcode im November nicht
-überstanden: Die `G750`-Bewegungen des Wipe-Tower-Pfads waren hier so beschrieben, als
-führten sie die eigene Sequenz des Wipe Towers abseits der Reinigungsstation aus, und der
-Handler zeigt, dass es Bewegungen am Reiniger sind. Der Abschnitt zum Werkzeugwechsel ist
-korrigiert und sagt das.
-
-`M262` und `M264` verdienen eine Anmerkung. Sie werden häufig als Befehle für die
-Kammerbeleuchtung beschrieben, und das Profil, aus dem sie stammen, hat sie so bezeichnet.
-Das sind sie nicht: Die Firmware implementiert sie als generische Operationen eines
+`M262` und `M264` stehen nicht in diesem Profil, verdienen aber eine Anmerkung. Sie
+werden häufig als Befehle für die Kammerbeleuchtung beschrieben. Das sind sie nicht: Die Firmware implementiert sie als generische Operationen eines
 I2C-GPIO-Expanders — eine Pin-Richtung konfigurieren, einen Pin-Pegel schreiben. Was ein
 bestimmter Pin steuert, hängt davon ab, was der Besitzer daran angeschlossen hat. Alles,
 was Sie lesen und was sie als Beleuchtungsbefehl behandelt, beschreibt eine Konvention,
@@ -1295,20 +1127,10 @@ Besitzern umstritten — sowohl die Serientemperaturen als auch die Serienbeschl
 kommen im Forum als zu hoch für diesen Werkzeugkopf zur Sprache. Eine Voreinstellung
 wiederzugeben heißt nicht, sie zu befürworten.
 
-Statisch ist das Profil ebenfalls nicht. Es ändert sich über Firmware-Versionen hinweg: Die
-Fassung von 6.6.3 hatte im Ausdruck für die Antasttemperatur einen falsch geschriebenen
-Variablennamen, verwendete einen anderen Offset für PC und PA, ließ die globale Variable
-`low_temp_types` weg, von der der Block nach dem Schichtwechsel abhängt, und enthielt
-Befehle für die Kammerbeleuchtung, die diese Fassung weglässt. Weicht Ihre Firmware von der
-Version im Front Matter ab, rechnen Sie mit Unterschieden. Das Profil ändert sich zudem
-zwischen Paketen nach eigenem Zeitplan: 2.5.12 hat den Werkzeugwechsel-Block überarbeitet
-und nennt 6.9.2, nicht das am selben Tag erschienene 7.0.0, und 2.5.13 hat die Prüfung für
-den Dock-Lüfter auf PETG erweitert und nennt 7.0.1, nicht das am selben Tag erschienene
-8.0.0, wie der Hinweis oben beschreibt; 2.5.14 hat alle fünf Blöcke so gelassen, wie sie
-waren. Seither hat 2.5.15 das Spülen beim Werkzeugwechsel vom Düsendurchmesser abhängig
-gemacht und den zusätzlichen Rückzug aus dem Start-Block gestrichen, 2.5.17 hat geändert,
-wie der Start-Block auf die Antasttemperatur wartet, und 2.5.19 hat geändert, wie beide
-Blöcke dem Slicer den Rückzug melden, und alle nennen weiterhin 7.0.1.
+Statisch ist das Profil ebenfalls nicht. Prusa ändert es von einem Paket zum nächsten,
+nach eigenem Zeitplan und nicht im Takt der Firmware-Versionen: Paket 2.5.19 nennt 7.0.1,
+obwohl spätere Firmware erschienen ist. Ist das Paket in Ihrem Slicer nicht das oben
+genannte, rechnen Sie mit Unterschieden.
 
 ## Verwandte Seiten
 

@@ -1,7 +1,7 @@
 ---
 title:        Düsenhärte und abrasive Filamente
 confidence:   reported
-updated:      2026-11-08
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -19,7 +19,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/filament_presets.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/marlin_stubs/M865.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/ProjectOptions.cmake
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
   - https://forum.prusa3d.com/forum/prusa-indx-hardware-firmware-and-software-help/are-you-happy-with-your-indx-purchase/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/so-whats-the-story-on-shipping-now/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/nozzlegate-communications/
@@ -32,7 +32,7 @@ sources:
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/prusa-indx-update-shipping-starts-this-week/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/indx-refund-voucher-doesnt-work-with-free-shipping/
 superseded_by:
-source_sha:   1739b7397b395150d6034b78eeded8c9d0057491d02a90af340202bd12dc4b14
+source_sha:   773b37c649918dfeb610d6b9f06614a6d62799c2cb19f9450e654396f2b5b4e5
 ---
 # Düsenhärte und abrasive Filamente
 
@@ -188,7 +188,7 @@ die INDX-Modelle sind in all diesen Releases eigene Builds ohne sie. Auf dem
 INDX greift die Prüfung beim Laden daher nur bei einem Filament, das der Besitzer selbst
 als abrasiv markiert hat, was die Einstellungen eines benutzerdefinierten oder angepassten
 Filaments erlauben, ebenso wie der G-Code-Befehl `M865` für dieselben Filamente; Prusas
-Profile 2.5.13 senden keinen solchen Befehl. Das ist eine Lesart des Codes und der
+Profile 2.5.19 senden keinen solchen Befehl. Das ist eine Lesart des Codes und der
 Profile, kein beobachteter Druckstart.
 
 **Behandeln Sie kohlefaser- und glasfasergefülltes Filament als Einsatz auf eigenes
@@ -337,13 +337,16 @@ Gutschein keine Versandkosten deckte, beide aus jeweils einem anderen Thread,
 beantworten die erste Frage nur zum Teil.
 
 !!! note "Shop-Guthaben kauft Düsen, die Sie vielleicht noch nicht nutzen können"
-    Wissenswert, bevor Sie Guthaben statt Bargeld wählen: PrusaSlicer bietet für den INDX
-    derzeit nur eine einzige Düsenvariante an, für andere Größen existiert also kein Profil
-    zum Drucken. Ein Besitzer, der genau vor dieser Entscheidung stand, hat es unumwunden
-    gesagt — die betreffende Person hatte andere Größen nie ausprobiert, weil es keine
-    Profile dafür gibt, was Guthaben-für-mehr-Düsen zu einer schwächeren Option macht, als
-    es aussieht — beide INDX-Druckermodelle deklarieren in Prusas veröffentlichtem
-    Profilpaket eine einzige Düsenvariante, sodass keine andere Größe auswählbar ist.
+    Wissenswert, bevor Sie Guthaben statt Bargeld wählen: Prusas Slicer-Profile bieten für
+    den INDX nur für einige Größen eine Düsenvariante an, und für eine Größe ohne Variante
+    existiert kein Profil zum Drucken. Prusas
+    [Profilpaket 2.5.19](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)
+    deklariert für jedes INDX-Druckermodell vier Varianten, High-Flow 0.4mm, 0.6mm und
+    0.8mm sowie 0.25mm ohne High-Flow, jede mit eigenen Drucker- und Druckprofilen; keine
+    andere Größe ist auswählbar. Ein Besitzer, der genau vor dieser Entscheidung stand, als
+    es nur die erste davon gab, hat es unumwunden gesagt — die betreffende Person hatte
+    andere Größen nie ausprobiert, weil es keine Profile dafür gab, was
+    Guthaben-für-mehr-Düsen zu einer schwächeren Option machte, als es aussah.
     Besitzer sagten das Ende Oktober und Anfang November noch immer, einer von ihnen mit
     fünf weiteren Größen zur Hand, im Thread zu Ersatzdüsen und in einem
     [Thread mit der Frage, ob Besitzer mit dem INDX zufrieden sind](https://forum.prusa3d.com/forum/prusa-indx-hardware-firmware-and-software-help/are-you-happy-with-your-indx-purchase/).
@@ -474,7 +477,7 @@ Ebenfalls aus erster Hand: die Bedeutung der Codes 36121 und 36122, aus Prusas
 Hilfeartikeln dazu und der Fehlerliste im Firmware-Quellcode, und das Verhalten der
 Einstellung für gehärtete Düsen, aus einer Lesart des Quellcodes von 6.9.2 und 8.0.0 und
 von Prusas
-[Profilpaket 2.5.13](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini).
+[Profilpaket 2.5.19](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini).
 Die Firmware-Belege sind die
 [Fehlerliste](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml),
 der [Werkzeugwechsler](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_indx.cpp),

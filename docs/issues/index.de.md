@@ -1,7 +1,7 @@
 ---
 title:        Probleme
 confidence:   unknown
-updated:      2026-11-08
+updated:      2026-12-12
 author:       hyiger
 printer:      unknown
 toolhead:     unknown
@@ -10,7 +10,7 @@ nozzle:       unknown
 firmware:     unknown
 sources:      []
 superseded_by:
-source_sha:   d9b789a6e648cc5e76468069e01c0cc13375133847510be3ac43dda8cea77886
+source_sha:   ccc542c6e5aaaa106e366b4610e68804f4abfc84a69c76cdd71d4d307d182324
 ---
 # Probleme
 
@@ -101,9 +101,10 @@ falscher Wert kostet den Leser ein Bauteil, einen Druck oder eine Gewährleistun
 - [Fehlgeschlagenes Entladen und Auswerfen](filament-guide-bore-unload-failure.md) — der
   Druck funktioniert, das Entladen schlägt fehl. *Einzelquelle — lesen Sie den Vorbehalt,
   bevor Sie handeln.*
-- [Nur eine Düsengröße hat ein Slicer-Profil](missing-slicer-profiles.md) — der Slicer
-  bietet für den INDX nur eine Düsenvariante an, sodass andere Größen gar nicht ausgewählt
-  werden können. Gut zu wissen, bevor Sie Düsen kaufen oder dafür Guthaben im Shop annehmen.
+- [Für einige Düsengrößen und Materialien fehlen Slicer-Profile](missing-slicer-profiles.md) —
+  der Slicer bietet für den INDX vier Düsenvarianten an, sodass jede andere Größe gar nicht
+  ausgewählt werden kann, und die meisten Materialien haben nur für eine der vier Presets.
+  Gut zu wissen, bevor Sie Düsen kaufen oder dafür Guthaben im Shop annehmen.
 
 **Vorgehen**
 

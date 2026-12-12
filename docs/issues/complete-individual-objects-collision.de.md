@@ -1,7 +1,7 @@
 ---
 title:        Werkzeugkopf kollidiert mit fertigen Teilen — "Complete individual objects"
 confidence:   reported
-updated:      2026-11-08
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -25,11 +25,11 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_common.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/e229b682a5d9ba6420ed9613295eb19a53d50dc4
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/00ae9687682b855b7ff22ad25611a4a632334a54
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.14.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5571
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.4.0/src/common/feature/emergency_stop/emergency_stop.cpp
 superseded_by:
-source_sha:   177577f35c4cb8c11183548261bb6b0be230f0cb154885e8d4c4aab1341c0d37
+source_sha:   4207b95e6d9eeae3e5ca70b18600ab4a02f9cc18dab9ff70cf269f9678819883
 ---
 # Werkzeugkopf kollidiert mit fertigen Teilen — "Complete individual objects"
 
@@ -180,8 +180,8 @@ diese Seite nicht geprüft hat. Der Standard-Block nutzt keins von beidem. Er pa
 kein Anheben. `P0` fährt den Kopf nach dem Parken nie zurück, und das `S1` an
 `T{next_extruder}` weist die Firmware ebenfalls an, nicht zurückzufahren, sodass der
 Rückweg zum Druck aus der geslicten Datei kommt. Bundle
-2.5.14, Stand 8. November 2026, enthält diese Zeilen und die beiden `G0`-Anhebungen
-weiterhin unverändert ([Profil](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.14.ini)).
+2.5.19, Stand 12. Dezember 2026, enthält diese Zeilen und die beiden `G0`-Anhebungen
+([Profil](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)).
 Kurz gesagt: Die Firmware hat den Sicherheitsabstand, nach dem diese Seite sucht, und das
 Profil fordert ihn nicht an. Das ist die Lesart dieser Seite aus dem Code, kein
 beobachtetes Ergebnis, und sie macht `G27 P0` oder ein Anheben mit `L2` aus den Gründen

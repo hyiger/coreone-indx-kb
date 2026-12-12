@@ -1,7 +1,7 @@
 ---
 title:        Tool unlocks or ejects from the head
 confidence:   provisional
-updated:      2026-11-10
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -32,7 +32,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/gui/MItem_tools.hpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/parking.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/feedrates/standard_feedrates_indx.cpp
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
 superseded_by:
 ---
 
@@ -92,7 +92,7 @@ forward-and-back move if the extruder has not yet fed far enough
 [startup arming](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/indx_tool_lock_hack/indx_tool_lock_hack.cpp)).
 Prusa's stock tool-change G-code adds its own short push, commented as the final lock, on
 a tool that has already been primed, when no wipe tower is used
-([profile bundle 2.5.13](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini)).
+([profile bundle 2.5.19](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)).
 So, by design, reversing away from a dock does not only ever retract: on a tool just
 picked up it could release it, and that guard is what stops it. The module is already in
 the published source of 6.6.3, and it and the lock and release sequence are the same in
@@ -256,7 +256,7 @@ TODO(verify): the stock cleaning-step temperature rule, and the raised
 flexible-filament temperature and pause, from the TPU tangling thread; withheld here.
 
 The order of steps they describe matches the stock tool-change G-code in Prusa's profile
-bundle 2.5.13 with the wipe tower off, as theirs was, checked here; that a cold push is
+bundle 2.5.19 with the wipe tower off, as theirs was, checked here; that a cold push is
 what tangles the TPU is their reading, from one printer. They report no stuck tool. But a
 strand buckling at the drive is the kind of tangle the flexible-filament owners above
 believe held their tools, and this is the first such tangle whose owner traces it to a

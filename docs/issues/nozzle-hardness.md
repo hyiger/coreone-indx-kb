@@ -1,7 +1,7 @@
 ---
 title:        Nozzle hardness and abrasive filaments
 confidence:   reported
-updated:      2026-11-08
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -19,7 +19,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/filament_presets.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/marlin_stubs/M865.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/ProjectOptions.cmake
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
   - https://forum.prusa3d.com/forum/prusa-indx-hardware-firmware-and-software-help/are-you-happy-with-your-indx-purchase/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/so-whats-the-story-on-shipping-now/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/nozzlegate-communications/
@@ -171,7 +171,7 @@ supports the high-temperature hotend (6.9.2 built them into no release firmware 
 all), and the INDX models are separate builds without them in all of these releases. On the INDX the load check therefore
 applies only to a filament the owner has marked abrasive, which the settings of a
 user-defined or customized filament allow, as does the `M865` G-code command for those
-same filaments; Prusa's 2.5.13 profiles send no such command. This is a reading of the
+same filaments; Prusa's 2.5.19 profiles send no such command. This is a reading of the
 code and the profiles, not an observed print start.
 
 **Treat carbon- and glass-filled filament as at-your-own-risk**, and prefer a
@@ -300,12 +300,15 @@ limit on Prusa's voucher, relayed above, and one owner's report that it did not 
 shipping, each from another thread, answer the first only in part.
 
 !!! note "Store credit buys nozzles you may not be able to use yet"
-    Worth knowing before you choose credit over cash: PrusaSlicer currently offers the
-    INDX only a single nozzle variant, so other sizes have no profile to print with.
-    One owner making exactly this decision put it plainly — they had never tried other
-    sizes because there are no profiles for them, which makes credit-for-more-nozzles a
-    weaker proposition than it looks — both INDX printer models declare a single nozzle
-    variant in Prusa's published profile bundle, so no other size is selectable. Owners
+    Worth knowing before you choose credit over cash: Prusa's slicer profiles offer the
+    INDX a nozzle variant for some sizes only, and a size without one has no profile to
+    print with. Prusa's [profile bundle 2.5.19](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)
+    declares four variants for each INDX printer model, high-flow 0.4mm, 0.6mm and 0.8mm
+    and a 0.25mm that is not high-flow, each with printer and print profiles of its own;
+    no other size is selectable. One owner making exactly this decision while only the
+    first of those existed put it plainly — they had never tried other sizes because
+    there were no profiles for them, which made credit-for-more-nozzles a weaker
+    proposition than it looked. Owners
     were still saying so in late October and early November, one of them with five
     other sizes on hand, in the spare nozzles thread and in a
     [thread asking owners whether they are happy with the INDX](https://forum.prusa3d.com/forum/prusa-indx-hardware-firmware-and-software-help/are-you-happy-with-your-indx-purchase/).
@@ -423,7 +426,7 @@ Prusa's own announcement.
 Also first-party: the meaning of codes 36121 and 36122, from Prusa's help articles for
 them and the error list in the firmware source, and the behavior of the hardened-nozzle
 setting, from a reading of the 6.9.2 and 8.0.0 source and of Prusa's
-[2.5.13 profile bundle](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini).
+[2.5.19 profile bundle](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini).
 The firmware references are the
 [error list](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml),
 the [toolchanger](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_indx.cpp),
