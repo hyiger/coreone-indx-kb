@@ -1,7 +1,7 @@
 ---
 title:        Kommentierter G-Code für Start, Schichtwechsel und Werkzeugwechsel
 confidence:   measured
-updated:      2026-11-08
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -56,8 +56,14 @@ sources:
   - https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-printed-tpu-on-my-indx/
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.15.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.17.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp
+  - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp
+  - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/resources/data/printer_gantries/geometries.json
 superseded_by:
-source_sha:   9e19961e13a96fcf2b9bb93a1abd8235b39d3b17293d5bd869c5020dd4bd3188
+source_sha:   c38d348f3b24a4e105d180a64e44a576e020aa048f329542fbf1e93625867423
 ---
 # Kommentierter G-Code für Start, Schichtwechsel und Werkzeugwechsel
 
@@ -85,9 +91,10 @@ source_sha:   9e19961e13a96fcf2b9bb93a1abd8235b39d3b17293d5bd869c5020dd4bd3188
     6.9.1, in Prusas Profil-Repository erschien: Alle fünf INDX-Blöcke sind mit denen
     aus 2.5.10 identisch, und die `M115`-Zeile nennt weiterhin 6.9.0. **Paket 2.5.12 vom
     15. Oktober ist das erste, das sie ändert**, und 2.5.13 vom 22. Oktober ändert sie
-    erneut, während 2.5.14 vom 2. November sie so lässt, wie 2.5.13 sie hatte; siehe den
-    Hinweis unten. Weicht das Profil in Ihrem Slicer von dem hier
-    gezeigten ab, ist Ihres das aktuelle.
+    erneut, während 2.5.14 vom 2. November sie so lässt, wie 2.5.13 sie hatte. Von den
+    fünf Paketen seither ändern 2.5.15, 2.5.17 und 2.5.19, das letzte vom 10. Dezember,
+    sie jeweils erneut; siehe den Hinweis unten. Weicht das Profil in Ihrem Slicer von
+    dem hier gezeigten ab, ist Ihres das aktuelle.
 
     Die Firmware-Seite wurde gegen den öffentlichen Quellcode geprüft, durch einen
     Vergleich [der Release-Tags 6.9.0 und 6.9.1](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.0...v6.9.1).
@@ -216,7 +223,7 @@ source_sha:   9e19961e13a96fcf2b9bb93a1abd8235b39d3b17293d5bd869c5020dd4bd3188
     8.0.0 und der Quellcode nennen ihn beide, und er wird hier zurückgehalten, bis er an
     Hardware geprüft ist.
 
-!!! note "Die Pakete 2.5.12 und 2.5.13 haben drei dieser Blöcke geändert, nachdem diese Seite entstand"
+!!! note "Die Pakete 2.5.12 bis 2.5.19 haben drei dieser Blöcke geändert, nachdem diese Seite entstand"
     Prusas Profilpaket 2.5.12, eingecheckt am 15. Oktober 2026, dem Tag, an dem Firmware
     7.0.0 erschien, nennt in seinem
     [Änderungsprotokoll](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)
@@ -286,6 +293,67 @@ source_sha:   9e19961e13a96fcf2b9bb93a1abd8235b39d3b17293d5bd869c5020dd4bd3188
     fördert. Das ist aus dem Paket und dem Quellcode gelesen, nicht an einer Spule
     nachgewogen.
 
+    Fünf weitere Pakete folgten zwischen dem 10. November und dem 10. Dezember, und drei
+    davon ändern die Blöcke. Jedes wird hier mit seinem Vorgänger verglichen. Die
+    `M115`-Zeile nennt in allen fünf 7.0.1.
+
+    - **Paket 2.5.15 vom 10. November,** dessen
+      [Änderungsprotokoll](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)
+      INDX-Unterstützung für die Düsen 0.25, 0.6 und 0.8 nennt, ändert zwei Blöcke
+      ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.15.ini)).
+        - **Start:** Der Rückzug nach dem Spülen fügt das zusätzliche `+ 0.04` nicht mehr
+          hinzu; ab diesem Paket hat es also keiner der beiden Blöcke mehr. Siehe die
+          Anmerkung dazu im Start-Block weiter unten.
+        - **Werkzeugwechsel:** Das Spülen auf dem Pfad über die Reinigungsstation hängt
+          jetzt vom Düsendurchmesser des kommenden Werkzeugs ab. Eine 0.8-Düse erhält
+          ein eigenes, kürzeres Muster. Die anderen Größen behalten das bisherige, und
+          0.25 und 0.6 erhalten davor je eine kurze Positionierbewegung. Das Spülen im
+          Start-Block hat keine solche Verzweigung.
+    - **Paket 2.5.16 vom 12. November** lässt alle fünf Blöcke, wie sie waren.
+    - **Paket 2.5.17 vom 30. November** bringt den Core One L INDX, dessen Druckerprofile
+      eine Kopie der Blöcke führen, die mit der des Core One nicht identisch ist; diese
+      Seite behandelt die des Core One
+      ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.17.ini)).
+        - **Start:** Das Warten auf die Antasttemperatur lautet jetzt
+          `M109 R{probe_temp}`, nicht mehr `M109 S{probe_temp}`. Mit `S` wartet die
+          Firmware nur, solange die Düse aufheizt; mit `R` wartet sie auch darauf, dass
+          eine Düse, die heißer als das Ziel ist, auf dieses abkühlt
+          ([Quellcode von `M109`](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp)).
+        - **Werkzeugwechsel:** Zwei Zahlen stehen ohne ihr abschließendes `.0` da, sonst
+          ändert sich nichts.
+    - **Paket 2.5.18 vom 2. Dezember** lässt alle fünf Blöcke, wie sie waren.
+    - **Paket 2.5.19 vom 10. Dezember** nennt in seinem Änderungsprotokoll optimierte
+      INDX-Skripte für Start und Werkzeugwechsel
+      ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)).
+        - **Start und Werkzeugwechsel:** Die Zeile nach dem Rückzug, der auf das Spülen
+          folgt, hielt bisher einen einzigen Wert in `e_retracted` fest: die
+          Rückzugslänge plus die zusätzliche Länge des Filaments beim Wiederanfahren
+          nach einem Werkzeugwechsel. Jetzt hält sie dort nur die Rückzugslänge fest und
+          legt den Zusatz in einer zweiten Variable ab, `e_restart_extra`. Im
+          Werkzeugwechsel-Block betrifft das den Pfad über die Reinigungsstation; der
+          Wischturm-Pfad hält wie zuvor nur die Rückzugslänge fest. PrusaSlicer liest
+          beide Variablen nach dem Skript zurück, und sein nächstes Vorschieben schiebt
+          ihre Summe heraus
+          ([Quellcode von PrusaSlicer 2.9.8](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp)).
+          Die beiden Werte, die das Skript jetzt meldet, ergeben zusammen den einen, den
+          es zuvor meldete; der Slicer führt den Zusatz nun als Zusatz, nicht als
+          zurückgezogene Länge. Zuvor ließ das Skript `e_restart_extra` auf dem Wert,
+          den der Slicer für dieses Werkzeug ohnehin führte.
+        - **Vor dem Schichtwechsel, nach dem Schichtwechsel und Ende:** unverändert.
+
+    Neben den Blöcken ändert 2.5.19 Einstellungen, die die Blöcke lesen. Die zusätzliche
+    Länge beim Wiederanfahren nach einem Werkzeugwechsel, der Wert, den die neue Zeile
+    meldet, ist für die Düsen 0.6 und 0.8 erhöht. Achtzehn INDX-Filament-Voreinstellungen
+    erhalten eine eigene Rückzugslänge für den Werkzeugwechsel, oder eine leere wird
+    ausgefüllt; hat ein Filament eine, macht der Werkzeugwechsel-Block das Vorschieben
+    vor dem Spülen bei einem bereits vorgefüllten Werkzeug zur Summe aus Park-Rückzug und
+    dieser Länge, anstelle des Standardwerts, den er an seinem Anfang berechnet. Das sind
+    Einstellungen, und diese Seite gibt sie nicht wieder. Beim Core One L INDX ändert das
+    Paket außerdem das Schlüsselwort in den Druckernotizen, das das Portalmodell für den
+    sequenziellen Druck auswählt, auf ein eigenes dieses Druckers, für das PrusaSlicer
+    2.9.8 die Geometrie ergänzt
+    ([Geometriedatei](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/resources/data/printer_gantries/geometries.json)).
+
     Die 3.0-Alphas führen eine eigene Kopie des INDX-Profils. Seit Alpha 13 vom
     2. November enthält deren
     [Druckerdatei](https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml)
@@ -298,7 +366,9 @@ source_sha:   9e19961e13a96fcf2b9bb93a1abd8235b39d3b17293d5bd869c5020dd4bd3188
     Die Blöcke unten sind weiterhin der Text aus 2.5.11. Die Auszüge zum Werkzeugwechsel
     stimmen mit 2.5.12 und später nicht mehr überein, und die Prüfung auf die PET-Familie
     im Auszug nach dem Schichtwechsel stimmt mit 2.5.13 und später nicht mehr überein.
-    Sie wurden hier nicht neu geschrieben: Diese Seite gibt ein Profil wortgetreu wieder
+    In den Start-Auszügen stimmt der Rückzug nach dem Spülen mit 2.5.15 und später nicht
+    mehr überein, das Warten auf die Antasttemperatur mit 2.5.17 und später und die
+    `e_retracted`-Zeile mit 2.5.19. Sie wurden hier nicht neu geschrieben: Diese Seite gibt ein Profil wortgetreu wieder
     und kommentiert es, und eine neue Wiedergabe wäre eine neue Fassung der Seite, keine
     Änderung daran.
 
@@ -784,10 +854,13 @@ Profil-Betreuer von Prusa am 7. Oktober 2026, er baue nach dem Spülen etwas meh
 und sei zusammen mit dem Abschalten von Pressure Advance für das Spülen eingeführt
 worden. In derselben Antwort hieß es, Prusa erwäge, ihn nach weiteren Tests zu entfernen
 ([Issue 49](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/issues/49)).
-Paket 2.5.12 vom 15. Oktober hat ihn inzwischen aus dem Werkzeugwechsel-Block gestrichen,
-in diesem Start-Block aber beibehalten, und 2.5.13 und 2.5.14 belassen ihn dort, wo
-2.5.12 ihn gelassen hat; das Issue selbst hatte keine weitere Antwort erhalten und war am
-8. November noch offen.
+Paket 2.5.12 vom 15. Oktober hat ihn aus dem Werkzeugwechsel-Block gestrichen, in diesem
+Start-Block aber beibehalten, und 2.5.13 und 2.5.14 beließen ihn dort, wo 2.5.12 ihn
+gelassen hatte. Paket 2.5.15 vom 10. November hat ihn auch aus diesem Start-Block
+gestrichen, sodass ihn kein ausgelieferter Block mehr enthält. Das Issue wurde am
+13. November ohne weitere Antwort geschlossen. Seit Paket 2.5.19 vom 10. Dezember hält
+die Zeile nach dem Rückzug außerdem ihre beiden Teile getrennt fest; das beschreibt der
+Hinweis oben auf dieser Seite.
 
 !!! important "Die letzte interessante Zeile ist `{tool_init[initial_tool] = 1}`"
     Damit wird das Startwerkzeug als bereits gereinigt und vorgefüllt markiert. Nichts in
@@ -918,8 +991,9 @@ weich wird.
 
 ## Werkzeugwechsel
 
-*Die Auszüge in diesem Abschnitt sind der Text aus 2.5.11. Paket 2.5.12 ändert diesen
-Block an mehreren Stellen; der Hinweis oben auf dieser Seite führt sie auf.*
+*Die Auszüge in diesem Abschnitt sind der Text aus 2.5.11. Die Pakete 2.5.12, 2.5.15,
+2.5.17 und 2.5.19 ändern diesen Block; der Hinweis oben auf dieser Seite führt die
+Änderungen auf.*
 
 ```gcode
   G1 F{speed_tc}
@@ -1231,7 +1305,10 @@ zwischen Paketen nach eigenem Zeitplan: 2.5.12 hat den Werkzeugwechsel-Block üb
 und nennt 6.9.2, nicht das am selben Tag erschienene 7.0.0, und 2.5.13 hat die Prüfung für
 den Dock-Lüfter auf PETG erweitert und nennt 7.0.1, nicht das am selben Tag erschienene
 8.0.0, wie der Hinweis oben beschreibt; 2.5.14 hat alle fünf Blöcke so gelassen, wie sie
-waren.
+waren. Seither hat 2.5.15 das Spülen beim Werkzeugwechsel vom Düsendurchmesser abhängig
+gemacht und den zusätzlichen Rückzug aus dem Start-Block gestrichen, 2.5.17 hat geändert,
+wie der Start-Block auf die Antasttemperatur wartet, und 2.5.19 hat geändert, wie beide
+Blöcke dem Slicer den Rückzug melden, und alle nennen weiterhin 7.0.1.
 
 ## Verwandte Seiten
 

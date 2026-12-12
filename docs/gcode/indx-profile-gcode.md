@@ -1,7 +1,7 @@
 ---
 title:        Annotated start, layer and toolchange G-code
 confidence:   measured
-updated:      2026-11-08
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -56,6 +56,12 @@ sources:
   - https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-printed-tpu-on-my-indx/
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.15.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.17.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp
+  - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp
+  - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/resources/data/printer_gantries/geometries.json
 superseded_by:
 ---
 
@@ -84,7 +90,8 @@ superseded_by:
     week after 6.9.1: all five INDX blocks are identical to 2.5.10's, and the `M115`
     line still declares 6.9.0. **Bundle 2.5.12, of 15 October, is the first to change
     them**, and 2.5.13, of 22 October, changes them again, while 2.5.14, of 2 November,
-    leaves them as 2.5.13 had them; see the note below. If the
+    leaves them as 2.5.13 had them. Of the five bundles since, 2.5.15, 2.5.17 and 2.5.19,
+    the last of 10 December, each change them again; see the note below. If the
     profile in your slicer differs from what is shown here, yours is the current one.
 
     The firmware side has been checked against the public source, comparing
@@ -196,7 +203,7 @@ superseded_by:
     TODO(verify): the default `M204 F` value on the INDX; the 8.0.0 GitHub notes and the
     source both state it, and it is withheld here until checked on hardware.
 
-!!! note "Bundles 2.5.12 and 2.5.13 changed three of these blocks after this page was written"
+!!! note "Bundles 2.5.12 to 2.5.19 changed three of these blocks after this page was written"
     Prusa's profile bundle 2.5.12, committed on 15 October 2026, the day firmware 7.0.0
     came out, lists a reworked INDX tool change script and a new firmware version
     notice in its
@@ -259,6 +266,63 @@ superseded_by:
     what the extruder actually feeds. That is read from the bundle and the source, not
     weighed off a spool.
 
+    Five more bundles followed between 10 November and 10 December, and three of them
+    change the blocks. Each is compared here with the one before it. The `M115` line
+    declares 7.0.1 in all five.
+
+    - **Bundle 2.5.15, of 10 November,** whose
+      [changelog](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)
+      lists INDX support for 0.25, 0.6 and 0.8 nozzles, changes two blocks
+      ([file](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.15.ini)).
+        - **Start:** the retract after the flush no longer adds the extra `+ 0.04`, so
+          from this bundle on neither block has it; see the note on it in the start
+          block below.
+        - **Tool change:** the flush on the purge-station path now depends on the
+          incoming tool's nozzle diameter. A 0.8 nozzle gets a shorter pattern of its
+          own. The other sizes keep the earlier one, and 0.25 and 0.6 each get a short
+          positioning move ahead of it. The start block's flush has no such branch.
+    - **Bundle 2.5.16, of 12 November,** leaves all five blocks as they were.
+    - **Bundle 2.5.17, of 30 November,** adds the Core One L INDX, whose printer
+      profiles carry a copy of the blocks that is not identical to the Core One's; this
+      page covers the Core One's
+      ([file](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.17.ini)).
+        - **Start:** the wait for the probing temperature is now `M109 R{probe_temp}`,
+          not `M109 S{probe_temp}`. With `S` the firmware waits only while the nozzle
+          is heating; with `R` it also waits for a nozzle that is hotter than the
+          target to cool down to it
+          ([`M109` source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp)).
+        - **Tool change:** two numbers are written without their trailing `.0`, and
+          nothing else changes.
+    - **Bundle 2.5.18, of 2 December,** leaves all five blocks as they were.
+    - **Bundle 2.5.19, of 10 December,** lists optimized INDX start and tool change
+      scripts in its changelog
+      ([file](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)).
+        - **Start and tool change:** the line after the retract that follows the flush
+          used to record one figure in `e_retracted`: the retract length plus the
+          filament's extra length on restart after a tool change. It now records the
+          retract length alone there and puts the extra in a second variable,
+          `e_restart_extra`. In the tool change block that is the purge-station path;
+          the wipe-tower path records the retract length alone, as it did before.
+          PrusaSlicer reads both variables back after the script, and its next
+          deretract pushes out their sum
+          ([PrusaSlicer 2.9.8 source](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp)).
+          The two figures the script now reports add up to the one it reported before;
+          the slicer now holds the extra as extra, not as retracted length. Before, the
+          script left `e_restart_extra` at whatever the slicer already held for that
+          tool.
+        - **Before layer change, after layer change and end:** unchanged.
+
+    Beside the blocks, 2.5.19 changes settings the blocks read. The extra length on
+    restart after a tool change, the figure the new line reports, is raised for the 0.6
+    and 0.8 nozzles. Eighteen INDX filament presets gain a tool change retraction length
+    of their own, or have an empty one filled in; where a filament has one, the tool
+    change block makes the deretract ahead of the flush, for a tool already primed, the
+    park retraction plus that length, in place of the default it works out at its top. These are settings, and
+    this page does not reproduce them. On the Core One L INDX, the bundle also changes
+    the keyword in the printer notes that selects the gantry model for sequential
+    printing to one of that printer's own, for which PrusaSlicer 2.9.8 adds the geometry
+    ([geometry file](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/resources/data/printer_gantries/geometries.json)).
+
     The 3.0 alphas carry their own copy of the INDX profile. Since alpha 13, of
     2 November, its
     [printer file](https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml)
@@ -270,7 +334,9 @@ superseded_by:
 
     The blocks below are still the 2.5.11 text. The tool change excerpts no longer match
     2.5.12 or later, and the PET-family test in the after-layer-change excerpt no longer
-    matches 2.5.13 or later. They have not been rewritten here: this page reproduces one
+    matches 2.5.13 or later. In the start excerpts, the retract after the flush no longer
+    matches 2.5.15 or later, the wait for the probing temperature 2.5.17 or later, and
+    the `e_retracted` line 2.5.19. They have not been rewritten here: this page reproduces one
     profile verbatim and annotates it, and a new reproduction would be a new revision of
     the page, not an edit to it.
 
@@ -728,9 +794,12 @@ there, a Prusa profile maintainer replied on 7 October 2026 that it relieves a l
 more pressure after the flush, and was added together with switching pressure advance
 off for it. The same reply said Prusa is considering removing it after more testing
 ([issue 49](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/issues/49)).
-Bundle 2.5.12, of 15 October, has since dropped it from the tool change block but kept
-it in this start block, and 2.5.13 and 2.5.14 leave it where 2.5.12 put it; the issue
-itself had no further reply and was still open on 8 November.
+Bundle 2.5.12, of 15 October, dropped it from the tool change block but kept it in this
+start block, and 2.5.13 and 2.5.14 left it where 2.5.12 put it. Bundle 2.5.15, of 10
+November, dropped it from this start block too, so no shipped block has it any longer.
+The issue was closed on 13 November with no further reply. Since bundle 2.5.19, of 10
+December, the line after the retract also records its two parts separately; the note at
+the top of this page describes that.
 
 !!! important "The last interesting line is `{tool_init[initial_tool] = 1}`"
     That marks the starting tool as already cleaned and primed. Nothing in this block
@@ -851,8 +920,8 @@ risk of the filament in it going soft.
 
 ## Tool change
 
-*The excerpts in this section are the 2.5.11 text. Bundle 2.5.12 changes this block in
-several places; the note at the top of this page lists them.*
+*The excerpts in this section are the 2.5.11 text. Bundles 2.5.12, 2.5.15, 2.5.17 and
+2.5.19 change this block; the note at the top of this page lists the changes.*
 
 ```gcode
   G1 F{speed_tc}
@@ -1146,7 +1215,11 @@ version in the front matter, expect differences. The profile also moves between 
 on its own schedule: 2.5.12 reworked the tool change block and declares 6.9.2, not the
 7.0.0 released the same day, and 2.5.13 widened the dock-fan test to take in PETG and
 declares 7.0.1, not the 8.0.0 released the same day, as the note at the top describes;
-2.5.14 left all five blocks as they were.
+2.5.14 left all five blocks as they were. Since then 2.5.15 has made the tool change
+flush depend on the nozzle diameter and dropped the extra retract from the start block,
+2.5.17 has changed how the start block waits for the probing temperature, and 2.5.19
+has changed how both blocks report the retraction to the slicer, all while still
+declaring 7.0.1.
 
 ## Related
 
