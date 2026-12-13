@@ -1,7 +1,7 @@
 ---
 title:        Toolhead collides with finished parts — "Complete individual objects"
 confidence:   reported
-updated:      2026-11-08
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -25,7 +25,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_common.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/e229b682a5d9ba6420ed9613295eb19a53d50dc4
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/00ae9687682b855b7ff22ad25611a4a632334a54
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.14.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5571
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.4.0/src/common/feature/emergency_stop/emergency_stop.cpp
 superseded_by:
@@ -162,9 +162,9 @@ unless something between objects homes Z, which this page has not checked. The s
 block asks for neither. It parks with `P2`, and both `P0 S1 L0 D0` and
 `T{next_extruder} S1 L0 D0` pass `L0`, no lift. `P0` never moves the head back after
 parking, and the `S1` on `T{next_extruder}` tells the firmware not to either, so the way
-back to the print comes from the sliced file. Bundle 2.5.14, current on 8 November 2026,
-still has these lines and the two
-`G0` lifts unchanged ([profile](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.14.ini)).
+back to the print comes from the sliced file. Bundle 2.5.19, current on 12 December 2026,
+has these lines and the two
+`G0` lifts ([profile](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini)).
 In short, the firmware has the clearance this page is looking for, and the profile does
 not ask for it. That is this page's reading of the code, not an observed result, and it
 does not make `G27 P0` or an `L2` lift a fix, for the reasons in the box above.
