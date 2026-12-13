@@ -1,13 +1,13 @@
 ---
 title:        Annotated start, layer and toolchange G-code
 confidence:   measured
-updated:      2026-10-25
+updated:      2026-12-12
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.9.0+16311
+firmware:     7.0.1+16905
 sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy
   - https://help.prusa3d.com/article/buddy-firmware-specific-g-code-commands_633112
@@ -15,35 +15,40 @@ sources:
   - https://docs.duet3d.com/User_manual/Reference/Gcodes
   - https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/
   - https://github.com/SimplyPrint/slicer-profiles-db
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.9.1
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.0...v6.9.1
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.10.ini
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.11.ini
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5508
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.9.2
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.1...v6.9.2
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/issues/49
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.12.ini
   - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx
   - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/GCode/GCodeProcessor.cpp
   - https://help.prusa3d.com/downloads/core-one-indx
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.10.1
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.10.1/ProjectOptions.cmake
-  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.10.1/src/gui/MItem_hardware.hpp
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini
   - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/PlaceholderParser.cpp
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.6.ini
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.7.ini
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/config/M200-M205.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/planner.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/parking.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/feedrates/standard_feedrates_indx.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/marlin_stubs/G750.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/bedlevel/ubl/G29.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/control/T.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_indx.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5592
+  - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/libslic3r/PrintConfig.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/include/marlin/Configuration_COREONE.h
+  - https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml
+  - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/
+  - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-printed-tpu-on-my-indx/
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp
+  - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
 superseded_by:
 ---
 
 # Annotated start, layer and toolchange G-code
 
 !!! info "This is the stock profile, reproduced verbatim"
-    Everything below is Prusa's own PrusaSlicer profile for the Core One INDX on
-    firmware 6.9.0 — not a customization. If you are on 6.9.0 this is what you already
-    have, before you change anything.
+    Everything below is Prusa's own PrusaSlicer profile for the Core One INDX, as shipped
+    in profile bundle 2.5.19 — not a customization. If your slicer has that bundle, this
+    is what you already have, before you change anything.
 
     That is the reason to read it. The values are the shipped defaults rather than
     anyone's tuning, so understanding what each block does tells you what your machine
@@ -51,115 +56,27 @@ superseded_by:
     against.
 
     The command behavior is verified against the Prusa firmware source. The profile
-    itself changes between firmware releases, so check the version above against yours —
-    the 6.6.3 profile differed from this one in several places.
+    itself changes between bundles, so check the bundle in your slicer against the one
+    named here.
 
-!!! warning "Written for 6.9.0; firmware has since reached 8.0.0"
-    Firmware 6.9.1 went stable on 25 September 2026, 6.9.2 followed on 7 October, 7.0.0
-    on 15 October, 7.0.1 on 19 October and 8.0.0 on 22 October. The blocks on this page
-    are still the 6.9.0 profile, and they have deliberately not been edited to match
-    later releases. Prusa's profile bundle 2.5.10, of 17 September, ships these blocks
-    unchanged. So does 2.5.11, which reached Prusa's profile repository on 2 October, a
-    week after 6.9.1: all five INDX blocks are identical to 2.5.10's, and the `M115`
-    line still declares 6.9.0. **Bundle 2.5.12, of 15 October, is the first to change
-    them**, and 2.5.13, of 22 October, changes them again; see the note below. If the
-    profile in your slicer differs from what is shown here, yours is the current one.
+!!! warning "Bundle 2.5.19, which declares firmware 7.0.1"
+    The blocks on this page are those of Prusa's profile bundle 2.5.19, committed on
+    10 December 2026
+    ([file](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini),
+    [changelog](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)).
+    Its `M115` line declares firmware 7.0.1. If the profile in your slicer differs from
+    what is shown here, yours is the current one.
 
-    The firmware side has been checked against the public source, comparing
-    [the 6.9.0 and 6.9.1 release tags](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.0...v6.9.1).
-    No command annotated here changed meaning, and `M574` still has no handler. Two
-    behave differently underneath:
+    The command annotations were checked against the public firmware source up to 8.0.0.
+    Prusa has released later firmware,
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0) among
+    it, and the annotations have not been re-checked against anything after 8.0.0.
 
-    - `G427` probes cooler, with the temperature now capped in firmware, and allows
-      more attempts at a valid reading when it probes the offset sensor. That attempt
-      count is compiled in. It is not the `P` argument, which still sets how many
-      probes are averaged, and the handler that reads `R` and `P` is unchanged.
-    - The parking routine behind `G27` lifts Z faster when moving away from the bed,
-      and there is a fix to how `W3` picks which tool's park position to use, which
-      the release notes do not mention.
-
-    6.9.2 changes none of this. Comparing
-    [the 6.9.1 and 6.9.2 release tags](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.1...v6.9.2),
-    it adds the printer's PVA and BVOH filament presets, which the 6.9.1 notes announced
-    and its build left out, and touches no G-code handler.
-
-    None of 7.0.0, 7.0.1 or 8.0.0 has been checked the same way. Prusa had published the
-    source of none of them on GitHub by 25 October, so every command annotation here is
-    verified only through 6.9.2. Two entries in the 7.0.0
-    [release notes](https://help.prusa3d.com/downloads/core-one-indx) sit close to this
-    page, and both are marked as coming from earlier releases. The faster Z lift when
-    parking, marked 6.9.1 and 6.10.2, is the `G27` change 6.9.1 already shipped.
-    Improved Nozzle Wiper cleaning, marked 6.10.1, comes from the XL firmware line, where
-    [6.10.1](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.10.1)
-    introduced the Nozzle Wiper as XL+ hardware. A comment in that release's
-    [hardware menu source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.10.1/src/gui/MItem_hardware.hpp)
-    gives the wiper's internal name as the nozzle cleaner lite, and in its
-    [build options](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.10.1/ProjectOptions.cmake)
-    that is a separate feature from the INDX's cleaning station and is not built for
-    the INDX. Neither entry is new in 7.0.0. The one new entry that names the cleaner,
-    filament load and unload positions now taking the calibrated nozzle cleaner offset,
-    concerns the firmware's own load and unload moves; whether it changes anything the
-    `G12` lines below do cannot be checked until the source is out.
-
-    Two entries in the 8.0.0 [notes](https://help.prusa3d.com/downloads/core-one-indx),
-    both new, touch this page as well. The first gives `M204` an `F` parameter, a
-    filament acceleration limit that the notes say is enabled by default. The profile's
-    own `M204` lines set only `S`, and nothing in bundle 2.5.13 issues `M204 F`, so
-    whatever limit 8.0.0 applies comes from the firmware, not from the profile. The
-    second slows flexible filament less than before during nozzle cleaning. That is the
-    firmware's own cleaning motion: none of the `G12` lines below passes a speed.
-
-    TODO(verify): what exactly `M204 F` limits, and its default; the 8.0.0 notes state
-    neither, and its source is unpublished.
-
-!!! note "Bundles 2.5.12 and 2.5.13 changed three of these blocks after this page was written"
-    Prusa's profile bundle 2.5.12, committed on 15 October 2026, the day firmware 7.0.0
-    came out, lists a reworked INDX tool change script and a new firmware version
-    notice in its
-    [changelog](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx).
-    Comparing [the file](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.12.ini)
-    with 2.5.11:
-
-    - **Start:** only the `M115` line changed. It now declares 6.9.2, as
-      `M115 U6.9.2+16336`, rather than the 6.9.0 shown below, and not 7.0.0.
-    - **Tool change:** changed in three ways, none of them in the flush pattern.
-        - The `G27` park line and four filament moves around the swap are now fenced by
-          `;EXCLUDE_E_START` and `;EXCLUDE_E_END` comment lines: the push that locks a
-          primed tool, the push before the wipe-tower moves, and, on each path, a new
-          move that puts back what `G27 R` retracted at park. PrusaSlicer's G-code
-          processor reads those tags only from comment lines and leaves the extruder
-          moves between them out of its filament-use tally
-          ([PrusaSlicer 2.9.6 source](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/GCode/GCodeProcessor.cpp)).
-          In 2.5.11 the only pair present, around the lock push, lacked the semicolon,
-          so it was not a comment and the processor did not act on it.
-        - The deretract before the flush is split in two for a tool already primed:
-          first the length `G27 R` took back at park, then the rest. The total is
-          unchanged; only the first part falls inside the tags. A tool not yet primed
-          keeps the single deretract. The wipe-tower path splits its deretract the same
-          way.
-        - The retract after the flush on the purge-station path no longer adds the
-          extra `+ 0.04`; see the note on it in the start block below. The start
-          block's own retract still adds it.
-    - **Before layer change, after layer change and end:** unchanged.
-
-    Bundle 2.5.13 followed on 22 October, the day firmware 8.0.0 came out. Its changelog
-    lists an updated INDX layer G-code script and another firmware version notice, and
-    comparing [the file](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.13.ini)
-    with 2.5.12 bears that out:
-
-    - **Start:** again only the `M115` line. It now declares 7.0.1, the point release of
-      19 October, as `M115 U7.0.1+16905`, and not 8.0.0.
-    - **After layer change:** each of the eight PET-family tests in the dock-fan section
-      gains a trailing `.*`, so the pattern reads `(PET|CPE|PCTG).*`. That lets PETG
-      match again: bundles 2.5.0 to 2.5.6 tested `(PETG|PET)`, which matched it, and
-      the 2.5.7 rewrite dropped it; the after-layer-change section below explains why.
-    - **Before layer change, tool change and end:** unchanged from 2.5.12.
-
-    The blocks below are still the 2.5.11 text. The tool change excerpts no longer match
-    2.5.12 or later, and the PET-family test in the after-layer-change excerpt no longer
-    matches 2.5.13. They have not been rewritten here: this page reproduces one profile
-    verbatim and annotates it, and a new reproduction would be a new revision of the
-    page, not an edit to it.
+    The same bundle carries a second copy of these blocks for the Core One L INDX, not
+    identical to this one; this page covers the Core One's. The PrusaSlicer 3.0 alphas
+    carry a copy of the INDX profile of their own
+    ([printer file](https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml)),
+    which this page does not follow.
 
 ## What this is
 
@@ -176,6 +93,24 @@ Five blocks, covering the whole print lifecycle:
 They are not independent. The start block sets globals the other four read, and one
 line at the very end of the start block silently changes what the *first* tool change
 does. That coupling is called out where it happens.
+
+The blocks also read settings kept elsewhere in the bundle. An INDX filament preset can
+carry a retraction length and an extra restart length of its own for a tool change, and
+the start and tool change blocks use both. Those are settings, and this page does not
+reproduce them.
+
+The INDX printer profile also sets `used_filament_compensation`, a multiplier on the
+filament use the slicer reports, as length, volume, weight and cost, that leaves the
+extrusion moves alone
+([PrusaSlicer 2.9.7 source](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/libslic3r/PrintConfig.cpp)).
+The firmware source accounts for it. There the INDX extruder's default steps per
+millimeter are set on purpose below the figure at which it feeds exactly the length it
+is told to, a "normalised flow", in the source's own words, that the firmware corrects
+for in its own service moves
+([configuration source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/include/marlin/Configuration_COREONE.h)).
+The multiplier is the ratio of those two figures, rounded, so it brings the slicer's
+tally into line with what the extruder actually feeds. That is read from the bundle and
+the source, not weighed off a spool, and the value is not reproduced here.
 
 ## Start G-code
 
@@ -231,7 +166,11 @@ substituted into `M109` later.
 The interesting part is *why* it exists: probing wants the nozzle hot enough not to be
 dimensionally odd, but cool enough not to ooze onto the sheet while the loadcell is
 trying to read contact. Oozing during probing is a known failure mode — see
-[oozing spoils bed probing](../issues/oozing-during-probing-and-calibration.md).
+[oozing spoils bed probing](../issues/oozing-during-probing-and-calibration.md). In
+November one owner printing a soft TPU reported lowering the FLEX probing temperature in
+their own copy of this line, because blobs were making bed probing slow or making it fail
+([forum thread](https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-printed-tpu-on-my-indx/)).
+That is one owner's change, so provisional, and their value is not reproduced here.
 
 ### Preflight checks
 
@@ -240,7 +179,7 @@ M862.3 P "COREONEINDX" ; printer model check
 M862.5 P2 ; g-code level check
 M862.6 P"Input shaper" ; FW feature check
 M862.6 P"INDX lock" ; FW feature check
-M115 U6.9.0+16311
+M115 U7.0.1+16905
 
 M591 S0 ; disable stuck detection
 
@@ -276,7 +215,7 @@ later:
   [nozzle hardness](../issues/nozzle-hardness.md) for why that flag matters on this
   machine.
 
-`M115 U…` declares the firmware version the file was generated for.
+`M115 U…` declares the firmware version the file was generated for, here 7.0.1.
 
 `M591 S0` disables the filament stuck-detection feature for the print. That detection
 works by reading extrusion back-pressure through the load cell — the same sensor Prusa
@@ -366,18 +305,19 @@ the standard feedrate convention, which is further sign that `M574` is a custom 
 carrying its own.
 
 !!! note "M574 has no handler in published firmware — and probably not finished"
-    No Prusa firmware whose source is published, the INDX's up to 6.9.2 included, has a
+    No Prusa firmware whose source is published, the INDX's up to 8.0.0 included, has a
     handler for `M574`. The printer logs `Unknown command:`, answers `ok`, and carries
     on: eight ignored lines per print, one per used non-FLEX tool. Nothing breaks. That
     is derived from the firmware source — no capture from a real machine appears to
     exist publicly, and Prusa develops privately, so it establishes that the firmware
-    **you run** ignores it if that is 6.9.2 or earlier, not that no handler exists
-    anywhere. For 7.0.0, 7.0.1 and 8.0.0, whose source is unpublished, it is unchecked.
+    **you run** ignores it if that is 8.0.0 or earlier, not that no handler exists
+    anywhere. None of the 7.0.0, 7.0.1 and 8.0.0 source trees mentions `M574` or `M573`
+    anywhere, by a plain-text search of each tag in which `M572` turns up in many files.
 
     There is no commit to find either. The line ships out-of-band in Prusa's vendor
     profile bundle, first appearing in
     [PrusaResearch 2.5.0](https://files.prusa3d.com/?latest=slicer-profiles&lng=en) on
-    26 June 2026 and rewritten in 2.5.7 on 20 August. It is INDX-exclusive. A sibling
+    26 June 2026. It is INDX-exclusive. A sibling
     `M573 R` — a literal bare flag, not an unrendered placeholder — sits directly beneath
     `M572` in the filament start G-code and is equally absent from the firmware.
 
@@ -391,10 +331,15 @@ carrying its own.
     **No source connects the two**, and the payload fits the acceleration-limit half at
     least as well as the calibration half.
 
-    Firmware 8.0.0 has since added a filament acceleration limit, enabled by default,
-    but its [release notes](https://help.prusa3d.com/downloads/core-one-indx) give it as
-    `M204 F`, not `M574`, and tie it neither to the announcement nor to `M574`. Bundle
-    2.5.13, published the same day, still carries the eight `M574` lines.
+    Firmware 8.0.0 has a filament acceleration limit, enabled by default, but its
+    [release notes](https://help.prusa3d.com/downloads/core-one-indx) give it as
+    `M204 F`, not `M574`, and tie it neither to the announcement nor to `M574`. Its
+    source goes further: the limit is one value for the whole machine, set only by
+    `M204 F` and otherwise held at a compiled-in default, so it takes none of the
+    per-tool values the `M574` lines carry (see the prime section below). It is the same
+    kind of thing as the announcement's extrusion-aware acceleration limits, but neither
+    its notes nor its source says it is that work. Bundle 2.5.19 carries the eight
+    `M574` lines.
 
     One practical warning: `M574` means endstop configuration in RepRap and
     RepRapFirmware, so almost everything a search returns describes a Duet.
@@ -414,8 +359,8 @@ T{initial_tool} S1 L0 D0
 physical tools the print needs, calibrates each in XYZ, and writes the results to
 runtime variables and EEPROM. If the firmware has no record of which tools the print
 uses, `G427` falls back to calibrating every enabled tool
-([firmware source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/src/feature/tool_offset_calibration/tool_offset_calibration.cpp),
-unchanged from 6.9.0). One open feature request says this is the case for prints a
+([firmware source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp)).
+One open feature request says this is the case for prints a
 host such as OctoPrint sends over USB or serial, so even a print that uses one tool
 calibrates them all
 ([#5508](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5508)).
@@ -424,6 +369,14 @@ Its two parameters are both about accuracy. `R` is millimeters of random jitter 
 to X and Y while Z-probing each tool, which stops every probe landing on exactly the
 same spot. `P` is how many Z probes to take per point and average. So `R2 P3` means
 jitter by two, average three.
+
+When one tool's steps fail, the firmware repeats that tool only and does not restart the
+whole pass. Three such failures get a screen of their own, a tool not picked (36146), a
+sensor not found (36144) and a sensor failure (36145); the rest, cleaning and sheet-probe
+failures among them, share the generic 36130 screen
+([notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0),
+[source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp),
+[stock 8.0.0 screens](../codes.md#stock-800)).
 
 This is the step that fails on machines with a bad offset sensor — see
 [tool offset calibration fails](../issues/offset-sensor-board-failure.md).
@@ -452,7 +405,7 @@ M107
 
 G29 G ; absorb heat
 
-M109 S{probe_temp} ; wait for temp
+M109 R{probe_temp} ; wait for temp
 ```
 
 The chamber section is the counterpart to the conditional near the top: it only runs for
@@ -467,8 +420,11 @@ drops to an idle temperature while waiting, and `M107` turns the fan off before 
 which matters because probing a cold frame and printing on a hot one gives different
 answers.
 
-`M109 S{probe_temp}` then brings the nozzle to the probing temperature worked out at the
-very top of the file, and waits for it.
+`M109 R{probe_temp}` then brings the nozzle to the probing temperature worked out at the
+very top of the file, and waits for it in either direction. With `S` the firmware waits
+only while the nozzle is heating; with `R` it also waits for a nozzle that is hotter
+than the target to cool down to it
+([`M109` source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp)).
 
 ```gcode
 ;
@@ -491,7 +447,11 @@ Mesh bed leveling, in stages. `M84 E` de-energizes the extruder motor first so i
 cannot creep and disturb a reading. `G29 P1` throws away any existing mesh and probes
 the print area — the area declared by `M555` earlier. `P3.2` interpolates between the
 probed points, `P3.13` extrapolates the mesh outward past the probed region so travel
-outside the print area still has a defined Z, and `G29 A` activates the result.
+outside the print area still has a defined Z, and `G29 A` activates the result. If the
+probing finds the bed too uneven, the firmware runs its Z-axis alignment once on its own
+and probes again, and asks you only if that fails
+([`G29` source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/bedlevel/ubl/G29.cpp)),
+so `G29 P1` can include a Z alignment.
 
 The commented-out line is an alternative that probes near the purge area instead.
 
@@ -514,6 +474,15 @@ local purge_speed_fast = 60.0 * min(6,max(1.5,0.6*filament_max_volumetric_speed[
 local purge_speed_slow = 60.0 * min(3,max(1.5,0.3*filament_max_volumetric_speed[initial_tool]/filament_area));
 local tc_deretract_speed = 60.0 * min(20,max(5,deretract_speed[initial_tool]));
 }
+
+{if filament_flush_speed[initial_tool] > 0}
+  {purge_speed_fast = 60.0 * min(10,max(1,filament_flush_speed[initial_tool]))}
+  {purge_speed_slow = 60.0 * min(10,max(1,filament_flush_speed[initial_tool] / 2))}
+{endif}
+
+{if filament_type[initial_tool]=="FLEX"}
+  {tc_deretract_speed = 60*10}
+{endif}
 
 M83
 G1 F{speed_tc}
@@ -546,8 +515,9 @@ G1 Y0.20 E{0.02 * purge_mm} F{0.20 / (0.02 * purge_mm) * purge_speed_slow}
 
 M400
 M906 P0 ; Revert extruder current
-G1 Y0 E-{retract_length[initial_tool] + 0.04} F{retract_speed[initial_tool] * 60}
-{e_retracted[initial_tool] = retract_length[initial_tool] + retract_restart_extra_toolchange[initial_tool]}
+G1 Y0 E-{retract_length[initial_tool]} F{retract_speed[initial_tool] * 60}
+{e_retracted[initial_tool] = retract_length[initial_tool]}
+{e_restart_extra[initial_tool] = retract_restart_extra_toolchange[initial_tool]}
 G1 Y5 F{speed_tc}
 
 {tool_init[initial_tool] = 1}
@@ -562,11 +532,15 @@ M221 S100 ; set flow to 100%
 This section deliberately mirrors the tool change block, so the first tool starts the
 print in the same state a swapped-in tool would.
 
+Two overrides follow the locals: a filament with a flush speed of its own replaces both
+computed purge speeds, and FLEX gets a deretract speed of its own.
+
 **The cleaning station** is driven by `G12` with a sub-code. `S90` enters it, `S30`
 ejects the accumulated purge material, `S91` exits. Everything between `S90` and `S91`
 happens with the head parked at the station rather than over the bed.
 
-**The two-stage temperature approach** is the part worth copying. `eject_temp` is set
+**The two-stage temperature approach** is the part worth copying, with one catch for
+flexible filament, described under the tool change block. `eject_temp` is set
 well below the print temperature. The nozzle is brought *down* to that before ejecting,
 because material that has cooled somewhat detaches from the tip as a solid pellet rather
 than stringing. Only after the eject does it come up to printing temperature.
@@ -592,17 +566,37 @@ transitions, which is unwanted when you are deliberately pushing a fixed volume.
 `M400` waits for the move queue to drain before the current is reverted, so the change
 does not land mid-move.
 
-The retract after the flush takes back slightly more filament than the line after it
-records as retracted in `e_retracted`, and nothing in the shipped profile pushes the
-difference back out. Up to bundle 2.5.11 the purge-station path of the tool change block
-did the same. That is deliberate. Asked on Prusa's profile repository why the extra is
-there, a Prusa profile maintainer replied on 7 October 2026 that it relieves a little
-more pressure after the flush, and was added together with switching pressure advance
-off for it. The same reply said Prusa is considering removing it after more testing
-([issue 49](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/issues/49)).
-Bundle 2.5.12, of 15 October, has since dropped it from the tool change block but kept
-it in this start block, and 2.5.13 leaves it where 2.5.12 put it; the issue itself had
-no further reply and was still open on 25 October.
+After the flush the block retracts by the tool's retract length, and the two lines
+after it tell the slicer where that leaves the filament. `e_retracted` and
+`e_restart_extra` are variables PrusaSlicer reads back after a custom G-code block: the
+first is the length now retracted, the second an extra length to push out with the next
+deretract, here the filament's extra restart length for a tool change. The slicer's next
+deretract pushes out their sum
+([PrusaSlicer 2.9.8 source](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp)),
+so the print's first deretract undoes this retract and adds that extra.
+
+`M204 S7000` sets the acceleration for the section. The firmware has a second limit that
+the profile never sets. `M204 F` caps how fast the filament feed may accelerate during
+printing moves, those in which the extruder moves together with X and Y, so that pressure
+advance is not asked for abrupt changes in extruder speed
+([8.0.0 notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.0),
+[handler](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/config/M200-M205.cpp)).
+Where a move would exceed it, the
+[planner](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/planner.cpp)
+lowers the acceleration of that whole move, and the cornering speed at junctions beside
+extrusion, not the extruder's alone; travel without extrusion is untouched. It is a
+single value for the whole machine, not one per tool, with a default compiled into the
+firmware. `F0` turns it off, a bare `M204` reports it, and per the notes it returns to
+the default at restart. The profile's own `M204` lines set only `S`, which leaves `F`
+alone, and nothing in the bundle's INDX profiles issues `M204 F`, so on the stock profile
+the firmware's default holds for the whole print. One owner has asked for a switch for
+it in the printer's settings
+([#5592](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5592)): on a hand-made
+large-nozzle profile, they say, it makes their prints substantially longer, and they
+would rather not re-slice all their files to add an `M204 F` line.
+
+TODO(verify): the default `M204 F` value on the INDX; the 8.0.0 GitHub notes and the
+source both state it, and it is withheld here until checked on hardware.
 
 !!! important "The last interesting line is `{tool_init[initial_tool] = 1}`"
     That marks the starting tool as already cleaned and primed. Nothing in this block
@@ -650,9 +644,6 @@ have to be told apart.
 
 ## After layer change
 
-*The excerpt in this section is the 2.5.11 text, which 2.5.12 left alone. Bundle 2.5.13
-changes its PET-family test; see below.*
-
 ```gcode
 ;AFTER_LAYER_CHANGE
 ;[layer_z]
@@ -662,7 +653,7 @@ changes its PET-family test; see below.*
   M106 P6 S0 ; dock fan off (baseline)
   {if used_tools > 1}
     ;PET-family (PET/PETG/*-CF...)/CPE/PCTG - dock fan 100 from 3rd layer
-    {if layer_num == 3 and ((is_extruder_used[0] and filament_type[0]=~/(PET|CPE|PCTG)/) or ...)}
+    {if layer_num == 3 and ((is_extruder_used[0] and filament_type[0]=~/(PET|CPE|PCTG).*/) or ...)}
       M106 P6 S100
     {endif}
 
@@ -694,22 +685,12 @@ Tracing it through:
 That ordering is intentional, and the profile's own comment records it: *PLA wins by
 order*. Where a plate mixes both, the low-temperature setting is the one that survives.
 
-**From bundle 2.5.7 through 2.5.12 the PET branch never matched PETG.** PrusaSlicer's
-`=~` succeeds only when the pattern matches the whole string, not part of it
+**The `.*` at the end of the PET test is what lets PETG match.** PrusaSlicer's `=~`
+succeeds only when the pattern matches the whole string, not part of it
 ([PrusaSlicer 2.9.6 source](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/PlaceholderParser.cpp)),
-so `(PET|CPE|PCTG)` as shown above matches a filament type of exactly PET, CPE or PCTG.
-Every live PET-family INDX filament preset in 2.5.12, Generic PETG and Prusament PETG,
-PETG V0 and PETG Carbon Fiber, has the type PETG. On a multi-tool print whose only
-PET-family material was PETG, the profile therefore never switched the dock fan on
-unless a low-temperature material was also on the plate, whatever its comment says.
-This was a regression: the script in bundles 2.5.0 to
-[2.5.6](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.6.ini)
-tested `(PETG|PET)`, which does match PETG, and the
-[2.5.7](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.7.ini)
-rewrite of 20 August replaced it. Bundle 2.5.13 appends `.*` to the pattern, and from
-then on PETG matches again. This is read from the profile and the slicer source, not
-observed on a machine. The probe-temperature line in the start block was never affected:
-its PET test already has a wildcard on both sides.
+so `(PET|CPE|PCTG)` on its own would match a filament type of exactly PET, CPE or PCTG
+and miss PETG. With the wildcard, any type that begins with one of the three matches.
+This is read from the profile and the slicer source, not observed on a machine.
 
 !!! note "`S100` is not 100 percent"
     `M106` takes a PWM value from 0 to 255, so `S255` is full and `S100` is about 39%.
@@ -723,14 +704,19 @@ risk of the filament in it going soft.
 
 ## Tool change
 
-*The excerpts in this section are the 2.5.11 text. Bundle 2.5.12 changes this block in
-several places; the note at the top of this page lists them.*
-
 ```gcode
+  ; Change Tool[previous_extruder] -> Tool[next_extruder] (layer [layer_num])
+  M83
+
+  {if retract_length_toolchange[current_extruder] == 0}
+    G1 E-{retract_length[current_extruder]} F{retract_speed[current_extruder] * 60}
+  {endif}
+
   G1 F{speed_tc}
   M204 S7000
-
+  ;EXCLUDE_E_START
   G27 W3 Z{travel_max_lift[current_extruder]} P2 R{retract_toolchange} V{tc_retract_speed/60} A{travel_slope[current_extruder]}
+  ;EXCLUDE_E_END
   P0 S1 L0 D0
 
   T{next_extruder} S1 L0 D0
@@ -745,11 +731,24 @@ several places; the note at the top of this page lists them.*
 The setup block above this (elided for length) computes the same locals as the prime
 section, plus a few branches: a zero configured purge falls back to a fixed volume, an
 explicit flush volume or speed overrides the computed one, FLEX gets its own retract and
-deretract speeds, and — as described above — an uninitialized tool gets a fixed deretract
-length and is forced down the purge-station path.
+deretract speeds, a filament with a tool change retraction length of its own gets a
+deretract length built from it, and — as described above — an uninitialized tool gets a
+fixed deretract length and is forced down the purge-station path.
 
 There is also a first-layer override: if the layer is at or below first-layer height, the
 target temperature becomes the first-layer temperature rather than the normal one.
+
+If the outgoing tool's configured tool change retraction is zero, the block first
+retracts it by its ordinary retract length.
+
+The `;EXCLUDE_E_START` and `;EXCLUDE_E_END` comment lines around the park keep its
+retraction out of the slicer's filament-use tally: PrusaSlicer's G-code processor reads
+those tags from comment lines and leaves the extruder moves between them out of the
+tally
+([PrusaSlicer 2.9.6 source](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/GCode/GCodeProcessor.cpp)).
+The block fences four more moves the same way: the push that locks a primed tool, the
+push before the cleaner moves on the wipe-tower path, and, on each path, the move that
+puts back what `G27 R` retracted at park.
 
 **`G27` is the park**, and its parameters are worth reading carefully:
 
@@ -769,29 +768,68 @@ climbs on a slope while it moves, which is faster.
 picks up the new one.
 
 ```gcode
+  {if ((wipe_tower == false) or (tool_init[next_extruder] == 0))}
+  ;-------Purge Station specific Gcode Start-----
+
+    {if tool_init[next_extruder] == 1}
+      ;EXCLUDE_E_START
+      G1 E1.6 F{20 * 60} ; Final lock tool
+      ;EXCLUDE_E_END
+    {endif}
+
     G12 S30 ; eject poop
     M106 S{255 / 100 * max_fan_speed[next_extruder]}
     M906 P1 ; Set extruder current
     M109 C{target_temp}
     M104 S{target_temp}
-    G1 E{deretract_length} F{tc_deretract_speed}
+
+    {if tool_init[next_extruder] == 1}
+      ;EXCLUDE_E_START
+      G1 E{retract_toolchange} F{tc_deretract_speed} ; Restore filament retracted by G27 R on park
+      ;EXCLUDE_E_END
+      G1 E{deretract_length - retract_toolchange} F{tc_deretract_speed}
+    {else}
+      G1 E{deretract_length} F{tc_deretract_speed}
+    {endif}
 
     G91 ; use relative coordinates
     M83 ; extruder relative mode
     M572 S0.0 ; Disable PressureAdvance
 
     ;FLUSH_START
-    G1 X-0.2  E{0}                F{1200}
+  {if nozzle_diameter[next_extruder] != 0.8}
+    {if nozzle_diameter[next_extruder] == 0.25}
+    G1 Y0.2 F1200
+    {elsif nozzle_diameter[next_extruder] == 0.6}
+    G1 Y-0.1 F1200
+    {else}
+    {endif}
+    G1 X-0.2  E0                  F1200
     G1 X0.40  E{0.15 * purge_mm}  F{0.40 / (0.15 * purge_mm) * purge_speed_slow}
     G1 Y-1.20 E{0.35 * purge_mm}  F{1.20 / (0.35 * purge_mm) * purge_speed_fast}
     G1 X-0.4  E{0.20 * purge_mm}  F{0.40 / (0.20 * purge_mm) * purge_speed_fast}
     G1 Y1.20  E{0.25 * purge_mm}  F{1.20 / (0.25 * purge_mm) * purge_speed_fast}
     G1 X0.20  E{0.05 * purge_mm}  F{0.20 / (0.05 * purge_mm) * purge_speed_fast}
+  {else}
+    G1 Y-0.3 F1200
+    G1 X0  E0                  F1200
+    G1 X0  E{0.25 * purge_mm}  F{0.40 / (0.15 * purge_mm) * purge_speed_slow}
+    G1 Y-1.20 E{0.40 * purge_mm}  F{1.20 / (0.40 * purge_mm) * purge_speed_fast}
+    G1 Y1.20  E{0.35 * purge_mm}  F{1.20 / (0.35 * purge_mm) * purge_speed_fast}
+  {endif}
     ;FLUSH_END
 
     M400
     M906 P0 ; Revert extruder current
-    G1 Y0 E-{retract_length[next_extruder] + 0.04} F{retract_speed[next_extruder] * 60}
+
+    ; RETRACT AFTER TOOLCHANGE START
+    G1 Y0 E-{retract_length[next_extruder]} F{retract_speed[next_extruder] * 60}
+
+    {e_retracted[next_extruder] = retract_length[next_extruder]}
+    {e_restart_extra[next_extruder] = retract_restart_extra_toolchange[next_extruder]}
+
+    ; RETRACT AFTER TOOLCHANGE END
+
     G1 Y5 F{speed_tc}
 ```
 
@@ -800,8 +838,51 @@ never been primed. It is the same shape as the prime sequence in the start block
 cold, fan on, current up, come to temperature, deretract, flush in a computed pattern,
 retract, current back.
 
-The wipe-tower path instead issues a series of `G750` moves, which run the wipe-tower
-sequence with the tower's own geometry, and skips the station entirely.
+Three things differ from the start block. A tool that has been primed before gets its
+lock push first, and its deretract comes in two parts: first the length `G27 R` took
+back at park, fenced by the tags, then the rest. A tool not yet primed gets a single
+deretract. The flush depends on the incoming tool's nozzle diameter: a 0.8 nozzle gets a
+shorter pattern of its own, and the other sizes share one, with a short positioning move
+ahead of it for 0.25 and for 0.6. And the retract afterwards reports to the slicer the
+way the start block's does, through `e_retracted` and `e_restart_extra`.
+
+One step of it matters for flexible filament. For a tool that has been primed before,
+the push that locks it, just before `G12 S30`, runs straight after
+the nozzle has cooled to `eject_temp` and before it is back at `target_temp`. In
+November one owner on firmware 8.0.0 traced TPU tangling at the extruder, whenever a
+print returned to its TPU tool, to that step: the push meets filament in the nozzle that
+has not melted, and the soft strand buckles. Raising the eject temperature for FLEX, so
+that the lock push meets softer filament, and pausing once the nozzle is back at print
+temperature, after the eject and before the filament is pushed back down, fixed it for
+them, together with several other FLEX-only changes to this block, among them a slower
+lock push, that they did not test one at a time
+([forum thread](https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/)).
+That the push comes at the cooled temperature is read from the profile; the diagnosis and
+the fix are one owner's, in one thread, so provisional, and their values are not
+reproduced here.
+
+The firmware has a speed factor of its own for flexible filament, applied to
+filament-dependent extruder moves it makes itself: loading and unloading, the extruder
+moves around a pause and resume, automatic retraction, the retraction around emptying
+the waste bin, and the purge in the cleaner's own sequences
+([feedrate source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/feedrates/standard_feedrates_indx.cpp)).
+It does not reach this block. The INDX tool change runs its own extruder moves, which
+open and close the tool lock, at fixed speeds
+([INDX tool change source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_indx.cpp)),
+and none of the profile's lines is affected: the three `G12` sequences it calls move only
+X and Y, its `G27` passes its own retraction speed, its `G750` moves do not ask for the
+adjustment, and its flush moves are its own G-code.
+
+The wipe-tower path skips the eject and the flush, since the wipe tower takes the purge,
+but not the station: it runs between the same `G12 S90` and `G12 S91` as the
+purge-station path. In place of the eject and the flush it pushes a little filament,
+fenced by the tags, and issues six `G750` moves, which the
+[firmware source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/marlin_stubs/G750.cpp)
+defines as nozzle-cleaner moves, measured from the cleaner's calibrated origin and run in
+machine coordinates, outside mesh leveling. With only `Y` given, they drag the nozzle to
+and fro across the cleaner, much as the firmware's own cleaning sequences do. The path
+then comes to temperature, deretracts in two parts as the other path does, and records
+the tool's retract length in `e_retracted`, with no extra.
 
 ```gcode
   G90 ; use absolute coordinates
@@ -827,13 +908,26 @@ sequence with the tower's own geometry, and skips the station entirely.
     Reading this block makes it concrete in a way the community bug report could not: the
     clearance-aware option exists in the firmware and this profile does not use it.
 
-    **This is not a suggested fix.** Whether `P0` would actually resolve it depends on
-    what the firmware means by "above print" — whether it tracks completed object heights
-    or only the current one — which has not been established. It is the first thing to
-    investigate, not a change to make blind.
+    The firmware source settles what "above print" means. `G27 P0` raises Z to at least
+    the given distance above a high-water mark the planner keeps: the highest Z at which
+    the print has extruded inside the print area declared by `M555`, since the print
+    began or Z was last homed. A finished object taller than the current layer therefore
+    counts
+    ([parking source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/parking.cpp),
+    [planner source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/planner.cpp)).
+    The firmware's own lift during a tool change rises above the
+    same mark, but `L0` on the profile's dock (`P0 S1 L0 D0`) and pick (`T`) lines turns
+    that lift off
+    ([`T` source](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/control/T.cpp)).
 
-    TODO(verify): whether `G27 P0` accounts for completed objects on a sequential print,
-    and whether the two `G0 Z{layer_z + …}` lifts can be made clearance-aware.
+    **This is still not a suggested fix.** That reading is of the code, not of a
+    sequential print run with it, and the two `G0 Z{layer_z + …}` lifts would still be
+    computed from the current layer. It is the first thing to investigate, not a change
+    to make blind.
+
+    TODO(verify): whether parking with `G27 P0`, or docking and picking with a lifting
+    `L`, avoids the collision on a sequential print in practice, and whether the two
+    `G0 Z{layer_z + …}` lifts can be made clearance-aware.
 
 ## End G-code
 
@@ -884,7 +978,8 @@ the bed holds its position rather than sagging.
 
 ## Command reference
 
-Behavior verified against the Prusa firmware source unless marked otherwise.
+Behavior verified against the Prusa firmware source, through 8.0.0, unless marked
+otherwise.
 
 | Command | What it does |
 |---|---|
@@ -896,8 +991,8 @@ Behavior verified against the Prusa firmware source unless marked otherwise.
 | `M555 X Y W H` | Declare the print area |
 | `M591 S<0\|1>` | Filament stuck detection off/on |
 | `G28 XY` / `G28 Z` | Home the named axes |
-| `T<n> S L D` | Select a tool |
-| `P0 S1 [L D]` | Park the current tool in its dock |
+| `T<n> S L D` | Select a tool; `L0` skips the firmware's own Z lift |
+| `P0 S1 [L D]` | Park the current tool in its dock; `L` as for `T` |
 | `G27 W Z P R V A` | Park the head; see the table above for parameters |
 | `G427 R P` | Tool offset calibration; `R` jitter mm, `P` probes averaged |
 | `G29 G` | Heat-soak / absorb heat |
@@ -908,9 +1003,10 @@ Behavior verified against the Prusa firmware source unless marked otherwise.
 | `G12 S90` | Enter the cleaning station |
 | `G12 S30` | Eject accumulated purge material |
 | `G12 S91` | Exit the cleaning station |
-| `G750 Y F A` | Wipe-tower move |
+| `G750 Y F A` | Nozzle-cleaner move, measured from the calibrated cleaner origin; `A` does not wait for it to finish |
 | `M104 S` / `M104 T<n> S` | Set nozzle target, current tool or a named one, no wait |
 | `M109 S` | Set nozzle target and wait, including residency |
+| `M109 R` | Set nozzle target and wait, for cooling as well as heating |
 | `M109 C` | Set nozzle target and wait, **skipping residency** |
 | `M140 S` / `M190 R` | Bed target / wait for bed |
 | `M141 S` / `M191 S` | Chamber target / wait for chamber |
@@ -918,7 +1014,7 @@ Behavior verified against the Prusa firmware source unless marked otherwise.
 | `M106 P6 S` | **Dock fan**, PWM 0–255 |
 | `M107` | Part-cooling fan off |
 | `M204 S` | Set acceleration |
-| `M204 F` | Filament acceleration limit, new in 8.0.0 and on by default per its release notes; not issued by the profile, and not checked against source |
+| `M204 F` | Filament acceleration limit for printing moves, on by default; one value for the machine, `F0` off; not issued by the profile |
 | `M201 X Y` | Set per-axis maximum acceleration |
 | `M221 S` | Flow percentage |
 | `M572 S` | Pressure advance; `S0` disables |
@@ -929,16 +1025,16 @@ Behavior verified against the Prusa firmware source unless marked otherwise.
 | `M77` | Stop the print timer |
 | `M262 P B` | IO expander pin direction — `B0` output, `B1` input |
 | `M264 P B` | IO expander pin level — `B0` low, non-zero high |
-| `M574 S V T F` | **No handler** in published firmware source, through 6.9.2; logged as unknown and skipped |
+| `M574 S V T F` | **No handler** in published firmware source, through 8.0.0; logged as unknown and skipped |
 
 ## Verification
 
-`measured` — this is Prusa's shipped profile for firmware 6.9.0, reproduced verbatim
-rather than reconstructed, and every command's behavior was checked against the
+`measured` — this is Prusa's shipped profile, as bundle 2.5.19 carries it, reproduced
+verbatim rather than reconstructed, and every command's behavior was checked against the
 firmware handler that implements it rather than assumed from standard Marlin.
 
 That provenance is what earns the tier. These are not one owner's settings that happened
-to work; they are the vendor's defaults, which every INDX on this firmware starts with.
+to work; they are the vendor's defaults, which every INDX on this bundle starts with.
 The values are therefore general in a way the rest of this site's numbers are not — which
 is also why they appear here at all, when the site otherwise withholds print settings
 until someone has verified them on hardware.
@@ -947,13 +1043,14 @@ Where a command's meaning could not be established it is marked as such rather t
 guessed. `M574` is the only one in that state, and the distinction matters: its *absence*
 from the firmware is now established to the same standard as the other commands'
 presence — checked against the v6.9.0 release tag and every object in the public
-repository's history, with positive controls. What it was intended to do is still
+repository's history, with positive controls, and against the 7.0.0, 7.0.1 and 8.0.0
+tags as well. What it was intended to do is still
 unknown, and is flagged in place rather than reconstructed. Prusa's August 2026
 announcement of load-cell pressure advance calibration is first-party and cited, but
 nothing published connects it to this command; the page keeps the two apart deliberately.
 
-`M262` and `M264` deserve a note. They are frequently described as chamber-light
-commands, and the profile they came from labeled them that way. They are not: the
+`M262` and `M264` are not in this profile, but deserve a note. They are frequently
+described as chamber-light commands. They are not: the
 firmware implements them as generic I2C GPIO expander operations — configure a pin
 direction, write a pin level. What a given pin controls is whatever the owner has wired
 to it. Anything you read that treats them as a lighting command is describing a
@@ -965,14 +1062,10 @@ value is optimal for your filament or your part. Several are actively disputed b
 owners — stock temperatures and accelerations both come up on the forum as running high
 for this toolhead. Reproducing a default is not endorsing it.
 
-Nor is the profile static. It changes across firmware releases: the 6.6.3 version had a
-misspelled variable in the probe-temperature expression, used a different offset for PC
-and PA, omitted the `low_temp_types` global that the after-layer-change block depends on,
-and included chamber-light commands this one drops. If your firmware differs from the
-version in the front matter, expect differences. The profile also moves between bundles
-on its own schedule: 2.5.12 reworked the tool change block and declares 6.9.2, not the
-7.0.0 released the same day, and 2.5.13 widened the dock-fan test to take in PETG and
-declares 7.0.1, not the 8.0.0 released the same day, as the note at the top describes.
+Nor is the profile static. Prusa changes it from one bundle to the next, on a schedule
+of its own and not in step with firmware releases: bundle 2.5.19 declares 7.0.1, though
+later firmware is out. If the bundle in your slicer is not the one named at the top,
+expect differences.
 
 ## Related
 

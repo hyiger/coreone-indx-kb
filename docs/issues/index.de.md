@@ -1,7 +1,7 @@
 ---
 title:        Probleme
 confidence:   unknown
-updated:      2026-10-18
+updated:      2026-12-13
 author:       hyiger
 printer:      unknown
 toolhead:     unknown
@@ -10,7 +10,7 @@ nozzle:       unknown
 firmware:     unknown
 sources:      []
 superseded_by:
-source_sha:   60c9ffe1ee882dc975769fea5725ab85f94f1b5796c7a868a979c3541dd570f3
+source_sha:   27e6b6503b97bbbccd320294ed9ade9d9743702f6bad1812bdd5184f9c3c0c38
 ---
 # Probleme
 
@@ -60,8 +60,9 @@ falscher Wert kostet den Leser ein Bauteil, einen Druck oder eine Gewährleistun
   aufgesetzt, während die Düse noch deutlich frei steht.
 - [Fehlercodes der Werkzeug-Offset-Kalibrierung](../codes.md) — welcher Schritt der
   Kalibrierung bei welchem Code fehlgeschlagen ist, und wie man das im seriellen Log
-  abliest, wenn der Drucker immer nur 36130 zeigt. Beginnen Sie hier bei jedem Fehler
-  der Werkzeug-Offset-Kalibrierung.
+  abliest: Bis zur Firmware 7.0.1 zeigt jeder Fehler 36130, und 8.0.0 ergänzt für einige
+  davon 36144, 36145 und 36146. Beginnen Sie hier bei jedem Fehler der
+  Werkzeug-Offset-Kalibrierung.
 - [Werkzeug-Offset-Kalibrierung schlägt fehl](offset-sensor-board-failure.md) — der
   berührungslose Offsetsensor liefert keine Messwerte, sodass die Kalibrierung keine
   Grundlage hat. Meist die Sensorplatine.
@@ -100,9 +101,10 @@ falscher Wert kostet den Leser ein Bauteil, einen Druck oder eine Gewährleistun
 - [Fehlgeschlagenes Entladen und Auswerfen](filament-guide-bore-unload-failure.md) — der
   Druck funktioniert, das Entladen schlägt fehl. *Einzelquelle — lesen Sie den Vorbehalt,
   bevor Sie handeln.*
-- [Nur eine Düsengröße hat ein Slicer-Profil](missing-slicer-profiles.md) — der Slicer
-  bietet für den INDX nur eine Düsenvariante an, sodass andere Größen gar nicht ausgewählt
-  werden können. Gut zu wissen, bevor Sie Düsen kaufen oder dafür Guthaben im Shop annehmen.
+- [Für einige Düsengrößen und Materialien fehlen Slicer-Profile](missing-slicer-profiles.md) —
+  der Slicer bietet für den INDX vier Düsenvarianten an, sodass jede andere Größe gar nicht
+  ausgewählt werden kann, und die meisten Materialien haben nur für eine der vier Presets.
+  Gut zu wissen, bevor Sie Düsen kaufen oder dafür Guthaben im Shop annehmen.
 
 **Vorgehen**
 
@@ -124,8 +126,8 @@ abgebildet werden:
 | `36127` | Tool park failed | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
 | `36128` | Retry tool park | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
 | `36130` | Tool offset failed | [Fehlercodes](../codes.md#stock-firmware), um den fehlgeschlagenen Schritt zu finden, dann [Werkzeug-Offset-Kalibrierung](offset-sensor-board-failure.md), oder [Bettausrichtung](tool-offset-bed-z-alignment.md) bei sauberer Düse und ohne geladenes Filament |
+| `36144` `36145` `36146` | Sensor Not Found / Sensor Failure / Tool Not Picked Up (Standard-Firmware ab 8.0.0) | [Fehlercodes](../codes.md#stock-800) |
 | `36190` bis `36197` | Der fehlgeschlagene Schritt der Werkzeug-Offset-Kalibrierung | [Fehlercodes](../codes.md) |
-| `36144` `36145` `36146` | Sensor not found / Sensor failure / Tool not picked up | [Fehlercodes](../codes.md#stock-8) |
 | `36135` | Toolchanger error | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
 | `36136` | Calibrate dock from menu | [Dock-Kalibrierung](dock-calibration-rejects-docks.md) |
 | `36202` | Hotend preheat error | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
@@ -135,8 +137,8 @@ Prusa veröffentlicht zu jedem Code einen Artikel, der von der jeweiligen Seite 
 verlinkt ist. Es gibt rund 104 verschiedene INDX-Codes; die obigen sind diejenigen, zu
 denen diese Wissensdatenbank etwas beizutragen hat. Für alles andere ist Prusas eigener
 Artikel die bessere Antwort. Die Ausnahme sind 36190 bis 36197: Es gibt sie nur in den
-Builds von hyiger/Prusa-Firmware-Buddy auf Prusas 6.9.2, und der QR-Code auf diesen
-Bildschirmen verweist auf diese Wissensdatenbank. Spätere Builds dieses Forks, darunter
+Builds von hyiger/Prusa-Firmware-Buddy auf Prusas 6.9.2, bis 6.9.2-hy.5, und der QR-Code
+auf diesen Bildschirmen verweist auf diese Wissensdatenbank. Spätere Builds dieses Forks, darunter
 9.1.0-hy.1, zeigen stattdessen Prusas eigene Codes.
 
 ## Drei Fehler, die sich gleich zeigen

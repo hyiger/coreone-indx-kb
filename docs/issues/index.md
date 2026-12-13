@@ -1,7 +1,7 @@
 ---
 title:        Issues
 confidence:   unknown
-updated:      2026-10-18
+updated:      2026-12-13
 author:       hyiger
 printer:      unknown
 toolhead:     unknown
@@ -56,8 +56,9 @@ reader a part, a print, or a warranty window.
   electrical interference in the loadcell signal makes the printer believe it has
   touched down while the nozzle is still well clear.
 - [Tool offset calibration error codes](../codes.md) — which step of the
-  calibration failed, for each code, and how to read it from the serial log when the
-  printer only ever shows 36130. Start here for any tool offset calibration failure.
+  calibration failed, for each code, and how to read it from the serial log: through
+  firmware 7.0.1 every failure shows 36130, and 8.0.0 adds 36144, 36145 and 36146 for some
+  of them. Start here for any tool offset calibration failure.
 - [Tool offset calibration fails](offset-sensor-board-failure.md) — the contactless
   offset sensor returns no samples, so calibration has nothing to work with. Usually
   the sensor board.
@@ -92,9 +93,10 @@ reader a part, a print, or a warranty window.
   and the vendor's remediation offer.
 - [Unload and eject failures](filament-guide-bore-unload-failure.md) — printing works
   but unloading fails. *Single source — read the caveat before acting.*
-- [Only one nozzle size has a slicer profile](missing-slicer-profiles.md) — the slicer
-  offers the INDX a single nozzle variant, so other sizes cannot be selected at all.
-  Worth knowing before buying nozzles, or taking store credit for them.
+- [Slicer profiles are missing for some nozzle sizes and materials](missing-slicer-profiles.md) —
+  the slicer offers the INDX four nozzle variants, so any other size cannot be selected
+  at all, and most materials have presets for one of the four only. Worth knowing before
+  buying nozzles, or taking store credit for them.
 
 **Process**
 
@@ -115,8 +117,8 @@ The `361xx` block is the toolchanger family. These are the codes that map onto a
 | `36127` | Tool park failed | [Tool detection](tool-detection-ringdown-decay.md) |
 | `36128` | Retry tool park | [Tool detection](tool-detection-ringdown-decay.md) |
 | `36130` | Tool offset failed | [Error codes](../codes.md#stock-firmware) to find which step failed, then [tool offset calibration](offset-sensor-board-failure.md), or [bed alignment](tool-offset-bed-z-alignment.md) with a clean nozzle and nothing loaded |
+| `36144` `36145` `36146` | Sensor Not Found / Sensor Failure / Tool Not Picked Up (stock firmware 8.0.0 and later) | [Error codes](../codes.md#stock-800) |
 | `36190` to `36197` | The step of tool offset calibration that failed | [Error codes](../codes.md) |
-| `36144` `36145` `36146` | Sensor not found / Sensor failure / Tool not picked up | [Error codes](../codes.md#stock-8) |
 | `36135` | Toolchanger error | [Tool detection](tool-detection-ringdown-decay.md) |
 | `36136` | Calibrate dock from menu | [Dock calibration](dock-calibration-rejects-docks.md) |
 | `36202` | Hotend preheat error | [Tool detection](tool-detection-ringdown-decay.md) |
@@ -126,8 +128,8 @@ Prusa publishes an article for every code, linked from each page. Around 104 dis
 INDX codes exist; the ones above are those this knowledge base has something to add to.
 For anything else, Prusa's own article is the better answer. The exception is 36190 to
 36197: they exist only in the builds of hyiger/Prusa-Firmware-Buddy on Prusa's 6.9.2,
-and the QR code on those screens links to this knowledge base. Later builds of that
-fork, 9.1.0-hy.1 among them, show Prusa's own codes instead.
+up to 6.9.2-hy.5, and the QR code on those screens links to this knowledge base. Later
+builds of that fork, 9.1.0-hy.1 among them, show Prusa's own codes instead.
 
 ## Three faults that look alike
 
