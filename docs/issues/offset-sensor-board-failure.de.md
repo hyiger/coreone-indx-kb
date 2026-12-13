@@ -1,7 +1,7 @@
 ---
 title:        Werkzeug-Offset-Kalibrierung schlägt fehl — kontaktloser Offset-Sensor
 confidence:   reported
-updated:      2026-12-09
+updated:      2026-12-13
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -45,7 +45,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
 superseded_by:
-source_sha:   7a29d142fec07c550fc738cd7c243243f3eb4ef37b3ab1f302d2c91305bcf2bb
+source_sha:   d8f4244b5f8c3ac3b708f80aab11f91a1b2f9ebaba0e29038433910704f47908
 ---
 # Werkzeug-Offset-Kalibrierung schlägt fehl — kontaktloser Offset-Sensor
 
@@ -347,23 +347,24 @@ einzigen berichteten Fall behoben.
 |---|---|
 | [`36130`](https://help.prusa3d.com/article/tool-offset-failed-36130-core-one-indx_1089016) | Tool offset failed |
 | [`36136`](https://help.prusa3d.com/article/calibrate-dock-from-menu-17136-xl-36136-core-one-indx_1037195) | Calibrate dock from menu |
-| [`36145`](../codes.md#stock-800) | Sensor Failure (Standard-Firmware 8.0.0) |
+| [`36145`](../codes.md#stock-800) | Sensor Failure (Standard-Firmware ab 8.0.0) |
 | [`36194`](../codes.md#36194) | The tool offset sensor sent no usable data |
 
 `36130` behandelt diese Seite. Es ist auch der Code, zu dem die Firmware ihren eigenen
 Hilfeartikel verlinkt — jenen Artikel, der dem Besitzer, der die 6.9.0-Regression
 meldet, nach eigener Aussage nicht weitergeholfen hat.
 
-`36194` gibt es nur in Firmware, die aus hyiger/Prusa-Firmware-Buddy gebaut ist; sie
-meldet diesen Fehler mit einem eigenen Code, wenn keine Abtastfahrt brauchbare Daten
-vom Sensor erhalten hat. Mit der Standard-Firmware bis 7.0.1 ist derselbe Fehler
-`36130`; unter [Fehlercodes](../codes.md#stock-firmware) steht, wie man ihn im seriellen
-Log erkennt. Die Standard-Firmware 8.0.0 zeigt `36145`, wenn die Abtastfahrten
-aufgegeben wurden, nachdem mindestens eine an einem vom Sensor gemeldeten Fehler oder
-an Messwerten gescheitert war, die die Hauptplatine nicht erreichten, oder wenn die
-Kopfplatine während der Abtastfahrten neu gestartet ist, und weiterhin `36130`, wenn der
-Sensor gar nichts gesendet hat, siehe
-[was die Standard-Firmware 8.0.0 anzeigt](../codes.md#stock-800).
+`36194` gibt es nur in den Builds von hyiger/Prusa-Firmware-Buddy auf Prusas 6.9.2, bis
+6.9.2-hy.5; sie melden diesen Fehler mit einem eigenen Code, wenn keine Abtastfahrt
+brauchbare Daten vom Sensor erhalten hat. Mit der Standard-Firmware bis 7.0.1 ist
+derselbe Fehler `36130`; unter [Fehlercodes](../codes.md#stock-firmware) steht, wie man
+ihn im seriellen Log erkennt. Die Standard-Firmware 8.0.0 bis 9.1.0 und die späteren
+Builds des Forks darauf zeigen `36145`, wenn die Abtastfahrten aufgegeben wurden,
+nachdem mindestens eine an einem vom Sensor gemeldeten Fehler oder an Messwerten
+gescheitert war, die die Hauptplatine nicht erreichten, oder wenn die Kopfplatine
+während der Abtastfahrten neu gestartet ist, und weiterhin `36130`, wenn der Sensor gar
+nichts gesendet hat, siehe
+[was die Standard-Firmware 8.0.0 bis 9.1.0 anzeigt](../codes.md#stock-800).
 Das ist eine Lesart des Quellcodes; noch kein Besitzer hat einen der beiden Bildschirme
 gemeldet.
 

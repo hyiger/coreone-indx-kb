@@ -1,7 +1,7 @@
 ---
 title:        Tool offset calibration fails — contactless offset sensor
 confidence:   reported
-updated:      2026-12-09
+updated:      2026-12-13
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -314,22 +314,23 @@ tension, which support may suggest, has not fixed a single reported case.
 |---|---|
 | [`36130`](https://help.prusa3d.com/article/tool-offset-failed-36130-core-one-indx_1089016) | Tool offset failed |
 | [`36136`](https://help.prusa3d.com/article/calibrate-dock-from-menu-17136-xl-36136-core-one-indx_1037195) | Calibrate dock from menu |
-| [`36145`](../codes.md#stock-800) | Sensor Failure (stock 8.0.0) |
+| [`36145`](../codes.md#stock-800) | Sensor Failure (stock 8.0.0 and later) |
 | [`36194`](../codes.md#36194) | The tool offset sensor sent no usable data |
 
 `36130` is this page. It is also the code the firmware links its own help
 article for, which the owner reporting the 6.9.0 regression says did not resolve
 their case.
 
-`36194` exists only in firmware built from hyiger/Prusa-Firmware-Buddy, which reports
-this fault as its own code when no sweep got usable data from the sensor. On stock
-firmware through 7.0.1 the same fault is `36130`; [error codes](../codes.md#stock-firmware)
-shows how to recognize it in the serial log. Stock 8.0.0 shows `36145` when the sweeps
+`36194` exists only in the builds of hyiger/Prusa-Firmware-Buddy on Prusa's 6.9.2, up to
+6.9.2-hy.5, which report this fault as its own code when no sweep got usable data from
+the sensor. On stock firmware through 7.0.1 the same fault is `36130`;
+[error codes](../codes.md#stock-firmware) shows how to recognize it in the serial log.
+Stock 8.0.0 to 9.1.0, and the fork's later builds on them, show `36145` when the sweeps
 gave up after at least one failed on a fault the sensor flagged or on samples lost
 before they reached the main board, or when the head board restarted during the
 sweeps, and still `36130` when the sensor sent nothing at all, see
-[what stock 8.0.0 shows](../codes.md#stock-800). That is a reading of the source; no
-owner has yet reported either screen.
+[what stock 8.0.0 to 9.1.0 show](../codes.md#stock-800). That is a reading of the
+source; no owner has yet reported either screen.
 
 ## Detail
 

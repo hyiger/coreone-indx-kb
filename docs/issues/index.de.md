@@ -1,7 +1,7 @@
 ---
 title:        Probleme
 confidence:   unknown
-updated:      2026-12-12
+updated:      2026-12-13
 author:       hyiger
 printer:      unknown
 toolhead:     unknown
@@ -10,7 +10,7 @@ nozzle:       unknown
 firmware:     unknown
 sources:      []
 superseded_by:
-source_sha:   ccc542c6e5aaaa106e366b4610e68804f4abfc84a69c76cdd71d4d307d182324
+source_sha:   27e6b6503b97bbbccd320294ed9ade9d9743702f6bad1812bdd5184f9c3c0c38
 ---
 # Probleme
 
@@ -126,7 +126,7 @@ abgebildet werden:
 | `36127` | Tool park failed | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
 | `36128` | Retry tool park | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
 | `36130` | Tool offset failed | [Fehlercodes](../codes.md#stock-firmware), um den fehlgeschlagenen Schritt zu finden, dann [Werkzeug-Offset-Kalibrierung](offset-sensor-board-failure.md), oder [Bettausrichtung](tool-offset-bed-z-alignment.md) bei sauberer Düse und ohne geladenes Filament |
-| `36144` `36145` `36146` | Sensor Not Found / Sensor Failure / Tool Not Picked (Standard-Firmware 8.0.0) | [Fehlercodes](../codes.md#stock-800) |
+| `36144` `36145` `36146` | Sensor Not Found / Sensor Failure / Tool Not Picked Up (Standard-Firmware ab 8.0.0) | [Fehlercodes](../codes.md#stock-800) |
 | `36190` bis `36197` | Der fehlgeschlagene Schritt der Werkzeug-Offset-Kalibrierung | [Fehlercodes](../codes.md) |
 | `36135` | Toolchanger error | [Werkzeugerkennung](tool-detection-ringdown-decay.md) |
 | `36136` | Calibrate dock from menu | [Dock-Kalibrierung](dock-calibration-rejects-docks.md) |
@@ -136,9 +136,10 @@ abgebildet werden:
 Prusa veröffentlicht zu jedem Code einen Artikel, der von der jeweiligen Seite aus
 verlinkt ist. Es gibt rund 104 verschiedene INDX-Codes; die obigen sind diejenigen, zu
 denen diese Wissensdatenbank etwas beizutragen hat. Für alles andere ist Prusas eigener
-Artikel die bessere Antwort. Die Ausnahme sind 36190 bis 36197: Es gibt sie nur in
-Firmware, die aus hyiger/Prusa-Firmware-Buddy gebaut ist, und der QR-Code auf diesen
-Bildschirmen verweist auf diese Wissensdatenbank.
+Artikel die bessere Antwort. Die Ausnahme sind 36190 bis 36197: Es gibt sie nur in den
+Builds von hyiger/Prusa-Firmware-Buddy auf Prusas 6.9.2, bis 6.9.2-hy.5, und der QR-Code
+auf diesen Bildschirmen verweist auf diese Wissensdatenbank. Spätere Builds dieses Forks, darunter
+9.1.0-hy.1, zeigen stattdessen Prusas eigene Codes.
 
 ## Drei Fehler, die sich gleich zeigen
 
