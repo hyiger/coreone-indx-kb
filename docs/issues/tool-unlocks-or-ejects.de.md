@@ -1,7 +1,7 @@
 ---
 title:        Werkzeug entriegelt sich oder fällt aus dem Kopf
 confidence:   provisional
-updated:      2026-12-12
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -34,7 +34,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/mapi/feedrates/standard_feedrates_indx.cpp
   - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
 superseded_by:
-source_sha:   27d17fb39509c010759fe28a5b3fe70c492fb02d3c84c375cff15bcad6cd4663
+source_sha:   5fd3c6eb8841ed052471d94fd2e366b0811971ffea27f6ca595883aabde38b36
 ---
 # Werkzeug entriegelt sich oder fällt aus dem Kopf
 
@@ -331,8 +331,12 @@ den der zweite Besitzer aus dem Thread zum flexiblen Filament am Tag seines
 festsitzenden Werkzeugs einreichte, beschreibt eine weitere Sackgasse. Nachdem ein
 Entladen fehlgeschlagen war, fragte ein zweiter Entladeversuch nach dem Filamenttyp und
 wartete dann darauf, dass die Düse aufheizt, was sie nie tat; auch parken ließ sich das
-Werkzeug nicht. Der Bericht bezieht sich auf 6.9.2 und war am 8. November 2026 noch
-offen und unbeantwortet. Weder die Versionshinweise zu Firmware 7.0.0 noch die zu
+Werkzeug nicht. Der Bericht bezieht sich auf 6.9.2. Am 18. Dezember 2026 antwortete ein
+Prusa-Entwickler, es sehe so aus, als halte der Drucker nach dem ersten
+fehlgeschlagenen Entladen ein Werkzeug noch für aufgenommen, und er habe die Behandlung
+eines fehlgeschlagenen Aufnehmens oder Parkens außerhalb eines Drucks überarbeitet. Die
+Änderung soll mit dem nächsten Release kommen und steckt nicht in 9.2.0. Das ist die
+Deutung und der Plan des Entwicklers, keine getestete Behebung, `provisional`. Weder die Versionshinweise zu Firmware 7.0.0 noch die zu
 7.0.1 vom 19. Oktober 2026, deren einzige Korrektur ein Einfrieren des Druckers beim
 Start betrifft, noch die zu [8.0.0](https://help.prusa3d.com/downloads/core-one-indx)
 vom 22. Oktober 2026 nennen hierzu, zur Andock-Schleife oder zum Menüpunkt für eine

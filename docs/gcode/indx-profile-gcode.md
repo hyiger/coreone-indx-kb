@@ -1,7 +1,7 @@
 ---
 title:        Annotated start, layer and toolchange G-code
 confidence:   measured
-updated:      2026-12-12
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -36,10 +36,12 @@ sources:
   - https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-printed-tpu-on-my-indx/
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.20.ini
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp
   - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5676
 superseded_by:
 ---
 
@@ -47,7 +49,7 @@ superseded_by:
 
 !!! info "This is the stock profile, reproduced verbatim"
     Everything below is Prusa's own PrusaSlicer profile for the Core One INDX, as shipped
-    in profile bundle 2.5.19 — not a customization. If your slicer has that bundle, this
+    in profile bundle 2.5.20 — not a customization. If your slicer has that bundle, this
     is what you already have, before you change anything.
 
     That is the reason to read it. The values are the shipped defaults rather than
@@ -59,17 +61,18 @@ superseded_by:
     itself changes between bundles, so check the bundle in your slicer against the one
     named here.
 
-!!! warning "Bundle 2.5.19, which declares firmware 7.0.1"
-    The blocks on this page are those of Prusa's profile bundle 2.5.19, committed on
-    10 December 2026
-    ([file](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini),
+!!! warning "Bundle 2.5.20, which declares firmware 7.0.1"
+    The blocks on this page are those of Prusa's profile bundle 2.5.20, committed on
+    16 December 2026
+    ([file](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.20.ini),
     [changelog](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)).
     Its `M115` line declares firmware 7.0.1. If the profile in your slicer differs from
     what is shown here, yours is the current one.
 
     The command annotations were checked against the public firmware source up to 8.0.0.
     Prusa has released later firmware,
-    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0) among
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0) and
+    [9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0) among
     it, and the annotations have not been re-checked against anything after 8.0.0.
 
     The same bundle carries a second copy of these blocks for the Core One L INDX, not
@@ -338,7 +341,7 @@ carrying its own.
     `M204 F` and otherwise held at a compiled-in default, so it takes none of the
     per-tool values the `M574` lines carry (see the prime section below). It is the same
     kind of thing as the announcement's extrusion-aware acceleration limits, but neither
-    its notes nor its source says it is that work. Bundle 2.5.19 carries the eight
+    its notes nor its source says it is that work. Bundle 2.5.20 carries the eight
     `M574` lines.
 
     One practical warning: `M574` means endstop configuration in RepRap and
@@ -363,7 +366,14 @@ uses, `G427` falls back to calibrating every enabled tool
 One open feature request says this is the case for prints a
 host such as OctoPrint sends over USB or serial, so even a print that uses one tool
 calibrates them all
-([#5508](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5508)).
+([#5508](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5508)). A later bug report
+describes the same over OctoPrint on 9.1.0
+([#5676](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5676)).
+
+The [9.2.0 notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0)
+also move the cleaning inside this step: at print start the main clean now comes before
+the cool-down, and only a brief wipe follows it. That is from the notes, not from the
+source.
 
 Its two parameters are both about accuracy. `R` is millimeters of random jitter applied
 to X and Y while Z-probing each tool, which stops every probe landing on exactly the
@@ -704,6 +714,17 @@ risk of the filament in it going soft.
 
 ## Tool change
 
+The whole block sits inside a condition, which is not repeated in the excerpts below. In
+bundle 2.5.20 it is:
+
+```gcode
+{if layer_num >= 0 or (has_single_extruder_multi_material_priming and previous_extruder >= 0)}
+```
+
+Bundle 2.5.19 skipped the block for any negative layer number. Read from the condition,
+2.5.20 also runs it for a tool change made during the slicer's priming stage; that was not
+tried on a printer. It is the only change to the INDX G-code between the two bundles.
+
 ```gcode
   ; Change Tool[previous_extruder] -> Tool[next_extruder] (layer [layer_num])
   M83
@@ -1029,7 +1050,7 @@ otherwise.
 
 ## Verification
 
-`measured` — this is Prusa's shipped profile, as bundle 2.5.19 carries it, reproduced
+`measured` — this is Prusa's shipped profile, as bundle 2.5.20 carries it, reproduced
 verbatim rather than reconstructed, and every command's behavior was checked against the
 firmware handler that implements it rather than assumed from standard Marlin.
 
@@ -1063,7 +1084,7 @@ owners — stock temperatures and accelerations both come up on the forum as run
 for this toolhead. Reproducing a default is not endorsing it.
 
 Nor is the profile static. Prusa changes it from one bundle to the next, on a schedule
-of its own and not in step with firmware releases: bundle 2.5.19 declares 7.0.1, though
+of its own and not in step with firmware releases: bundle 2.5.20 declares 7.0.1, though
 later firmware is out. If the bundle in your slicer is not the one named at the top,
 expect differences.
 

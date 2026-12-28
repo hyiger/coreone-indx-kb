@@ -1,13 +1,13 @@
 ---
 title:        Hardware
 confidence:   unknown
-updated:      2026-12-09
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One, Core One Plus, Core One L
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     release naming checked for 6.9.1, 6.9.2, 7.0.0, 7.0.1, 8.0.0, 8.0.1, 8.0.2, 8.0.3, 9.0.0 and 9.1.0; otherwise unknown
+firmware:     release naming checked for 6.9.1, 6.9.2, 7.0.0, 7.0.1, 8.0.0, 8.0.1, 8.0.2, 8.0.3, 9.0.0, 9.1.0, 9.2.0 and 9.2.1-alpha; otherwise unknown
 sources:
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/core-one-l-with-indx-now-available-assembled-and-upgrade/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/prusa-core-one-gen-2-indx-shipping-has-started-complete-printers-open-for-orders/
@@ -23,6 +23,8 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.1-alpha
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/printer_variant/printer_variant.hpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/CMakeLists.txt
   - https://help.prusa3d.com/downloads/core-one-indx
@@ -124,6 +126,16 @@ else. For the two Core One machines, its notes say, 9.1.0 follows 8.0.3 and brin
 the 9.0.0 changes that apply to them. That makes 9.1.0 the newest INDX firmware as of
 9 December 2026, and the first release line that only INDX printers get.
 
+On 17 December Prusa released
+[9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0), one stable
+release for the whole range again, with the Core One L+ INDX, the Core One+ (Gen 2) INDX
+and the Core One INDX among the machines listed. Its files include one INDX build for the
+two Core One generations and one for the L+ INDX, and none for an INDX-equipped plain L.
+A pre-release,
+[9.2.1-alpha](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.1-alpha),
+followed on 18 December. That makes 9.2.0 the newest stable INDX firmware as of
+28 December 2026.
+
 None of the releases up to 8.0.3 names an INDX-equipped Core One L. That changed with
 9.0.0, which names the Core One L+ INDX and says G-code must be sliced for it: files
 sliced for the Core One L+, the Core One or the Core One INDX are reported as made for
@@ -169,7 +181,8 @@ and the firmware naming from the GitHub releases for
 [8.0.1](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.1) and the
 firmware files attached to them, the last four published 3 November 2026. The naming
 and dates of 8.0.2, 8.0.3-beta, 8.0.3, 9.0.0 and 9.1.0 are from their GitHub releases,
-read on 9 December 2026; their firmware files were not inspected. The October
+read on 9 December 2026; their firmware files were not inspected. Those of 9.2.0 and
+9.2.1-alpha, and the file names attached to them, were read on 28 December 2026. The October
 dates and the L+ entries are from Prusa's
 [downloads page](https://help.prusa3d.com/downloads/core-one-indx) as it stood on 18 and
 25 October 2026, and the plain L's listing and the lack of INDX firmware for the L from the

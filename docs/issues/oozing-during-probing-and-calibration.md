@@ -1,13 +1,13 @@
 ---
 title:        Oozing spoils bed probing and tool calibration
 confidence:   reported
-updated:      2026-12-09
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       0.25mm, 0.4mm, 0.8mm reported
-firmware:     unknown for most reports; source read at the v6.9.1, v6.9.2, v7.0.0 and v8.0.0 tags; 8.0.2, 8.0.3, 9.0.0 and 9.1.0 from their notes only; one report each on 8.0.2 and 9.1.0
+firmware:     unknown for most reports; source read at the v6.9.1, v6.9.2, v7.0.0 and v8.0.0 tags; 8.0.2, 8.0.3, 9.0.0, 9.1.0 and 9.2.0 from their notes only; one report each on 8.0.2 and 9.1.0
 sources:
   - https://forum.prusa3d.com/forum/prusa-indx-how-do-i-print-this-printing-help/petg-oozing-and-impeding-bed-probing/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/printing-pc-on-indx-oozing-at-bed-probing-leveling/
@@ -45,6 +45,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5577
 superseded_by:
 ---
@@ -116,28 +117,37 @@ chasing anything more complicated.
 
 ### Residue the pre-calibration clean leaves behind
 
-`reported` that the residue spoils the measurement; `provisional` for the Z offset coming
-out too high, which rests on one report. Before tool offset calibration measures a tool it
-purges, cools and wipes that tool's nozzle, so whatever the wipe misses is on the nozzle
-when it is measured. One INDX owner, filing in October against 6.9.2 and 7.0.0, found
-PETG left on the nozzle ahead of probing now and then on 6.9.0 and often on the two
-later releases, and traced a Z offset that came out too high to it
+`reported` that the residue spoils the measurement; `provisional` for the Z offset
+coming out too high, which rests on one report. Before tool offset calibration measures
+a tool it purges, cools and wipes that tool's nozzle, so whatever the wipe misses is on
+the nozzle when it is measured. One INDX owner, filing in October against 6.9.2 and
+7.0.0, found PETG left on the nozzle ahead of probing now and then on 6.9.0 and often on
+the two later releases, and traced a Z offset that came out too high to it
 ([#5567](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5567)). Going back to
 6.9.0 helped a good deal but did not cure it. They blame the worsening on the lower
 calibration temperature that arrived with 6.9.1, at which leftover PETG is fully hard.
 In early November a commenter on a separate request
 ([#5568](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5568)) described the
 same failure with PCTG: unless they pick a lump off the nozzle before every print, the Z
-offset check fails, on a fresh nozzle too. They name neither machine nor firmware, though
-the request is for the INDX, and they do not say which way the offset was off.
+offset check fails, on a fresh nozzle too. They name neither machine nor firmware,
+though the request is for the INDX, and they do not say which way the offset was off.
 The firmware source, which Prusa published for 7.0.0, 7.0.1 and 8.0.0 on 3 November,
-shows that none of this changed through 8.0.0: the clean takes the same steps, in the same
-order, and cools to the same capped temperature as at 6.9.2 (see *Verification*). In the
-source the 7.0.0 item on improved Nozzle Wiper cleaning, carried over from the XL and XL+
-firmware [6.10.1](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.10.1),
-belongs to the wiper accessory of printers without an INDX, and 8.0.0's smaller slowdown
-for flexible filament changes how fast the extruder feeds it, not the order of the clean
-or its temperature.
+shows that none of this changed through 8.0.0: the clean takes the same steps, in the
+same order, and cools to the same capped temperature as at 6.9.2 (see *Verification*).
+In the source the 7.0.0 item on improved Nozzle Wiper cleaning, carried over from the XL
+and XL+ firmware
+[6.10.1](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.10.1), belongs
+to the wiper accessory of printers without an INDX, and 8.0.0's smaller slowdown for
+flexible filament changes how fast the extruder feeds it, not the order of the clean or
+its temperature. **9.2.0 changes this step.** Prusa's [9.2.0
+notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0), for the
+stable release of 17 December 2026, move the main clean ahead of tool offset calibration
+at print start to before the cool-down, leaving a brief wipe for when the nozzle reaches
+probing temperature, because cleaning a cooled nozzle failed to shift some materials.
+That is the vendor's statement about its own change; the source was not read and no
+owner result with it is cited here, `provisional`. The reports above are from earlier
+firmware.
+
 Other owners report the same residue and put it down to the order of the clean or to its
 temperature; that evidence is collected under *Residue left by the clean before
 calibration* on [blobs dragged into the print](stringing-and-wiper-calibration.md).

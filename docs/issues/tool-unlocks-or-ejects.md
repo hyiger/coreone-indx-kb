@@ -1,7 +1,7 @@
 ---
 title:        Tool unlocks or ejects from the head
 confidence:   provisional
-updated:      2026-12-12
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -298,8 +298,11 @@ A [firmware bug report](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5
 filed by the second owner in the flexible-filament thread, on the day of their stuck
 tool, describes another dead end. After an unload had failed, a second unload attempt
 asked for the filament type and then sat waiting for the nozzle to heat, which it never
-did; the tool could not be parked either. It was filed against 6.9.2 and was still open,
-with no reply, on 8 November 2026. Neither the release notes for firmware 7.0.0, nor
+did; the tool could not be parked either. It was filed against 6.9.2. On 18 December
+2026 a Prusa developer replied that it looks like the printer still thinking a tool is
+picked after the first unload failed, and that they have reworked how a failed pick or
+park is handled outside a print. The change is meant for the next release and is not in
+9.2.0. That is the developer's reading and plan, not a tested fix, `provisional`. Neither the release notes for firmware 7.0.0, nor
 those for 7.0.1, dated 19 October 2026, whose single fix is for a printer freezing at
 startup, nor those for [8.0.0](https://help.prusa3d.com/downloads/core-one-indx), dated
 22 October 2026, list a change to this, to the docking retry loop, or to the stuck-nozzle

@@ -1,7 +1,7 @@
 ---
 title:        Slicer profiles are missing for some nozzle sizes and materials
 confidence:   reported
-updated:      2026-12-12
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -47,6 +47,7 @@ sources:
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-have-created-a-multi-size-custom-vendor-profil/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/indx-nozzles/
   - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.20.ini
   - https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.8
   - https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha15/resources/presets/prusa-research-fff/PrusaResearch/preset-tool-coreone-indx.yaml
   - https://github.com/OrcaSlicer/OrcaSlicer/tree/v2.5.3/resources/profiles/Prusa/machine
@@ -59,7 +60,7 @@ superseded_by:
 
 Prusa's profile bundle for PrusaSlicer offers the Core One INDX four nozzle variants:
 high-flow 0.4mm, 0.25mm, high-flow 0.6mm and high-flow 0.8mm. That is the state of the
-current bundle, 2.5.19 of 10 December 2026, on both the four-tool and the eight-tool
+current bundle, 2.5.20 of 16 December 2026, on both the four-tool and the eight-tool
 model, and each variant has printer, print and filament presets of its own. The bundle
 reaches PrusaSlicer 2.9.6 and newer as a configuration update; 2.9.8 is the current stable
 release.
@@ -75,8 +76,9 @@ What is still missing:
 - **Other brands.** All but two of the live INDX filament presets are Prusament or
   generic. Entries for other brands are in the file, switched off.
 - **Other slicers.** The PrusaSlicer 3.0 alphas carry an INDX profile of their own,
-  and in the newest of them, alpha 15 of 24 November, it has live named print presets for
-  the high-flow 0.4mm nozzle only. OrcaSlicer's INDX printer profiles, the same in its
+  and in alpha 15 of 24 November, the newest this page has read, it has live named print
+  presets for the high-flow 0.4mm nozzle only. 3.0.0-beta1 followed on 16 December and has
+  not been read for this page. OrcaSlicer's INDX printer profiles, the same in its
   2.5.3 of 28 November as in its 2.5.0 of 7 November, likewise cover only that nozzle.
 
 All of this is read from the published files. Nobody in this page's sources has yet
@@ -99,8 +101,8 @@ before you take store credit as nozzle compensation.
 
 This is checkable rather than a matter of report. Prusa publishes its profile bundle,
 and in the current release
-([2.5.19](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini),
-committed on 10 December 2026 and read on 12 December) both INDX printer models — the
+([2.5.20](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.20.ini),
+committed on 16 December 2026 and read on 28 December) both INDX printer models — the
 four-tool and the eight-tool — declare the same four variants:
 
 ```ini
@@ -432,7 +434,10 @@ somebody's account of their machine. The preset counts were produced by resolvin
 preset's inheritance and evaluating its compatibility condition against every INDX
 printer preset; the material presets, the commented-out entries, the default material
 list and the conditions described above were read from the same file on the same day.
-It is a reading of a file and not a test: PrusaSlicer was not run to see the variants
+Bundle 2.5.20 was compared with 2.5.19 on 28 December: the
+INDX printer models and INDX filament presets are unchanged, the only change to the INDX
+entries is to the tool change script, and its two new Würth flexibles are restricted to
+printers without an INDX. It is a reading of a file and not a test: PrusaSlicer was not run to see the variants
 offered, and nothing was printed with them. The 3.0 print-preset file was read at alphas
 12 to 14 in October and November and at alpha 15 on 12 December, and OrcaSlicer's INDX
 printer presets at its 2.5.0 in October and November and at 2.5.3 on 12 December, all in

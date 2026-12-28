@@ -1,13 +1,13 @@
 ---
 title:        Oozing verdirbt Bettabtastung und Werkzeugkalibrierung
 confidence:   reported
-updated:      2026-12-09
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       0.25mm, 0.4mm, 0.8mm reported
-firmware:     unknown for most reports; source read at the v6.9.1, v6.9.2, v7.0.0 and v8.0.0 tags; 8.0.2, 8.0.3, 9.0.0 and 9.1.0 from their notes only; one report each on 8.0.2 and 9.1.0
+firmware:     unknown for most reports; source read at the v6.9.1, v6.9.2, v7.0.0 and v8.0.0 tags; 8.0.2, 8.0.3, 9.0.0, 9.1.0 and 9.2.0 from their notes only; one report each on 8.0.2 and 9.1.0
 sources:
   - https://forum.prusa3d.com/forum/prusa-indx-how-do-i-print-this-printing-help/petg-oozing-and-impeding-bed-probing/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/printing-pc-on-indx-oozing-at-bed-probing-leveling/
@@ -45,9 +45,10 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5577
 superseded_by:
-source_sha:   6d8aac27448096252da0409b5a1001a253582e56875c91dc8a340c4dd3013dee
+source_sha:   3c5cd97589fc1a99211904426008596ef6ff85e04ae09c62d385fd8a3ca8e31c
 ---
 # Oozing verdirbt Bettabtastung und Werkzeugkalibrierung
 
@@ -146,7 +147,19 @@ gehört der Eintrag zu 7.0.0 über eine verbesserte Reinigung durch den Nozzle W
 [6.10.1](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.10.1) für XL und
 XL+, zum Wischer-Zubehör von Druckern ohne INDX, und die geringere Verlangsamung flexibler
 Filamente in 8.0.0 ändert, wie schnell der Extruder sie fördert, nicht die Reihenfolge
-der Reinigung oder ihre Temperatur. Andere Besitzer melden dieselben Rückstände und führen
+der Reinigung oder ihre Temperatur.
+
+**9.2.0 ändert diesen Schritt.** Laut Prusas
+[Notes zu 9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0), zum
+stabilen Release vom 17. Dezember 2026, läuft die gründliche Reinigung vor der
+Werkzeug-Offset-Kalibrierung beim Druckstart jetzt, solange die Düse noch heiß ist,
+gefolgt von einem kurzen Wischen, sobald sie auf die Abtasttemperatur abgekühlt ist,
+weil beim Reinigen erst nach dem Abkühlen manches Material an der Düse blieb. Das ist die
+Aussage des Herstellers über seine eigene Änderung; der Quellcode wurde nicht gelesen,
+und kein Besitzerergebnis damit wird hier angeführt, `provisional`. Die Berichte oben
+stammen von früherer Firmware.
+
+Andere Besitzer melden dieselben Rückstände und führen
 sie auf die Reihenfolge der Reinigung oder auf ihre Temperatur zurück; diese Belege sind
 unter *Rückstände nach der Reinigung vor der Kalibrierung* auf der Seite
 [In den Druck geschleppte Blobs](stringing-and-wiper-calibration.md) gesammelt.

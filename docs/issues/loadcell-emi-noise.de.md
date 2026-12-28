@@ -1,13 +1,13 @@
 ---
 title:        Probing schlägt fehl oder die Düse berührt das Bett nie — Rauschen im Wägezellensignal
 confidence:   reported
-updated:      2026-12-09
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.6.0 to 8.0.0 in owners' reports; source read from 6.9.0 to 8.0.0; homing calibration change of 8.0.2-alpha, 8.0.3 and 9.1.0 as the vendor describes it
+firmware:     6.6.0 to 8.0.0 in owners' reports; source read from 6.9.0 to 8.0.0; homing calibration change of 8.0.2-alpha, 8.0.3 and 9.1.0 as the vendor describes it; 9.2.0 homing fix from Prusa's notes, source not read
 sources:
   - https://help.prusa3d.com/article/loadcell-measure-failed-31526-core-one-35526-core-one-l-36526-core-one-indx-26526-mk4s-13526-mk4-27526-mk3-9s-21526-mk3-9-36526-core-one-indx_405741
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-not-touching-bed-during-probing/
@@ -43,6 +43,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v8.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/probe.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/selftest/selftest_loadcell_indx.cpp
@@ -51,7 +52,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/bedlevel/ubl/G29.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/include/marlin/Configuration_COREONE_adv.h
 superseded_by:
-source_sha:   d534793e1242a3072ac482f693970f970d4ad76df7224aafc7d551e945792554
+source_sha:   a20bb2404848f7a84f926005c7013529c944c458b60c4b6bea046fbf41e76a4d
 ---
 # Probing schlägt fehl oder die Düse berührt das Bett nie — Rauschen im Wägezellensignal
 
@@ -628,6 +629,21 @@ Maschine über drei oder vier Drucke, `provisional`.
     wie gut sie wirkt, stützt sich auf Besitzer in einem einzigen Issue,
     `provisional`.
 
+    **9.2.0 behebt laut Prusa die verbliebene Ursache.** Die
+    [Notes zu 9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0),
+    zum stabilen Release vom 17. Dezember 2026, sagen, die Kalibrierung habe schon
+    begonnen, auf das Ende einer Achse zu achten, während der Motor noch beschleunigte,
+    und dadurch zu früh stoppen können; jetzt wartet sie auf die volle
+    Geschwindigkeit. Am Core One probiert sie außerdem einen verschobenen Bereich von
+    Empfindlichkeitswerten. Laut den Notes bleibt die gespeicherte Kalibrierung beim
+    Update erhalten; braucht das Homing weiterhin mehrere Versuche, führen Sie die
+    **Homing Calibration** unter *Control → Calibrations & Tests* erneut aus. Prusa hat
+    #5520 nach dem Release geschlossen. Ein Besitzer berichtet dort, unter 9.2.0 noch
+    einige Early-Endstop-Meldungen zu sehen, aber viel schneller durchzukommen, und ein
+    anderer, der ohne die Änderung nicht kalibrieren konnte, ist mit dem Ergebnis
+    zufrieden. Die Behebung ist Herstellerangabe; wie gut sie wirkt, stützt sich auf
+    diese Schilderungen in einem einzigen Issue, `provisional`.
+
 Wenn nichts davon hilft, insbesondere wenn der Fehler nur bei eingeschalteter Heizung
 auftritt und Sie eine frühe Platinenrevision haben, führt der Weg über einen
 Hardwaretausch beim Hersteller. Ein Besitzer berichtete stattdessen von Erfolg damit,
@@ -748,7 +764,8 @@ Homing-Änderung in 8.0.2-alpha ist nur im Kommentar des Entwicklers zu #5520
 beschrieben, gestützt auf das Log eines Besitzers; ihr Quellcode war bei dieser Prüfung
 nicht veröffentlicht. Dieselbe Änderung steht jetzt in Prusas Notes zu 8.0.3-beta und
 8.0.3, auf die 9.1.0 folgt; der Quellcode von 8.0.3 und 9.1.0 wurde für diese Seite
-nicht gelesen. Jedes Ergebnis von Besitzern damit stammt aus #5520, einem einzigen
+nicht gelesen. Die Behebung in 9.2.0 stammt aus den Release Notes, gelesen am
+28. Dezember 2026; auch ihr Quellcode wurde nicht gelesen. Jedes Ergebnis von Besitzern damit stammt aus #5520, einem einzigen
 Issue, sodass ihre Wirksamkeit `provisional` bleibt.
 
 ## Verwandte Seiten
