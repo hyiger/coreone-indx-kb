@@ -1,18 +1,18 @@
 ---
 title:        Tool offset calibration error codes
 confidence:   provisional
-updated:      2026-11-08
+updated:      2026-12-13
 author:       hyiger
 printer:      Core One, Core One L
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     stock firmware reports all of these as 36130 through 7.0.1 (source-checked); stock 8.0.0 splits them over 36130, 36144, 36145 and 36146 (source-checked, not yet reported on hardware); the 3619x codes need firmware built from hyiger/Prusa-Firmware-Buddy
+firmware:     stock firmware reports all of these as 36130 through 7.0.1 (source-checked); stock 8.0.0 through 9.1.0 splits them over 36130, 36144, 36145 and 36146 (source-checked, not yet reported on hardware); the 3619x codes need firmware built from hyiger/Prusa-Firmware-Buddy on 6.9.2, up to 6.9.2-hy.5; that fork's later builds, checked at 8.0.1-hy.5, 8.0.3-hy.3 and 9.1.0-hy.1, show what stock shows
 sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/lib/Marlin/Marlin/src/feature/contactless_offset/contactless_offset.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5482
-  - https://github.com/hyiger/Prusa-Firmware-Buddy/blob/master/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
+  - https://github.com/hyiger/Prusa-Firmware-Buddy/blob/v6.9.2-hy.5/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
   - https://help.prusa3d.com/article/tool-offset-failed-36130-core-one-indx_1089016
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.6.3/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
@@ -43,6 +43,11 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/8-0-0-firmware-for-prusa-core-one-gen-2-indx-core-one-indx/
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5577
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/src/feature/tool_offset_calibration/tool_offset_calibration.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Marlin/Marlin/src/feature/contactless_offset/contactless_offset.cpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/src/common/marlin_server_types/fsm/tool_offsets_calibration_mapper.hpp
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v9.1.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml
+  - https://github.com/hyiger/Prusa-Firmware-Buddy/releases/tag/v9.1.0-hy.1
 superseded_by:
 ---
 
@@ -52,29 +57,36 @@ superseded_by:
 
 Through 7.0.1, stock firmware shows one screen, 36130, for eleven different ways tool
 offset calibration can fail, and that screen always tells you to clean the nozzle and
-the sensor. Stock 8.0.0 adds three codes of its own for some of them, 36144 Sensor Not
-Found, 36145 Sensor Failure and 36146 Tool Not Picked, and leaves the rest on 36130,
-which now names the affected tool; see [what stock 8.0.0 shows](#stock-800).
-Firmware built from
-[hyiger/Prusa-Firmware-Buddy](https://github.com/hyiger/Prusa-Firmware-Buddy) splits
-the eleven into nine screens. 36130 keeps the one failure its message fits, the sensor
-sweep not finding the nozzle, and 36190 to 36197 name the rest. The QR code on each of
-those screens opens its section on this page. The fork's split predates the 8.0.0
-release and is not the one 8.0.0 adopted. The sections below are organized by the
-fork's codes, and each says what stock firmware shows for that failure.
+the sensor. From 8.0.0, stock firmware adds three codes of its own for some of them,
+36144 Sensor Not Found, 36145 Sensor Failure and 36146 Tool Not Picked Up, and leaves
+the rest on 36130, which now names the affected tool. 9.1.0 does the same; see
+[what stock 8.0.0 to 9.1.0 show](#stock-800).
+
+The builds of
+[hyiger/Prusa-Firmware-Buddy](https://github.com/hyiger/Prusa-Firmware-Buddy) on
+Prusa's 6.9.2, up to 6.9.2-hy.5, split the eleven into nine screens. 36130 keeps the
+one failure its message fits, the sensor sweep not finding the nozzle, and 36190 to
+36197 name the rest. The QR code on each of those screens opens its section on this
+page. That split predates 8.0.0 and is not the one 8.0.0 adopted. The fork's later
+builds,
+[9.1.0-hy.1](https://github.com/hyiger/Prusa-Firmware-Buddy/releases/tag/v9.1.0-hy.1)
+among them, no longer have 36190 to 36197 and show what the stock release they are
+built on shows. The sections below are organized by the fork's codes, one for each step
+of the calibration that can fail, and each says what stock firmware shows for that
+failure.
 
 On every stock release, the [serial log](#stock-firmware) still says which of these
 failures it was. Prusa published the source of 7.0.0, 7.0.1 and 8.0.0 on
 3 November 2026. Up to and including 7.0.1, every failure on this page shows 36130 and
-logs the same lines as 6.9.2. 8.0.0 changes both the screens and the log lines. Prusa
-added its new codes to its public error code list between 21 September and
-5 October 2026, before 6.9.2 came out, but only 8.0.0 shows them. No owner has
-reported one of the new screens yet.
+logs the same lines as 6.9.2. 8.0.0 changes both the screens and the log lines, and
+9.1.0 keeps 8.0.0's. Prusa added its new codes to its public error code list between
+21 September and 5 October 2026, before 6.9.2 came out, but no release before 8.0.0
+shows them. No owner has reported one of the new screens yet.
 
 On the Core One L the codes start with 37 instead of 36: 37130, 37144 to 37146, and
 37190 to 37197. Each section below covers both.
 
-| Code | The screen starts with | What failed | Stock 8.0.0 shows |
+| Code | The screen starts with | What failed | Stock 8.0.0 to 9.1.0 show |
 |---|---|---|---|
 | [36130](#36130) | Tool offset calibration failed | The sensor sweeps ran, but did not locate the nozzle | 36130, or 36145 if a sweep failed on a fault the sensor flagged |
 | [36190](#36190) | The tool is not detected as picked | The printer does not consider the tool picked | 36146, or 36130 for the temperature check |
@@ -125,12 +137,12 @@ stops if the Z offsets, the XY offsets or the sensor position they imply are out
 line. Stock firmware gives those checks codes of their own: 36131 Unsafe Z Tool Offset,
 36133 Unsafe XY Tool Offset and 36134 Unsafe Sensor Position, or 37131, 37133 and 37134
 on the Core One L. This page does not cover them. Retry on them starts over from the
-first tool, on 8.0.0 as before.
+first tool, on 8.0.0 and later as before.
 
 **Which tool is on the head.** In the stock source, every calibration failure screen
 first parks the head at the front, with the nozzle within reach. A failure during one
 tool's steps comes up with that tool still on the head, unless the failure is that the
-printer is unsure which tool it holds (36130 on stock firmware through 7.0.1, 36146 on
+printer is unsure which tool it holds (36130 on stock firmware through 7.0.1, 36146 from
 8.0.0, 36190 with the fork's codes). The comparison checks come after the last tool, so
 the tool on the head is then the last one measured, which need not be the one whose
 offset was out of line. One owner on stock 6.9.1 reports the screen coming up with a
@@ -151,7 +163,7 @@ The 8.0.0 release notes say every failure screen, unsafe measurements included, 
 the affected tool. In the source that holds for 36130 and 36146; 36131 and 36133 name
 a tool only with three or more tools measured, and 36134, 36144 and 36145 name none.
 The tool on the head after a comparison check is still the last one measured. A 36131
-on 8.0.0 in a print with three or more tools would name the outlier, but no owner has
+on 8.0.0 or later in a print with three or more tools would name the outlier, but no owner has
 reported one yet.
 
 The order of the steps and checks is the same in the
@@ -171,7 +183,7 @@ in the Z comparison, with the last tool measured on the head. That is a reading 
 the source, not a confirmed cause. If a screen leaves you looking at a clean tool,
 check the tools measured before it too.
 
-## What stock 8.0.0 shows {#stock-800}
+## What stock 8.0.0 to 9.1.0 show {#stock-800}
 
 From 8.0.0, a failure in one tool's steps ends on one of four screens, each with Retry
 and Abort. Which failure gets which screen is decided in one place in the
@@ -182,19 +194,24 @@ the measurement reports, and the codes come from the
 [screen-to-code mapping](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/marlin_server_types/fsm/tool_offsets_calibration_mapper.hpp)
 and the
 [error code list](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml)
-at the 8.0.0 tag. On the Core One L, read 37 for 36.
+at the 8.0.0 tag. At the 9.1.0 tag those files are the same, and the measurement
+source differs only in how it reports the sensor's sampling rate, so 9.1.0 shows the
+same screens and logs the same lines. Firmware built from hyiger/Prusa-Firmware-Buddy on
+8.0.1 or later, 9.1.0-hy.1 included, shows the same screens as the stock release it is
+built on. On the Core One L, read 37 for 36.
 
 | Code | Title | Shown when | What to do |
 |---|---|---|---|
 | 36130 | Tool Offset Failed | A cleaning sequence did not finish, a touch on the sheet was rejected, the nozzle stayed too hot or reported no temperature, homing failed, or the sweeps ran without locating the nozzle | The log says which; see [below](#stock-firmware) |
 | 36144 | Sensor Not Found | The touch on the sensor board was rejected | [36193](#36193) |
 | 36145 | Sensor Failure | The head board restarted during the sweeps, or the sweeps gave up after at least one of them failed on a fault the sensor itself flagged | [36195](#36195) or [36194](#36194), even if the sensor flagged a fault in only some of the sweeps |
-| 36146 | Tool Not Picked | The tool about to be cleaned or measured is not the one the printer considers selected | [36190](#36190) |
+| 36146 | Tool Not Picked Up | The tool about to be cleaned or measured is not the one the printer considers selected | [36190](#36190) |
 
-The 36130 text still asks for a clean nozzle and sensor, though on 8.0.0 that screen
+The 36130 text still asks for a clean nozzle and sensor, though from 8.0.0 that screen
 also covers cleaning, sheet probing, temperature and homing failures. The 36145 text
 blames the sensor or its cable, which does not fit a head board restart; the log tells
-the two apart.
+the two apart. 36146 is titled Tool Not Picked in the 8.0.0 list and Tool Not Picked Up
+in the 9.1.0 list.
 
 Three points in the source are worth knowing, all of them readings rather than
 observed outcomes:
@@ -208,19 +225,19 @@ observed outcomes:
 - The list describes 36144 as the sensor not being found at the expected height. The
   check for a touch far below the sensor surface is on the XL's two-coil path only, so
   on the INDX the rejected touch is the only thing that raises it.
-- In 8.0.0 only this calibration raises 36146. It is not a general check on tool
+- From 8.0.0 only this calibration raises 36146. It is not a general check on tool
   pickup.
 
 From the calibration menu, if the printer cannot pick any tool before the calibration
-starts, 8.0.0 shows 36138 Tool pickup failed, a code the toolchanger also uses outside
+starts, 8.0.0 and later show 36138 Tool pickup failed, a code the toolchanger also uses outside
 this calibration. This page does not cover it.
 
 ## 36130 · 37130 · Tool offset failed {#36130}
 
 <span id="37130"></span>
 
-*Stock firmware through 7.0.1 shows 36130 here. Stock 8.0.0 shows 36130 too, unless
-one of the sweeps failed on a fault the sensor flagged, in which case it shows
+*Stock firmware through 7.0.1 shows 36130 here. Stock 8.0.0 and later show 36130 too,
+unless one of the sweeps failed on a fault the sensor flagged, in which case they show
 [36145](#stock-800).*
 
 **What failed.** The sweeps ran, and the sensor delivered data, but no sweep located
@@ -240,7 +257,7 @@ this screen still goes to Prusa's own article.
    outside it. That is a reading of the firmware, not a reported case.
 4. If it still fails, go to [contactless offset sensor](issues/offset-sensor-board-failure.md).
 
-On stock firmware through 7.0.1, 36130 can be any of the codes below. On 8.0.0 it can
+On stock firmware through 7.0.1, 36130 can be any of the codes below. From 8.0.0 it can
 still be 36191, 36192, 36196 or 36197, the temperature check under 36190, or a 36194
 failure the sensor did not flag itself.
 
@@ -248,8 +265,9 @@ failure the sensor did not flag itself.
 
 <span id="37190"></span>
 
-*Fork code. Stock firmware shows 36130 here through 7.0.1. Stock 8.0.0 shows
-[36146](#stock-800), or 36130 when the failing check is the nozzle temperature.*
+*Fork code, 6.9.2 builds only. Stock firmware shows 36130 here through 7.0.1. Stock 8.0.0 and
+later show [36146](#stock-800), or 36130 when the failing check is the nozzle
+temperature.*
 
 **What failed.** Before cleaning and measuring a tool, the firmware checks that the
 tool it has just picked is the one it considers selected. The measurement also needs
@@ -260,7 +278,7 @@ does not consider the tool picked.
 **What to do.**
 
 1. Look at the head. If the tool is not on it, or not seated, press Abort, put the
-   tool back in its dock, pick it with Control > Pick/Park Tool, and start again. On
+   tool back in its dock, pick it with Control > Pick/Park Tool, and start again. From
    8.0.0, once the tool sits in its dock again, Retry picks it.
 2. If the tool is on the head and seated, the head is misreading it. See
    [phantom tools and park failures](issues/tool-detection-ringdown-decay.md).
@@ -269,7 +287,7 @@ does not consider the tool picked.
 
 <span id="37191"></span>
 
-*Fork code. Stock firmware shows 36130 here, 8.0.0 included.*
+*Fork code, 6.9.2 builds only. Stock firmware shows 36130 here, 8.0.0 and later included.*
 
 **What failed.** One of the cleaning sequences before the measurement did not finish:
 ejecting the last blob, purging and wiping, or the final clean at the probing
@@ -289,7 +307,7 @@ neither does the calibration menu, which does not clean.
 
 <span id="37192"></span>
 
-*Fork code. Stock firmware shows 36130 here, 8.0.0 included.*
+*Fork code, 6.9.2 builds only. Stock firmware shows 36130 here, 8.0.0 and later included.*
 
 **What failed.** One of the touches on the sheet was not accepted, even after the
 probe's own retries. This only happens at the start of a print that uses more than
@@ -314,8 +332,8 @@ one tool.
 
 <span id="37193"></span>
 
-*Fork code. Stock firmware shows 36130 here through 7.0.1, and
-[36144 Sensor Not Found](#stock-800) on 8.0.0.*
+*Fork code, 6.9.2 builds only. Stock firmware shows 36130 here through 7.0.1,
+and [36144 Sensor Not Found](#stock-800) from 8.0.0.*
 
 **What failed.** The touch on the sensor board, which finds the height of the sensor
 surface before the sweeps, was not accepted, even after the probe's own retries.
@@ -366,9 +384,9 @@ surface before the sweeps, was not accepted, even after the probe's own retries.
 
 <span id="37194"></span>
 
-*Fork code. Stock firmware shows 36130 here through 7.0.1. Stock 8.0.0 shows
-[36145 Sensor Failure](#stock-800) when a sweep failed on a fault the sensor flagged,
-and 36130 otherwise.*
+*Fork code, 6.9.2 builds only. Stock firmware shows 36130 here through 7.0.1. Stock 8.0.0 and
+later show [36145 Sensor Failure](#stock-800) when a sweep failed on a fault the sensor
+flagged, and 36130 otherwise.*
 
 **What failed.** The printer records the sensor's readings during every sweep, and a
 sweep only counts if that recording can be analyzed: the sensor has to start
@@ -378,7 +396,7 @@ board or its link to the printer is not delivering data.
 
 If the sensor delivers data only some of the time, the printer shows 36130 instead,
 so a link that drops out now and then can still look like a dirty nozzle. Stock 8.0.0
-draws the line elsewhere. There, one sweep that fails on a fault the sensor flagged is
+and later draw the line elsewhere. There, one sweep that fails on a fault the sensor flagged is
 enough for 36145 once the measurement gives up, while a sensor that sends nothing at
 all, and so flags nothing, ends on 36130. That is a reading of the 8.0.0 source.
 
@@ -391,8 +409,8 @@ log names the reason each sweep failed, see [below](#stock-firmware).
 
 <span id="37195"></span>
 
-*Fork code. Stock firmware shows 36130 here through 7.0.1, and
-[36145 Sensor Failure](#stock-800) on 8.0.0.*
+*Fork code, 6.9.2 builds only. Stock firmware shows 36130 here through 7.0.1,
+and [36145 Sensor Failure](#stock-800) from 8.0.0.*
 
 **What failed.** While sweeping, the firmware watches the INDX head board's restart
 counter. A board that restarts mid-scan spoils every reading after it, so the scan is
@@ -410,7 +428,7 @@ abandoned.
 
 <span id="37196"></span>
 
-*Fork code. Stock firmware shows 36130 here, 8.0.0 included.*
+*Fork code, 6.9.2 builds only. Stock firmware shows 36130 here, 8.0.0 and later included.*
 
 **What failed.** The sweeps need the nozzle below a probing temperature limit that is
 fixed in firmware. Before sweeping, the printer lowers the nozzle target and waits for
@@ -426,8 +444,8 @@ stops falling, and here it gave up with the nozzle still above the limit.
 
 <span id="37197"></span>
 
-*Fork code. Stock firmware shows 36130 here, 8.0.0 included, when a screen comes
-up at all.*
+*Fork code, 6.9.2 builds only. Stock firmware shows 36130 here, 8.0.0 and later included, when a
+screen comes up at all.*
 
 **What failed.** Each measurement starts by homing any axis that needs it, and homing
 failed. A failed homing usually stops the printer with its own homing error first.
@@ -441,8 +459,9 @@ and [Y](https://prusa.io/36305).
 
 ## Telling them apart on stock firmware {#stock-firmware}
 
-Stock firmware through 7.0.1 shows 36130 for all of these, and so does the fork on
-printers other than the INDX. Stock 8.0.0 shows one of [four codes](#stock-800). Either
+Stock firmware through 7.0.1 shows 36130 for all of these, and so do the fork's 6.9.2
+builds on printers other than the INDX. Stock 8.0.0 and later show one of
+[four codes](#stock-800). Either
 way, the serial log says which failure it was: the line logged just before the dialog
 appears. How to capture the log is on
 [contactless offset sensor](issues/offset-sensor-board-failure.md).
@@ -451,7 +470,7 @@ appears. How to capture the log is on
 
 These lines are taken from the 6.9.1 source and are unchanged through 7.0.1
 ([compare](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v7.0.1)).
-The fork logs them too.
+The fork's 6.9.2 builds log them too.
 
 | The log says | Fork code |
 |---|---|
@@ -472,14 +491,14 @@ followed by the reason. The reasons that mean the sensor delivered nothing usabl
 when every sweep failed like that, the last line reads
 `Measurement failed: Tool offset FSM got no analyzable sensor data` instead.
 
-### 8.0.0
+### 8.0.0 to 9.1.0
 
-In 8.0.0 the measurement logs its own reason without the `Measurement failed:` prefix,
+From 8.0.0 the measurement logs its own reason without the `Measurement failed:` prefix,
 and the calibration then adds `XY offset measurement failed for tool`. A failure
 before the measurement is followed by `could not be prepared`
 ([compare](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v8.0.0)).
 
-| The log says | Stock 8.0.0 shows | Section |
+| The log says | Stock 8.0.0 to 9.1.0 show | Section |
 |---|---|---|
 | `is not the selected tool, cannot clean`, `failed: no tool selected` or `Selected tool must be picked` | 36146 | [36190](#36190) |
 | `Nozzle has no valid temperature` | 36130 | [36190](#36190) |
@@ -505,12 +524,13 @@ three or more tools were measured.
 names a check the firmware makes and the code the fork shows when that check
 fails, and the log lines are taken from the stock source at the 6.9.1 tag. A comparison
 of the 6.9.2 and 7.0.1 tags finds the same failure handling and the same log lines.
-What stock 8.0.0 shows, and what it logs, is read from the source at the 8.0.0 tag. No
-owner has yet reported an 8.0.0 failure screen, so none of that has been seen on a
+What stock 8.0.0 shows, and what it logs, is read from the source at the 8.0.0 tag, and
+that 9.1.0 does the same from the source at the 9.1.0 tag. No owner has yet reported
+one of these failure screens on 8.0.0 or later, so none of that has been seen on a
 printer. All of it is only as reliable as the reading of the source, which is linked
 above. The codes and titles of the comparison checks are from the stock
 [error code list](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v6.9.1/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml)
-at the 6.9.1 tag, and are the same at the 8.0.0 tag. The report of a clean tool on the
+at the 6.9.1 tag, and are the same at the 8.0.0 and 9.1.0 tags. The report of a clean tool on the
 head is a single owner's. Two more owners have since said on the same issue that they
 see the same, without saying which part, and the vendor has not replied. The attempt
 counts are from the 6.9.1-beta release notes, and which touch they apply to is read
@@ -536,11 +556,19 @@ modified, which this page does not rely on.
 
 What to do about each code is the author's reading of those checks. Where a section
 sends you to another page, that page's own tier applies. The rest has not been tested
-on hardware, and no owner has reported the fork's codes, or the new 8.0.0 screens, yet.
+on hardware, and no owner has reported the fork's codes, or the new stock screens, yet.
 If one of these screens led you to a fix, or a step here did nothing, that report is
 what moves this page up a tier. See [contributing](contributing.md).
 
-The fork's codes exist only in firmware built from the fork. Reporting the failing step
+The fork's codes exist only in its builds on 6.9.2, up to 6.9.2-hy.5, whose
+[code list](https://github.com/hyiger/Prusa-Firmware-Buddy/blob/v6.9.2-hy.5/lib/Prusa-Error-Codes/yaml/buddy-error-codes.yaml)
+is linked at that tag. Its builds on 8.0.1 and later were checked at the 8.0.1-hy.5,
+8.0.3-hy.3 and 9.1.0-hy.1 tags and have none of them. For the source files that decide
+which screen comes up, 9.1.0-hy.1 differs from stock 9.1.0 only in the nozzle
+temperatures of its cleaning steps and in an optional measurement it adds between them,
+so it shows what stock 9.1.0 shows.
+
+Reporting the failing step
 instead of one generic dialog was proposed upstream in
 [firmware issue 5482](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5482). A
 Prusa developer replied on 23 September 2026 that the vendor is already working on it,
@@ -575,8 +603,8 @@ published with the source on 3 November 2026, do list it, tagged for the INDX an
 XL+: a failed tool is now measured again on its own instead of restarting the whole
 calibration, and each failure gets its own screen with a code and the affected tool.
 The source bears that out, with the qualifications under
-[what stock 8.0.0 shows](#stock-800) and in the paragraph above it on which tool the
-screen names.
+[what stock 8.0.0 to 9.1.0 show](#stock-800) and in the paragraph above it on which
+tool the screen names.
 The change is in none of the earlier tags: 7.0.1 still has no screen for any single
 failure. Firmware issue 5482 is still open and no commit links to it, but some of the
 8.0.0 commits that make the change, though not all, carry the internal reference the
@@ -604,26 +632,27 @@ clean nozzle and sensor, it now says the sensor may have been knocked out of pla
 Going by their descriptions alone, 36144 looked closest to 36193 on this page, 36145
 to 36194 and 36146 to 36190, though which checks raise them could not be read until
 the source was published. The 8.0.0 source settles it, under
-[what stock 8.0.0 shows](#stock-800): 36144 is the 36193 failure, 36145 covers 36195
+[what stock 8.0.0 to 9.1.0 show](#stock-800): 36144 is the 36193 failure, 36145 covers 36195
 and parts of 36194 and 36130, and 36146 is 36190 without its temperature check. 36146
 is raised only by this calibration, so it is not the general pickup check its commit
 description suggested. The list at the 8.0.0 tag still marks it not approved, a flag
 the list's own README describes as of no real use, and 8.0.0 raises it all the same.
+The list at the 9.1.0 tag marks it approved and titles it Tool Not Picked Up.
 The list at the 7.0.0 tag already carries 36144, 36145 and the reworded 36134, but
 nothing in 7.0.0 or 7.0.1 raises the first two. The 8.0.0 notes describe the new
 screens without giving their codes.
 
 ## Related
 
-- [Contactless offset sensor](issues/offset-sensor-board-failure.md): 36194 (36145 on
+- [Contactless offset sensor](issues/offset-sensor-board-failure.md): 36194 (36145 from
   stock 8.0.0), and 36130 when cleaning has not helped
-- [Bed not aligned in Z](issues/tool-offset-bed-z-alignment.md): 36193 (36144 on stock
+- [Bed not aligned in Z](issues/tool-offset-bed-z-alignment.md): 36193 (36144 from stock
   8.0.0), and possibly 36192
 - [Oozing during probing](issues/oozing-during-probing-and-calibration.md): 36130,
   36192 and 36193
 - [Phantom tools and park failures](issues/tool-detection-ringdown-decay.md): 36190
-  (36146 on stock 8.0.0)
+  (36146 from stock 8.0.0)
 - [Wiper, purge and blobs](issues/stringing-and-wiper-calibration.md): 36191
 - [Loadcell noise](issues/loadcell-emi-noise.md): 36192 and 36193
-- [Who to contact](issues/support-and-warranty-path.md): 36194 and 36195 (36145 on
+- [Who to contact](issues/support-and-warranty-path.md): 36194 and 36195 (36145 from
   stock 8.0.0)

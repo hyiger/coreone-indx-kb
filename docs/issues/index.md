@@ -1,7 +1,7 @@
 ---
 title:        Issues
 confidence:   unknown
-updated:      2026-12-12
+updated:      2026-12-13
 author:       hyiger
 printer:      unknown
 toolhead:     unknown
@@ -117,7 +117,7 @@ The `361xx` block is the toolchanger family. These are the codes that map onto a
 | `36127` | Tool park failed | [Tool detection](tool-detection-ringdown-decay.md) |
 | `36128` | Retry tool park | [Tool detection](tool-detection-ringdown-decay.md) |
 | `36130` | Tool offset failed | [Error codes](../codes.md#stock-firmware) to find which step failed, then [tool offset calibration](offset-sensor-board-failure.md), or [bed alignment](tool-offset-bed-z-alignment.md) with a clean nozzle and nothing loaded |
-| `36144` `36145` `36146` | Sensor Not Found / Sensor Failure / Tool Not Picked (stock firmware 8.0.0) | [Error codes](../codes.md#stock-800) |
+| `36144` `36145` `36146` | Sensor Not Found / Sensor Failure / Tool Not Picked Up (stock firmware 8.0.0 and later) | [Error codes](../codes.md#stock-800) |
 | `36190` to `36197` | The step of tool offset calibration that failed | [Error codes](../codes.md) |
 | `36135` | Toolchanger error | [Tool detection](tool-detection-ringdown-decay.md) |
 | `36136` | Calibrate dock from menu | [Dock calibration](dock-calibration-rejects-docks.md) |
@@ -127,8 +127,9 @@ The `361xx` block is the toolchanger family. These are the codes that map onto a
 Prusa publishes an article for every code, linked from each page. Around 104 distinct
 INDX codes exist; the ones above are those this knowledge base has something to add to.
 For anything else, Prusa's own article is the better answer. The exception is 36190 to
-36197: they exist only in firmware built from hyiger/Prusa-Firmware-Buddy, and the QR
-code on those screens links to this knowledge base.
+36197: they exist only in the builds of hyiger/Prusa-Firmware-Buddy on Prusa's 6.9.2,
+up to 6.9.2-hy.5, and the QR code on those screens links to this knowledge base. Later
+builds of that fork, 9.1.0-hy.1 among them, show Prusa's own codes instead.
 
 ## Three faults that look alike
 

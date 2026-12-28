@@ -1,7 +1,7 @@
 ---
 title:        Werkzeug-Offset-Kalibrierung schlägt fehl: Bett in Z nicht ausgerichtet
 confidence:   provisional
-updated:      2026-11-08
+updated:      2026-12-13
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -27,7 +27,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v7.0.0...v8.0.0
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/tool-offset-calibration-failing/
 superseded_by:
-source_sha:   81c446d4b98bc034b0169d794990fa1c9bfcc41603d22801521544ad00bb1e08
+source_sha:   50bfdceda2d858b0ef7a05aba4d36eeba827e3f5602352fd932a5fe0cfe45d70
 ---
 # Werkzeug-Offset-Kalibrierung schlägt fehl: Bett in Z nicht ausgerichtet
 
@@ -48,7 +48,7 @@ führen Sie es also aus, bevor Sie die Sensorplatine oder die Wägezelle verdäc
 | Code | Anzeige am Drucker |
 |---|---|
 | [`36130`](https://help.prusa3d.com/article/tool-offset-failed-36130-core-one-indx_1089016) | Tool offset failed |
-| [`36144`](../codes.md#stock-800) | Sensor Not Found (Standard-Firmware 8.0.0) |
+| [`36144`](../codes.md#stock-800) | Sensor Not Found (Standard-Firmware ab 8.0.0) |
 | [`36193`](../codes.md#36193) | Probing the tool offset sensor failed |
 
 Bis 7.0.1 ist es derselbe Code wie beim
@@ -56,19 +56,21 @@ Bis 7.0.1 ist es derselbe Code wie beim
 Bildschirm fordert Sie auf zu prüfen, ob die Düse sauber ist. Wenn Sie das getan haben
 und nichts geladen ist, ist diese Seite das Nächste, was auszuschließen ist.
 
-Firmware, die aus hyiger/Prusa-Firmware-Buddy gebaut ist, meldet eine verworfene
-Berührung auf dem Sensor stattdessen als `36193`, dort teilt sich dieser Fehler also
-keinen Code mehr mit der Sensorplatine. Auch die Standard-Firmware 8.0.0 trennt die
-beiden: In ihrem Quellcode endet eine Berührung auf dem Sensor, die auch nach den
-wiederholten Antastversuchen verworfen wird, mit `36144` Sensor Not Found, aus dem Menü
-ebenso wie beim Druckstart. Dessen Text liest sich, als fehle der Sensor oder sitze
-in falscher Höhe, und fordert Sie auf zu prüfen, ob er eingebaut ist und richtig sitzt, ein Rat,
-der zu diesem Fehler nicht passt. Der Platinenfehler endet mit `36145` oder `36130`,
-siehe [was die Standard-Firmware 8.0.0 anzeigt](../codes.md#stock-800). Beim Druckstart
-berührt jedoch jedes Werkzeug eines Drucks mit mehr als einem Werkzeug zuerst die
-Druckplatte, und eine dort verworfene Berührung endet weiterhin mit `36130`, demselben
-Code wie der Platinenfehler, siehe [Abtasten des Betts](../codes.md#36192). Das ist eine Lesart
-des Quellcodes; noch kein Besitzer hat diesen Fehler unter 8.0.0 gemeldet.
+Die Builds von hyiger/Prusa-Firmware-Buddy auf Prusas 6.9.2, bis 6.9.2-hy.5, melden eine
+verworfene Berührung auf dem Sensor stattdessen als `36193`, dort teilt sich dieser
+Fehler also keinen Code mehr mit der Sensorplatine. Auch die Standard-Firmware 8.0.0 bis
+9.1.0 und die späteren Builds des Forks darauf trennen die beiden: Im Quellcode endet
+eine Berührung auf dem Sensor, die auch nach den wiederholten Antastversuchen verworfen
+wird, mit `36144` Sensor Not Found, aus dem Menü ebenso wie beim Druckstart. Dessen
+Text liest sich, als fehle der Sensor oder sitze in falscher Höhe, und fordert Sie auf
+zu prüfen, ob er eingebaut ist und richtig sitzt, ein Rat, der zu diesem Fehler nicht
+passt. Der Platinenfehler endet mit `36145` oder `36130`, siehe
+[was die Standard-Firmware 8.0.0 bis 9.1.0 anzeigt](../codes.md#stock-800). Beim
+Druckstart berührt jedoch jedes Werkzeug eines Drucks mit mehr als einem Werkzeug zuerst
+die Druckplatte, und eine dort verworfene Berührung endet weiterhin mit `36130`,
+demselben Code wie der Platinenfehler, siehe [Abtasten des Betts](../codes.md#36192).
+Das ist eine Lesart des Quellcodes; noch kein Besitzer hat diesen Fehler unter 8.0.0
+oder später gemeldet.
 
 ## Details
 

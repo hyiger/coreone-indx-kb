@@ -1,7 +1,7 @@
 ---
 title:        Tool offset calibration fails: bed not aligned in Z
 confidence:   provisional
-updated:      2026-11-08
+updated:      2026-12-13
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -47,7 +47,7 @@ run it before you suspect the sensor board or the loadcell.
 | Code | What the printer shows |
 |---|---|
 | [`36130`](https://help.prusa3d.com/article/tool-offset-failed-36130-core-one-indx_1089016) | Tool offset failed |
-| [`36144`](../codes.md#stock-800) | Sensor Not Found (stock 8.0.0) |
+| [`36144`](../codes.md#stock-800) | Sensor Not Found (stock 8.0.0 and later) |
 | [`36193`](../codes.md#36193) | Probing the tool offset sensor failed |
 
 Through 7.0.1 it is the same code as the
@@ -55,17 +55,19 @@ Through 7.0.1 it is the same code as the
 The on-screen message tells you to check that the nozzle is clean. If you have done
 that and nothing is loaded, this page is the next thing to rule out.
 
-Firmware built from hyiger/Prusa-Firmware-Buddy reports a rejected touch on the sensor
-as `36193` instead, so there this fault no longer shares a code with the sensor board.
-Stock 8.0.0 separates them too: in its source a touch on the sensor that is still
-rejected after the probe's retries ends on `36144` Sensor Not Found, from the menu or at
-print start. Its text reads as if the sensor were missing or at the wrong height, and
-asks you to check that it is fitted and seated, advice that does not fit this fault. The
-board fault ends on `36145` or `36130`, see
-[what stock 8.0.0 shows](../codes.md#stock-800). At print start, though, each tool of a
-print that uses more than one first touches the sheet, and a touch rejected there still
-ends on `36130`, the same code as the board fault, see [bed probing](../codes.md#36192).
-That is a reading of the source; no owner has yet reported this fault on 8.0.0.
+The builds of hyiger/Prusa-Firmware-Buddy on Prusa's 6.9.2, up to 6.9.2-hy.5, report a
+rejected touch on the sensor as `36193` instead, so there this fault no longer shares a
+code with the sensor board. Stock 8.0.0 to 9.1.0, and the fork's later builds on them,
+separate them too: in the source a touch on the sensor that is still rejected after the
+probe's retries ends on `36144` Sensor Not Found, from the menu or at print start. Its
+text reads as if the sensor were missing or at the wrong height, and asks you to check
+that it is fitted and seated, advice that does not fit this fault. The board fault ends
+on `36145` or `36130`, see
+[what stock 8.0.0 to 9.1.0 show](../codes.md#stock-800). At print start, though, each
+tool of a print that uses more than one first touches the sheet, and a touch rejected
+there still ends on `36130`, the same code as the board fault, see
+[bed probing](../codes.md#36192). That is a reading of the source; no owner has yet
+reported this fault on 8.0.0 or later.
 
 ## Detail
 
