@@ -1,7 +1,7 @@
 ---
 title:        Kommentierter G-Code für Start, Schichtwechsel und Werkzeugwechsel
 confidence:   measured
-updated:      2026-12-12
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -36,18 +36,20 @@ sources:
   - https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha14/resources/presets/prusa-research-fff/PrusaResearch/preset-printer-coreone-indx.yaml
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-printed-tpu-on-my-indx/
-  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.20.ini
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/gcode/temperature/M104_M109.cpp
   - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.8/src/libslic3r/Extruder.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5676
 superseded_by:
-source_sha:   c98c6581246fc9f7b7c34512ef2a91ccddf9b88c0132b42c8d7bbe07a7f9d5f8
+source_sha:   d3017fff8913822636ebe0ff9f4c6b2d73f5aec285423b3df861d819fd9c0a98
 ---
 # Kommentierter G-Code für Start, Schichtwechsel und Werkzeugwechsel
 
 !!! info "Dies ist das Serienprofil, wortgetreu wiedergegeben"
     Alles Folgende ist Prusas eigenes PrusaSlicer-Profil für den Core One INDX, wie es
-    das Profilpaket 2.5.19 ausliefert — keine Anpassung. Wenn Ihr Slicer dieses Paket
+    das Profilpaket 2.5.20 ausliefert — keine Anpassung. Wenn Ihr Slicer dieses Paket
     hat, ist das genau das, was Sie bereits haben, bevor Sie irgendetwas ändern.
 
     Genau deshalb lohnt die Lektüre. Die Werte sind die ausgelieferten Voreinstellungen
@@ -59,17 +61,18 @@ source_sha:   c98c6581246fc9f7b7c34512ef2a91ccddf9b88c0132b42c8d7bbe07a7f9d5f8
     Profil selbst ändert sich zwischen Paketen, prüfen Sie also das Paket in Ihrem Slicer
     gegen das hier genannte.
 
-!!! warning "Paket 2.5.19, das Firmware 7.0.1 nennt"
-    Die Blöcke auf dieser Seite sind die aus Prusas Profilpaket 2.5.19, eingecheckt am
-    10. Dezember 2026
-    ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini),
+!!! warning "Paket 2.5.20, das Firmware 7.0.1 nennt"
+    Die Blöcke auf dieser Seite sind die aus Prusas Profilpaket 2.5.20, eingecheckt am
+    16. Dezember 2026
+    ([Datei](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.20.ini),
     [Änderungsprotokoll](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/index.idx)).
     Seine `M115`-Zeile nennt Firmware 7.0.1. Weicht das Profil in Ihrem Slicer von dem
     hier gezeigten ab, ist Ihres das aktuelle.
 
     Die Erläuterungen zu den Befehlen wurden gegen den öffentlichen Firmware-Quellcode bis
     8.0.0 geprüft. Prusa hat spätere Firmware veröffentlicht, darunter
-    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0), und
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0) und
+    [9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0), und
     die Erläuterungen wurden gegen nichts nach 8.0.0 erneut geprüft.
 
     Dasselbe Paket führt eine zweite Kopie dieser Blöcke für den Core One L INDX, die mit
@@ -357,7 +360,7 @@ weiteres Indiz dafür, dass `M574` ein herstellereigener Befehl mit eigener Konv
     Standardwert steht; sie übernimmt also keinen der Werte je Werkzeug, die die
     `M574`-Zeilen tragen (siehe den Vorfüll-Abschnitt weiter unten). Sie ist von derselben
     Art wie die extrusionsbewussten Beschleunigungsgrenzen der Ankündigung, doch weder
-    ihre Hinweise noch ihr Quellcode sagen, dass sie diese Arbeit ist. Paket 2.5.19
+    ihre Hinweise noch ihr Quellcode sagen, dass sie diese Arbeit ist. Paket 2.5.20
     enthält die acht `M574`-Zeilen.
 
     Eine praktische Warnung: `M574` bedeutet in RepRap und RepRapFirmware
@@ -384,7 +387,14 @@ aktivierte Werkzeug
 Laut einer offenen Funktionsanfrage ist das bei Drucken der
 Fall, die ein Host wie OctoPrint über USB bzw. seriell sendet, sodass selbst ein Druck
 mit nur einem Werkzeug alle kalibriert
-([#5508](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5508)).
+([#5508](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5508)). Ein späterer
+Fehlerbericht beschreibt dasselbe über OctoPrint unter 9.1.0
+([#5676](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5676)).
+
+Die [Notes zu 9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0)
+verschieben außerdem die Reinigung innerhalb dieses Schritts: Beim Druckstart läuft die
+gründliche Reinigung jetzt, solange die Düse noch heiß ist, mit einem kurzen Wischen
+nach dem Abkühlen. Das stammt aus den Notes, nicht aus dem Quellcode.
 
 Beide Parameter dienen der Genauigkeit. `R` ist der zufällige Versatz in Millimetern, der
 beim Z-Antasten jedes Werkzeugs auf X und Y angewendet wird, damit nicht jeder
@@ -750,6 +760,18 @@ weich wird.
 
 ## Werkzeugwechsel
 
+Der ganze Block steht in einer Bedingung, die in den Ausschnitten unten nicht wiederholt
+wird. In Paket 2.5.20 lautet sie:
+
+```gcode
+{if layer_num >= 0 or (has_single_extruder_multi_material_priming and previous_extruder >= 0)}
+```
+
+Paket 2.5.19 übersprang den Block bei jeder negativen Schichtnummer. Aus der Bedingung
+gelesen, führt 2.5.20 ihn auch bei einem Werkzeugwechsel während des Priming-Schritts
+des Slicers aus; an einem Drucker wurde das nicht ausprobiert. Es ist die einzige
+Änderung am INDX-G-Code zwischen den beiden Paketen.
+
 ```gcode
   ; Change Tool[previous_extruder] -> Tool[next_extruder] (layer [layer_num])
   M83
@@ -1090,7 +1112,7 @@ sofern nicht anders vermerkt.
 
 ## Verifikation
 
-`measured` (gemessen) — dies ist Prusas ausgeliefertes Profil, wie Paket 2.5.19 es führt,
+`measured` (gemessen) — dies ist Prusas ausgeliefertes Profil, wie Paket 2.5.20 es führt,
 wortgetreu wiedergegeben statt rekonstruiert, und das Verhalten jedes Befehls wurde gegen
 den Firmware-Handler geprüft, der ihn implementiert, statt aus Standard-Marlin
 angenommen zu werden.
@@ -1128,7 +1150,7 @@ kommen im Forum als zu hoch für diesen Werkzeugkopf zur Sprache. Eine Voreinste
 wiederzugeben heißt nicht, sie zu befürworten.
 
 Statisch ist das Profil ebenfalls nicht. Prusa ändert es von einem Paket zum nächsten,
-nach eigenem Zeitplan und nicht im Takt der Firmware-Versionen: Paket 2.5.19 nennt 7.0.1,
+nach eigenem Zeitplan und nicht im Takt der Firmware-Versionen: Paket 2.5.20 nennt 7.0.1,
 obwohl spätere Firmware erschienen ist. Ist das Paket in Ihrem Slicer nicht das oben
 genannte, rechnen Sie mit Unterschieden.
 

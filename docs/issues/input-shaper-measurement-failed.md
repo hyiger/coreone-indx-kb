@@ -1,13 +1,13 @@
 ---
 title:        Input shaper calibration stops with "Measurement failed"
 confidence:   provisional
-updated:      2026-12-09
+updated:      2026-12-28
 author:       hyiger
-printer:      Core One / Core One+ with INDX, mostly Founders Edition; one Founders Edition with the Gen 2 upgrade
+printer:      Core One / Core One+ with INDX; early reports mostly Founders Edition, several later ones Core One+ Gen 2
 toolhead:     INDX (one report is an 8-tool head; the rest do not say)
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.9.0 and 6.9.1-beta; one report also on 6.6.3, and an update from another reporter on 6.9.2, 6.9.1 and 6.6.3; two reports on 9.1.0, one saying 7.0.1 and 8.0.x worked; calibration and accelerometer code unchanged from 6.9.2 through 8.0.0 (source-checked); 9.1.0 accelerometer-axis fix from Prusa's notes, source not read
+firmware:     6.9.0 and 6.9.1-beta; one report also on 6.6.3, and an update from another reporter on 6.9.2, 6.9.1 and 6.6.3; two reports on 9.1.0, one saying 7.0.1 and 8.0.x worked; calibration and accelerometer code unchanged from 6.9.2 through 8.0.0 (source-checked); 9.1.0 accelerometer-axis fix from Prusa's notes, source not read; later reports on 9.1.0 and 9.2.0; 9.2.1-alpha fix from Prusa's notes, source not read
 sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5436
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v6.6.0
@@ -38,15 +38,29 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/AddMarlin.cmake
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/accelerometer_remote.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/commit/a738685d8ddafbe135315874988ef5dcbf047e81
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.1-alpha
 superseded_by:
 ---
 
 # Input shaper calibration stops with "Measurement failed"
 
-!!! warning "One open issue, several reporters, no cause found"
-    Every report of the failure comes from a single GitHub issue. Several INDX owners
-    have added their own reports to it, but one issue is one source, and Prusa has not
-    yet said what is wrong. `provisional`.
+!!! warning "Prusa has a fix in an alpha release, not yet in a stable one"
+    Prusa's notes for
+    [9.2.1-alpha](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.1-alpha),
+    a pre-release published on 18 December 2026, blame the test the firmware applies to
+    the recorded data: it was strict enough to throw out sound readings, which ended the
+    run with "Measurement failed.", above all on XL and INDX machines. They say it is
+    fixed. The check now only confirms that the accelerometer moved with the measured
+    axis. The same release raises the highest resonance frequency the calibration
+    accepts, saying some INDX units resonate above the old limit, and stops strong
+    vibrations being cut off in the measurement. The stable
+    [9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0) notes
+    do not list any of this.
+
+    Because Prusa says the result can now differ from an earlier run's, anyone relying
+    on old results may want to calibrate again. Every owner report here still comes from
+    a single GitHub issue, so the page stays `provisional`.
 
 !!! note "Firmware 9.1.0 corrects the accelerometer's axes, and the failure is still reported on it"
     Prusa's [9.1.0 notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
@@ -70,12 +84,16 @@ superseded_by:
     does not pick one. Both owners are in the same issue as every earlier report, so
     the tier stays `provisional`. This page has not read the 9.1.0 source.
 
+    Two more Core One+ Gen 2 owners with 8-tool heads have since reported the failure
+    on 9.1.0 in the same issue, both near the end of a measurement.
+
 ## Summary
 
 On INDX printers running firmware 6.9.0 or the 6.9.1 beta, the Input Shaper
 calibration can stop at its first measurement with "Measurement failed." even though the
-accelerometer has just calibrated without complaint. Prusa is investigating and the
-issue is open; nothing in the 6.9.1 release notes addresses it, 6.9.2, released on
+accelerometer has just calibrated without complaint. Prusa's fix is in the 9.2.1 alpha
+described above, and the issue was still open on 28 December 2026. Before that, nothing
+in the 6.9.1 release notes addressed it, 6.9.2, released on
 7 October 2026, changes only the printer's filament presets, and the notes for
 [7.0.0](https://help.prusa3d.com/downloads/core-one-indx), published on 15 October 2026,
 do not mention input shaping or the accelerometer, and neither do those for 7.0.1. The
@@ -88,9 +106,9 @@ code the INDX firmware does not build, see below. The source of 7.0.0 and 8.0.0,
 public, leaves the INDX's calibration and accelerometer code as it was in 6.9.2. The
 only report since 6.9.2 came out is an update from an owner who had reported on the
 beta: since they flashed 6.9.2 the calibration fails one step earlier, at the
-accelerometer, and it still did after going back to 6.9.1. Two owners now report the
+accelerometer, and it still did after going back to 6.9.1. Several owners now report the
 failure on 9.1.0, the release whose notes list an accelerometer fix for the INDX; see
-the note above. A Prusa developer's
+the note above, which also covers later reports. A Prusa developer's
 first check was the **1.5GT Belts** setting, which must match the belts actually on the
 printer. Going back to firmware 6.6.3 got the calibration working for two owners, though
 one of them now finds it failing there too. A
@@ -166,6 +184,13 @@ that does not explain their failures. The developer then asked for a log: turn o
 logging off again before removing the USB drive, so the file is written out completely.
 Two owners attached logs, and Prusa said it is tracking the problem internally.
 
+In mid-December the developer said on #5436 that a possible fix had been found and would
+reach a beta release rather than the next stable one, and two days later linked
+9.2.1-alpha and asked for logs, whether the calibration passes or fails. They also said
+that after the accelerometer is connected the printer sometimes needs the calibration
+restarted, or a full power cycle, and that this is a known bug or possibly a hardware
+problem.
+
 Neither the 6.9.1 release notes nor the titles of the commits between 6.9.0 and 6.9.1
 mention input shaping or the accelerometer. The only input shaper source file that
 changed between the two tags is a small refactor of how filter names are looked up.
@@ -195,17 +220,38 @@ and the head board's own accelerometer handling are unchanged from 6.9.2 in
 and [8.0.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v7.0.0...v8.0.0),
 apart from a code cleanup in the input shaper menu. Other parts of the main board's
 communication with the head board did change, and this page has not traced whether any
-of them touches the accelerometer's data on its way. Prusa has not commented on the
-issue since saying it was tracking the problem.
+of them touches the accelerometer's data on its way.
 
 Earlier, Prusa's notes for 6.6.0, the first INDX firmware, listed occasional errors in
 the Input Shaper and Phase Stepping calibrations as a known issue, which a restart and
 a second attempt would usually clear. The notes for 6.6.3, 6.9.0 and 6.9.1 do not
 repeat it, and nobody in #5436 says whether they tried a restart.
 
+### Reports on 9.2.0 and the alpha
+
+These are individual accounts in the same issue, and they do not all agree.
+
+- One Core One+ Gen 2 owner still got the failure after updating to stable 9.2.0, and
+  says going back to 8.0.3 let the calibration complete.
+- Another, who had reported the failure on 9.1.0, writes that it passed after updating
+  to 9.2.0 and that this solved it. The 9.2.0 notes list no input shaper change, and
+  this page cannot say why the two differ.
+- A third installed the alpha on a Core One+ Gen 2 and the calibration went through.
+  Hours later, with the accelerometer reconnected and logging on, it failed with
+  "Measurement failed" once; after that came one "accelerometer not connected" error
+  following a power-off, then a normal pass. Prusa took the result as the alpha having
+  helped.
+
 ## What to do
 
-**Check the belt setting first.** The **1.5GT Belts** item in the printer's hardware
+**Consider the 9.2.1 alpha.** It is the release Prusa says fixes the failure, but it is a
+pre-release: the fix has one owner test reported above, and it was not clean. If you use
+it, attach a log to #5436, which Prusa asked for.
+
+**Restart after connecting the accelerometer.** Prusa says the printer sometimes needs
+the calibration restarted, or a full power cycle, before it sees the accelerometer.
+
+**Check the belt setting.** The **1.5GT Belts** item in the printer's hardware
 settings has to match the belts on the machine: on for 1.5GT belts, off for the
 original ones. Looking costs nothing, and it is the one check Prusa has named.
 
@@ -253,8 +299,9 @@ the two. Check the 1.5GT Belts item again after any reset.
 
 **Weigh a downgrade carefully.** Going back to 6.6.3 worked for two owners with the
 1.5GT option off, though one of them later found it failing there too, and not for a
-third until they also reset Common Misconfigurations.
-It also gives up what came later, including the 6.9.1 homing fix and gantry squareness
+third until they also reset Common Misconfigurations. One owner on 9.2.0 reports that
+8.0.3 worked for them.
+Going back to 6.6.3 also gives up what came later, including the 6.9.1 homing fix and gantry squareness
 wizard. On a Gen 2 printer, or any printer with 1.5GT belts, it is likely no option at
 all: Prusa released 6.6.3 for the Core One INDX and the Core One+ INDX, and support for
 the Gen 2 hardware and the 1.5GT belts begins with 6.9.0. So 6.6.3 would run those
@@ -264,17 +311,20 @@ notes and the firmware source; nobody has reported trying it.
 
 ## Verification
 
-`provisional` — one GitHub issue. Several owners describe the same failure in it, but
+`provisional` — one GitHub issue, plus Prusa's own account of a cause in the 9.2.1-alpha
+notes. That is the vendor's statement about a pre-release; its source was not read and no
+test was run for this page. Rechecked on 28 December 2026: the issue was open, with the
+reports on 9.1.0, 9.2.0 and the alpha described above.
+
+On the earlier evidence: several owners describe the same failure in that one issue, but
 reports gathered in one place are not independent confirmation. One of the five adds
 nothing beyond agreeing, and two (the opener and the Gen 2 owner) give little detail;
 the Gen 2 owner does not say how their 1.5GT Belts setting is set. The disagreement over
 whether 6.6.3 alone fixes it is unresolved, and one of the two owners it fixed has since
 reported it failing there. That owner's update is the only report on 6.9.2 or on a
 return to 6.9.1, and it describes the failure moving to the accelerometer calibration.
-Nobody has reported a failure on 7.0.0, 7.0.1 or 8.0.0. Rechecked on 9 December 2026,
-the issue has two newer comments, both from owners on 9.1.0 and both described in the
-note at the top; one of them says the calibration worked on 7.0.1 and 8.0.x. Prusa has
-not replied to either.
+Nobody has reported a failure on 7.0.0, 7.0.1 or 8.0.0, and one owner on 9.1.0 says the
+calibration worked on 7.0.1 and 8.0.x.
 
 The two reports about the belt setting in the assembly notes concern the setting and
 dock calibration; neither reported this failure. The two forum threads in the sources
@@ -300,8 +350,8 @@ from 6.9.2 through 8.0.0, come from the build options and from comparing the tag
 is what the code says, not a test on a printer. The 9.1.0 axis fix is from Prusa's
 9.1.0 notes alone; its source was not read for this page.
 
-What would move this forward: Prusa naming a cause or shipping a fix, or a report in a
-separate thread or issue.
+What would move this forward: the fix reaching a stable release, more owner results from
+it, or a report in a separate thread or issue.
 
 ## Related
 

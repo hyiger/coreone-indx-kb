@@ -1,15 +1,16 @@
 ---
 title:        Blobs dragged into the print — nozzle wiper and purge
 confidence:   reported
-updated:      2026-12-09
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       0.4mm reported
-firmware:     6.9.0, re-checked against 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (notes and source); 8.0.2, 8.0.3, 9.0.0 and 9.1.0 from their notes only; earlier behavior noted throughout
+firmware:     6.9.0, re-checked against 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (notes and source); 8.0.2, 8.0.3, 9.0.0, 9.1.0 and 9.2.0 from their notes only; earlier behavior noted throughout
 sources:
   - https://help.prusa3d.com/downloads/core-one-indx
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-cleaning-calibration-issues/
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-wiper-vs-indx-offset-sensor/
   - https://forum.prusa3d.com/forum/prusa-indx-hardware-firmware-and-software-help/a-summary-of-common-indx-problems/
@@ -316,18 +317,25 @@ just touching"), which needs no number.
     report.
 
 !!! note "From 9.1.0 the nozzle cleaner calibration needs a tool with a 0.4 mm nozzle"
-    Prusa's [9.0.0 notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0),
-    whose changes reach the Core One INDX with
-    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0),
-    say the nozzle cleaner calibration now always uses a tool whose nozzle is set to
-    0.4 mm: the current tool if it qualifies, otherwise the first enabled tool that
-    does. If no tool has a 0.4 mm nozzle set, the calibration does not start and says
-    so. An owner whose eight tools all carry 0.25 mm nozzles filed this as a bug
-    ([#5674](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5674)):
-    before 9.1.0 they could calibrate with whichever tool was in the first slot, and
-    they recalibrate often, each time they empty the bin. The notes present it as an
-    intended change, and Prusa has not replied on the issue. The requirement is
-    first-party; the complaint is one owner, `provisional`.
+    Prusa's [9.0.0
+    notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0), whose
+    changes reach the Core One INDX with
+    [9.1.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0), say
+    the nozzle cleaner calibration now always uses a tool whose nozzle is set to 0.4 mm:
+    the current tool if it qualifies, otherwise the first enabled tool that does. If no
+    tool has a 0.4 mm nozzle set, the calibration does not start and says so. An owner
+    whose eight tools all carry 0.25 mm nozzles filed this as a bug
+    ([#5674](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5674)): before 9.1.0
+    they could calibrate with whichever tool was in the first slot, and they recalibrate
+    often, each time they empty the bin. The notes present it as an intended change. On
+    18 December a Prusa developer confirmed on the issue that it is deliberate: the
+    cleaner's geometry was designed around the 0.4 mm nozzle, and a height taken with it
+    serves every size, whereas another diameter seats differently in the groove and
+    could skew the result. The tool need not be the first one; it only has to be set to
+    0.4 mm. They also said recalibrating after each emptying of the bin should not be
+    needed; another commenter answers that without it they get stringing and blobs, more
+    noticeably with 0.25 mm nozzles. The requirement and its reason are first-party; the
+    complaints are individual reports, `provisional`.
 
     The same two sets of notes change how full the printer thinks the cleaner is. It
     now counts purges wherever they happen, weighs a purge more heavily than a tool
@@ -357,6 +365,23 @@ just touching"), which needs no number.
     default it was reduced from. These are slicer settings and are withheld.
 
 - **Add periodic wipes** for single-nozzle prints and sticky filaments.
+
+!!! note "9.2.0 changes when the nozzle is cleaned, and two cleaner moves"
+    Prusa's [9.2.0
+    notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0), for the
+    stable release of 17 December 2026, list three changes on the INDX. The main clean
+    ahead of tool offset calibration at print start has moved to before the cool-down,
+    with only a brief wipe afterwards, because cleaning a cooled nozzle failed to shift
+    some materials. Stopping a print right after a purge no longer homes the head, tool
+    still picked, through the cleaner
+    ([#5656](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5656)). And the bed
+    now drops clear of the nozzle before the head moves into or out of the cleaner,
+    where the nozzle could scrape the sheet, for example after mesh bed leveling or in
+    first-layer tool changes
+    ([#5666](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5666)). Prusa closed
+    both issues. This is from the notes; the source was not read and no owner report of
+    the new clean is cited here, `provisional`. The accounts below describe firmware
+    before 9.2.0.
 
 ### Residue left by the clean before calibration
 

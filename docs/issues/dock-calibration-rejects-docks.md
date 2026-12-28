@@ -1,7 +1,7 @@
 ---
 title:        Dock calibration rejects some or all docks
 confidence:   reported
-updated:      2026-11-10
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One, Core One+, Core One+ (Gen 2)
 toolhead:     INDX
@@ -33,6 +33,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.1...v6.9.2
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/gantry-squaring-failing/
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5520
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/tree/v6.9.1-beta/src/feature
   - https://help.prusa3d.com/downloads/core-one-indx
   - https://forum.prusa3d.com/forum/prusa-indx-hardware-firmware-and-software-help/indx-firmware-7-0-0-stuck-on-reset/
@@ -373,7 +374,10 @@ an 8.0.2-alpha build there whose homing calibration chooses the motor current it
 and one owner's log from it read as fixed; the
 [loadcell page](loadcell-emi-noise.md) has the details. That change shipped in 8.0.3 on
 2 December 2026 and is in 9.1.0. As of 9 December nobody in #5520 has said whether it
-changes anything for dock calibration. Another owner there reports dock
+changes anything for dock calibration. Prusa's
+[9.2.0 notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0),
+released on 17 December, say that release fixes the remaining cause of the homing fault,
+and Prusa has since closed #5520; the notes say nothing about dock calibration. Another owner there reports dock
 calibration stalling on their printer, which has the homing fault too: on 6.9.2 they had
 hardly been able to get beyond the fourth dock, and after going back to 6.9.0, where the
 homing fault was milder but still present, they got through the dock step. They do not

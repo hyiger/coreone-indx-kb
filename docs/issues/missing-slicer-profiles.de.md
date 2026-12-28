@@ -1,7 +1,7 @@
 ---
 title:        Für einige Düsengrößen und Materialien fehlen Slicer-Profile
 confidence:   reported
-updated:      2026-12-12
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
@@ -47,11 +47,12 @@ sources:
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/i-have-created-a-multi-size-custom-vendor-profil/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/indx-nozzles/
   - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini
+  - https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.20.ini
   - https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.8
   - https://github.com/prusa3d/PrusaSlicer/blob/version_3.0.0-alpha15/resources/presets/prusa-research-fff/PrusaResearch/preset-tool-coreone-indx.yaml
   - https://github.com/OrcaSlicer/OrcaSlicer/tree/v2.5.3/resources/profiles/Prusa/machine
 superseded_by:
-source_sha:   88a9485a35cf155c6d66d92628c54860411aa9de73f7df54a21a0382caec0311
+source_sha:   07e8230fd9a3df327b69e6e6934c262991f0e23cca25ddeb38ba4082a17bb2cd
 ---
 # Für einige Düsengrößen und Materialien fehlen Slicer-Profile
 
@@ -59,7 +60,7 @@ source_sha:   88a9485a35cf155c6d66d92628c54860411aa9de73f7df54a21a0382caec0311
 
 Prusas Profil-Bundle für PrusaSlicer bietet für den Core One INDX vier Düsenvarianten
 an: High-Flow 0.4mm, 0.25mm, High-Flow 0.6mm und High-Flow 0.8mm. Das ist der Stand des
-aktuellen Bundles, 2.5.19 vom 10. Dezember 2026, sowohl beim Modell mit vier als auch bei
+aktuellen Bundles, 2.5.20 vom 16. Dezember 2026, sowohl beim Modell mit vier als auch bei
 dem mit acht Werkzeugen, und jede Variante hat eigene Drucker-, Druck- und
 Filament-Presets. Das Bundle erreicht PrusaSlicer 2.9.6 und neuer als
 Konfigurations-Update; aktuelle stabile Version ist 2.9.8.
@@ -76,8 +77,9 @@ Was weiterhin fehlt:
 - **Andere Marken.** Bis auf zwei sind alle aktiven INDX-Filament-Presets von Prusament
   oder generisch. Einträge für andere Marken stehen in der Datei, sind aber abgeschaltet.
 - **Andere Slicer.** Die 3.0-Alphas von PrusaSlicer bringen ein eigenes INDX-Profil mit,
-  und in der neuesten davon, Alpha 15 vom 24. November, hat es aktive benannte
-  Druck-Presets nur für die High-Flow-Düse mit 0.4mm. Die INDX-Druckerprofile von
+  und in Alpha 15 vom 24. November, der neuesten, die diese Seite gelesen hat, hat es
+  aktive benannte Druck-Presets nur für die High-Flow-Düse mit 0.4mm. 3.0.0-beta1 folgte
+  am 16. Dezember und wurde für diese Seite nicht gelesen. Die INDX-Druckerprofile von
   OrcaSlicer, in dessen Version 2.5.3 vom 28. November dieselben wie in 2.5.0 vom
   7. November, decken ebenfalls nur diese Düse ab.
 
@@ -102,8 +104,8 @@ Entschädigung für Düsen annimmt.
 
 Das ist überprüfbar und keine Frage von Berichten. Prusa veröffentlicht sein
 Profil-Bundle, und in der aktuellen Ausgabe
-([2.5.19](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.19.ini),
-am 10. Dezember 2026 eingecheckt und am 12. Dezember gelesen) deklarieren beide
+([2.5.20](https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/main/PrusaResearch/2.5.20.ini),
+am 16. Dezember 2026 eingecheckt und am 28. Dezember gelesen) deklarieren beide
 INDX-Druckermodelle — das mit vier und das mit acht Werkzeugen — dieselben vier
 Varianten:
 
@@ -469,7 +471,11 @@ Schilderung einer fremden Maschine. Die Preset-Zahlen ergaben sich daraus, die V
 jedes Presets aufzulösen und seine Kompatibilitätsbedingung gegen jedes
 INDX-Drucker-Preset auszuwerten; die Material-Presets, die auskommentierten Einträge, die
 Standard-Materialliste und die oben beschriebenen Bedingungen wurden am selben Tag aus
-derselben Datei gelesen. Es ist das Lesen einer Datei und kein Test: PrusaSlicer wurde
+derselben Datei gelesen. Paket 2.5.20 wurde am 28. Dezember mit 2.5.19
+verglichen: Die INDX-Druckermodelle und INDX-Filament-Presets sind unverändert, die
+einzige Änderung an den INDX-Einträgen betrifft das Werkzeugwechsel-Skript, und die
+beiden neuen flexiblen Würth-Filamente sind auf Drucker ohne INDX beschränkt. Es ist das
+Lesen einer Datei und kein Test: PrusaSlicer wurde
 nicht ausgeführt, um zu sehen, ob die Varianten angeboten werden, und nichts wurde damit
 gedruckt. Die Druck-Preset-Datei von 3.0 wurde im Oktober und November in den Alphas
 12 bis 14 und am 12. Dezember in Alpha 15 gelesen, die INDX-Drucker-Presets von

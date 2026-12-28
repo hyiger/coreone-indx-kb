@@ -1,13 +1,13 @@
 ---
 title:        Probing fails or nozzle never touches the bed — loadcell noise
 confidence:   reported
-updated:      2026-12-09
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       unknown
-firmware:     6.6.0 to 8.0.0 in owners' reports; source read from 6.9.0 to 8.0.0; homing calibration change of 8.0.2-alpha, 8.0.3 and 9.1.0 as the vendor describes it
+firmware:     6.6.0 to 8.0.0 in owners' reports; source read from 6.9.0 to 8.0.0; homing calibration change of 8.0.2-alpha, 8.0.3 and 9.1.0 as the vendor describes it; 9.2.0 homing fix from Prusa's notes, source not read
 sources:
   - https://help.prusa3d.com/article/loadcell-measure-failed-31526-core-one-35526-core-one-l-36526-core-one-indx-26526-mk4s-13526-mk4-27526-mk3-9s-21526-mk3-9-36526-core-one-indx_405741
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-not-touching-bed-during-probing/
@@ -43,6 +43,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.2...v8.0.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/probe.cpp
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/src/common/selftest/selftest_loadcell_indx.cpp
@@ -550,6 +551,19 @@ one machine over three or four prints, `provisional`.
     That the two-current calibration shipped is first-party; how well it works rests
     on owners in one issue, `provisional`.
 
+    **9.2.0 fixes the remaining cause, Prusa says.** The [9.2.0
+    notes](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0), for the
+    stable release of 17 December 2026, trace it to timing: while measuring the axes,
+    the printer began stall detection before the motor had finished accelerating, and so
+    could mistake that for the end of travel. It now holds off until full speed, and on
+    the Core One it searches a different sensitivity range too. The notes say the stored
+    calibration is kept through the update, so a printer that keeps retrying should be
+    given a fresh **Homing Calibration** from *Control → Calibrations & Tests*. Prusa
+    closed #5520 after the release. One owner there reports still seeing a few
+    early-endstop messages on 9.2.0 but a much quicker pass, and another, who could not
+    calibrate without the change, says they are happy with the result. The fix is
+    first-party; how well it works rests on those accounts in one issue, `provisional`.
+
 If none of that helps, particularly if the failure happens only with the heater on
 and you are on an early board revision, the path is hardware replacement through the
 vendor. One owner reported success wrapping the wiring at the controller connector in
@@ -656,7 +670,8 @@ published on 2026-11-03; that is a reading of the code, not an observed result. 
 8.0.2-alpha homing change is described only in the developer's comment on #5520, with
 one owner's log behind it; its source was not published when this was checked. The
 same change is now in Prusa's notes for 8.0.3-beta and 8.0.3, which 9.1.0 follows; this
-page has not read the 8.0.3 or 9.1.0 source. Every owner result with it comes from
+page has not read the 8.0.3 or 9.1.0 source. The 9.2.0 fix is from its release notes,
+read on 28 December 2026; its source was not read either. Every owner result with it comes from
 #5520, one issue, so how well it works stays `provisional`.
 
 ## Related

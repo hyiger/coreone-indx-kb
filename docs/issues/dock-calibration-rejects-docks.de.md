@@ -1,7 +1,7 @@
 ---
 title:        Dock-Kalibrierung lehnt einige oder alle Docks ab
 confidence:   reported
-updated:      2026-11-10
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One, Core One+, Core One+ (Gen 2)
 toolhead:     INDX
@@ -33,6 +33,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/compare/v6.9.1...v6.9.2
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/gantry-squaring-failing/
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5520
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/tree/v6.9.1-beta/src/feature
   - https://help.prusa3d.com/downloads/core-one-indx
   - https://forum.prusa3d.com/forum/prusa-indx-hardware-firmware-and-software-help/indx-firmware-7-0-0-stuck-on-reset/
@@ -51,7 +52,7 @@ sources:
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_utils.h
   - https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/v8.0.0/lib/Marlin/Marlin/src/module/prusa/toolchanger_utils_indx.cpp
 superseded_by:
-source_sha:   75e5d29a9d3c92f4cc19a4519f2ae35daefcb63a85ef9fe5a540ffe1b0134c84
+source_sha:   ef99b1c71305355b368fa207542eda06117baff5648b3e410bdb190622b6722a
 ---
 # Dock-Kalibrierung lehnt einige oder alle Docks ab
 
@@ -420,7 +421,11 @@ ein, dessen Homing-Kalibrierung den Motorstrom selbst wählt, und das Log eines
 Besitzers damit sah behoben aus; die Einzelheiten stehen auf der
 [Seite zur Wägezelle](loadcell-emi-noise.md). Diese Änderung wurde am
 2. Dezember 2026 mit 8.0.3 ausgeliefert und steckt in 9.1.0. Bis zum 9. Dezember hat
-in #5520 niemand gesagt, ob sie an der Dock-Kalibrierung etwas ändert. Ein
+in #5520 niemand gesagt, ob sie an der Dock-Kalibrierung etwas ändert. Laut Prusas
+[Notes zu 9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0),
+erschienen am 17. Dezember, behebt dieses Release die verbliebene Ursache des
+Homing-Fehlers, und Prusa hat #5520 inzwischen geschlossen; zur Dock-Kalibrierung sagen
+die Notes nichts. Ein
 weiterer Besitzer berichtet dort, dass an seinem Drucker, der ebenfalls den Homing-Fehler
 zeigt, auch die Dock-Kalibrierung stockte: Unter 6.9.2 war er kaum über das vierte Dock
 hinausgekommen, und nach der Rückkehr zu 6.9.0, wo der Homing-Fehler schwächer ausfiel,

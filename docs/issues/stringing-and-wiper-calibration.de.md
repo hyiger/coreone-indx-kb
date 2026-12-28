@@ -1,15 +1,16 @@
 ---
 title:        In den Druck geschleppte Blobs — Düsenwischer und Spülvorgang
 confidence:   reported
-updated:      2026-12-09
+updated:      2026-12-28
 author:       hyiger
 printer:      Core One
 toolhead:     INDX
 hotend:       unknown
 nozzle:       0.4mm reported
-firmware:     6.9.0, re-checked against 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (notes and source); 8.0.2, 8.0.3, 9.0.0 and 9.1.0 from their notes only; earlier behavior noted throughout
+firmware:     6.9.0, re-checked against 6.9.1, 6.9.2, 7.0.0, 7.0.1 and 8.0.0 (notes and source); 8.0.2, 8.0.3, 9.0.0, 9.1.0 and 9.2.0 from their notes only; earlier behavior noted throughout
 sources:
   - https://help.prusa3d.com/downloads/core-one-indx
+  - https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-cleaning-calibration-issues/
   - https://forum.prusa3d.com/forum/prusa-indx-assembly-and-first-prints-troubleshooting/nozzle-wiper-vs-indx-offset-sensor/
   - https://forum.prusa3d.com/forum/prusa-indx-hardware-firmware-and-software-help/a-summary-of-common-indx-problems/
@@ -61,7 +62,7 @@ sources:
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/core-one-indx-blobs-at-color-change-layers-nozzle-wiper-dropping-filament-onto-print/
   - https://forum.prusa3d.com/forum/prusa-indx-general-discussion-announcements-and-releases/solved-tpu-tangling-at-the-extruder-after-indx-tool-changes-the-nozzle-was-too-cold-during-cleaning/
 superseded_by:
-source_sha:   d19c29b1f5be845f172efa3466511bada6f7d0825c801eaa95008e42f5ac6bd9
+source_sha:   a0d0a829058c9d7c09c22d7f9e5e9896fc6b4572b45cc8316f32ab8711f4ec1b
 ---
 # In den Druck geschleppte Blobs — Düsenwischer und Spülvorgang
 
@@ -358,9 +359,16 @@ eine Richtungsangabe („tiefer als nur berührend“), die keine Zahl benötigt
     gemeldet ([#5674](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5674)):
     Vor 9.1.0 konnte er mit dem Werkzeug kalibrieren, das gerade im ersten Platz saß,
     und er kalibriert oft neu, jedes Mal, wenn er den Behälter leert. Die Notes
-    stellen es als beabsichtigte Änderung dar, und Prusa hat im Issue nicht
-    geantwortet. Die Anforderung ist Herstellerangabe; die Beschwerde ist ein
-    einzelner Besitzer, `provisional`.
+    stellen es als beabsichtigte Änderung dar. Am 18. Dezember bestätigte ein
+    Prusa-Entwickler im Issue, dass das Absicht ist: Der Reiniger ist auf die
+    0.4-mm-Düse geformt, diese Größe ist daher die eine Referenz, und die damit
+    eingestellte Höhe passt für die anderen Durchmesser, während andere Größen anders in
+    der V-Nut sitzen und sie verfälschen können. Jedes Werkzeug mit eingestellter
+    0.4-mm-Düse genügt, nicht nur das erste. Er sagte auch, ein erneutes Kalibrieren
+    nach jedem Leeren des Behälters sollte nicht nötig sein; ein weiterer Kommentator
+    antwortet, ohne das bekomme er Fäden und Blobs, mit 0.25-mm-Düsen deutlicher. Die
+    Anforderung und ihr Grund sind Herstellerangaben; die Beschwerden sind einzelne
+    Berichte, `provisional`.
 
     Dieselben beiden Notes ändern, für wie voll der Drucker den Reiniger hält. Er
     zählt Spülvorgänge jetzt überall mit, wo sie stattfinden, gewichtet einen
@@ -395,6 +403,24 @@ eine Richtungsangabe („tiefer als nur berührend“), die keine Zahl benötigt
 
 - **Ergänzen Sie periodische Wischvorgänge** bei Drucken mit nur einer Düse und bei
   klebrigen Filamenten.
+
+!!! note "9.2.0 ändert, wann die Düse gereinigt wird, und zwei Bewegungen am Reiniger"
+    Prusas [Notes zu 9.2.0](https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.2.0),
+    zum stabilen Release vom 17. Dezember 2026, führen drei Änderungen für den INDX auf.
+    Beim Druckstart läuft die gründliche Reinigung vor der
+    Werkzeug-Offset-Kalibrierung jetzt, solange die Düse noch heiß ist, gefolgt von
+    einem kurzen Wischen nach dem Abkühlen; vorher wurde erst nach dem Abkühlen
+    gereinigt, was manches Material an der Spitze ließ. Wird ein Druck direkt nach
+    einem Spülvorgang abgebrochen, fährt der Kopf beim Homing nicht mehr mit
+    aufgenommenem Werkzeug durch den Reiniger
+    ([#5656](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5656)). Und das Bett
+    senkt sich jetzt frei von der Düse, bevor der Kopf in den Reiniger hinein- oder aus
+    ihm herausfährt, wo die Düse die Platte zerkratzen konnte, etwa nach dem Mesh Bed
+    Leveling oder bei Werkzeugwechseln in der ersten Schicht
+    ([#5666](https://github.com/prusa3d/Prusa-Firmware-Buddy/issues/5666)). Prusa hat
+    beide Issues geschlossen. Das stammt aus den Notes; der Quellcode wurde nicht
+    gelesen, und kein Besitzerbericht zur neuen Reinigung wird hier angeführt,
+    `provisional`. Die Schilderungen unten beschreiben Firmware vor 9.2.0.
 
 ### Rückstände nach der Reinigung vor der Kalibrierung
 
